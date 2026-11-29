@@ -17,9 +17,13 @@ Stage 2 - tansfiguration.html | Create a digital activity or game from Stage 1
 Stage 3 - charms.html | Host digital artifact and package both analog game rules and digital artifact  
   
 ---
-## Wild West Themed Session (tsin repository)
-**index.html - List of 30 takeaways for new teachers to help save their sanity.**  
-"30 Days and 30 Ways to Stay in the Saddle"
+## The Wild West of Teaching (tsin repository)
+**10 Things to Remember & Reflect on Weekly**  
+**10 Practices to Develop & Use**  
+**10 Digital Resources You Need to Bookmark & Develop**  
   
+**redneckedtech.github.io/tetc26/tsin**  
+
+   
   
   
