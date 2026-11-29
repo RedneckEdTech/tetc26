@@ -23,6 +23,8 @@ Stage 3 - charms.html | Host digital artifact and package both analog game rules
 **10 Digital Resources You Need to Bookmark & Develop**  
   
 **redneckedtech.github.io/tetc26/tsin**  
+  
+**redneckedtech.github.io/tetc26/tsin/411.pdf**  
 
    
   
