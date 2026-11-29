@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wild West of Teaching | 10×10×10 Educator's Toolkit</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & DESIGN TOKENS (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      /* Global / Timber & Parchment Palette */
+      --wood-dark: #1d1510;
+      --wood-mid: #2c2018;
+      --wood-light: #3d2c20;
+      --parchment: #f4ebd9;
+      --parchment-dark: #e6d7b9;
+      --ink-dark: #1e1915;
+      --ink-muted: #52463a;
+      --crimson: #8b2620;
+      --crimson-bright: #b0322a;
+      --gold: #d4a345;
+      --gold-light: #f0c975;
+
+      /* Zone 1: Oregon Trail (1980s Apple II Phosphor Green CRT) */
+      --crt-bg: #0a0f0a;
+      --crt-panel: #0e170e;
+      --crt-green: #00ff41;
+      --crt-green-dim: #00b32d;
+      --crt-green-faint: rgba(0, 255, 65, 0.12);
+
+      /* Zone 2: Gunsmoke / Dodge City (1950s Monochrome Newsprint) */
+      --gs-bg: #171717;
+      --gs-paper: #f2f2ef;
+      --gs-paper-alt: #e4e4df;
+      --gs-ink: #121212;
+      --gs-muted: #4a4a4a;
+      --gs-border: #262626;
+
+      /* Zone 3: Yellowstone Dutton Ranch (Rustic Montana Timber & Brass) */
+      --ys-bg: #1a1612;
+      --ys-card: #272019;
+      --ys-card-hover: #31281f;
+      --ys-brass: #d9a036;
+      --ys-brass-light: #f3c46b;
+      --ys-cream: #f7efe2;
+      --ys-tan: #cbbba2;
+
+      /* Typography Stacks */
+      --font-western: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Courier New", Courier, "Lucida Console", Monaco, monospace;
+
+      /* Shadows & Radii */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-heavy: 0 12px 30px rgba(0, 0, 0, 0.55);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--wood-dark);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.18) 0px,
+          rgba(0, 0, 0, 0.18) 2px,
+          transparent 2px,
+          transparent 48px
+        ),
+        linear-gradient(180deg, #1b130e 0%, #261b14 50%, #17110d 100%);
+      color: var(--parchment);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ==========================================================================
+       TOP STICKY UTILITY & PRESENTATION BAR
+       ========================================================================== */
+    .top-utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(20, 14, 10, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.55rem 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-western);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: var(--wood-light);
+      color: var(--parchment);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: #4e392a;
+      border-color: var(--gold);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #19120b;
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      color: #120d08;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff8ee;
+      border-color: #c94b42;
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-bright);
+    }
+
+    /* ==========================================================================
+       HERO BANNER (WANTED POSTER + ENAMEL PLAQUE AESTHETIC)
+       ========================================================================== */
+    .hero-section {
+      padding: 2rem 0 1.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 0.9fr 1.35fr;
+      }
+    }
+
+    /* Left: Uploaded Wanted Teachers Poster Image Tile */
+    .wanted-poster-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-heavy);
+      border: 2px solid rgba(212, 163, 69, 0.45);
+      background: #18120d;
+      max-width: 100%;
+    }
+
+    .wanted-poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+
+    /* Right: Enamel Ranch Sign & Field Progress Tracker */
+    .enamel-sign {
+      background: linear-gradient(145deg, #7c201b 0%, #5e1612 100%);
+      border: 5px solid #e8dec8;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow-heavy), inset 0 0 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .enamel-title {
+      font-family: var(--font-western);
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      color: #f7efe0;
+      text-align: center;
+      line-height: 1.12;
+      margin: 0 0 0.5rem;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .enamel-subtitle {
+      text-align: center;
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 0 0 1.25rem;
+    }
+
+    /* Field Progress Tracker Card inside Hero */
+    .progress-box {
+      background: rgba(18, 12, 9, 0.78);
+      border: 1px solid rgba(240, 201, 117, 0.45);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .progress-count {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+      background: rgba(212, 163, 69, 0.22);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #120d0a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00c834, #d4a345, #f0c975);
+      transition: width 0.35s ease;
+    }
+
+    .zone-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .zone-stat-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .zone-stat-pill strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       TRAIL SWITCHER TABS & SEARCH/FILTER CONTROLS
+       ========================================================================== */
+    .controls-section {
+      margin: 0.5rem 0 1.75rem;
+      background: rgba(26, 19, 14, 0.92);
+      border: 1px solid rgba(212, 163, 69, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tabs-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+
+    @media (min-width: 760px) {
+      .tabs-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: #241a13;
+      color: var(--parchment);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      background: #302219;
+    }
+
+    .tab-btn .tab-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      font-weight: 700;
+    }
+
+    .tab-btn .tab-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-top: 0.12rem;
+    }
+
+    /* Active states customized per zone */
+    .tab-btn.active[data-zone="all"] {
+      background: var(--parchment);
+      color: var(--ink-dark);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 163, 69, 0.4);
+    }
+
+    .tab-btn.active[data-zone="oregon"] {
+      background: var(--crt-bg);
+      color: var(--crt-green);
+      border-color: var(--crt-green);
+      font-family: var(--font-mono);
+      box-shadow: 0 0 14px rgba(0, 255, 65, 0.25);
+    }
+
+    .tab-btn.active[data-zone="gunsmoke"] {
+      background: var(--gs-paper);
+      color: var(--gs-ink);
+      border-color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+    }
+
+    .tab-btn.active[data-zone="yellowstone"] {
+      background: #382a1d;
+      color: var(--ys-brass-light);
+      border-color: var(--ys-brass);
+      box-shadow: 0 0 14px rgba(217, 160, 54, 0.3);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 0.9rem 0.6rem 2.3rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(212, 163, 69, 0.45);
+      background: #140f0b;
+      color: var(--parchment);
+      font-size: 0.92rem;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--gold);
+      border-color: transparent;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      pointer-events: none;
+    }
+
+    .status-select {
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(212, 163, 69, 0.45);
+      background: #140f0b;
+      color: var(--parchment);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       SHARED CARD CHECKBOX & INTERACTION ELEMENTS
+       ========================================================================== */
+    .check-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.38rem 0.65rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+
+    .check-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #1d7a34;
+    }
+
+    /* ==========================================================================
+       ZONE 1: THE OREGON TRAIL OF TEACHING (1980s APPLE II CRT TERMINAL)
+       ========================================================================== */
+    .zone-section {
+      margin-bottom: 2.75rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .zone-section.hidden {
+      display: none;
+    }
+
+    .zone-oregon {
+      background-color: var(--crt-bg);
+      color: var(--crt-green);
+      font-family: var(--font-mono);
+      border: 3px solid var(--crt-green);
+      padding: 1.75rem 1.35rem;
+      position: relative;
+      background-image: linear-gradient(
+        rgba(0, 255, 65, 0.04) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    .crt-banner {
+      border: 2px dashed var(--crt-green);
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      background: rgba(0, 255, 65, 0.05);
+      border-radius: var(--radius-sm);
+    }
+
+    .crt-banner h2 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.55);
+    }
+
+    .crt-banner p {
+      margin: 0;
+      color: #8aff9e;
+      font-size: 0.92rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 760px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .crt-card {
+      background: var(--crt-panel);
+      border: 2px solid var(--crt-green-dim);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .crt-card:hover {
+      border-color: var(--crt-green);
+      box-shadow: 0 0 16px rgba(0, 255, 65, 0.2);
+    }
+
+    .crt-card.is-checked {
+      background: #102412;
+      border-color: var(--crt-green);
+    }
+
+    .crt-status-bar {
+      font-size: 0.78rem;
+      background: var(--crt-green);
+      color: #040804;
+      font-weight: 700;
+      padding: 0.28rem 0.55rem;
+      margin-bottom: 0.75rem;
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .crt-card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 0.3rem;
+      color: var(--crt-green);
+    }
+
+    .crt-card-sub {
+      font-size: 0.85rem;
+      color: #8aff9e;
+      margin: 0 0 0.7rem;
+      font-weight: 700;
+    }
+
+    .crt-card-desc {
+      font-size: 0.9rem;
+      color: #c8ffd1;
+      margin: 0 0 0.85rem;
+      border-top: 1px dashed rgba(0, 255, 65, 0.35);
+      padding-top: 0.65rem;
+    }
+
+    .crt-actions-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .crt-action-pill {
+      border: 1px solid var(--crt-green);
+      padding: 0.22rem 0.5rem;
+      border-radius: 3px;
+      background: rgba(0, 255, 65, 0.08);
+    }
+
+    .crt-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(0, 255, 65, 0.25);
+      padding-top: 0.65rem;
+      margin-top: auto;
+    }
+
+    .crt-card .check-toggle {
+      border: 1px solid var(--crt-green);
+      color: var(--crt-green);
+      background: rgba(0, 255, 65, 0.07);
+    }
+
+    .crt-card.is-checked .check-toggle {
+      background: var(--crt-green);
+      color: #050a05;
+    }
+
+    /* ==========================================================================
+       ZONE 2: GUNSMOKE / DODGE CITY SURVIVAL GUIDE (1950s B&W WESTERN NEWSPRINT)
+       ========================================================================== */
+    .zone-gunsmoke {
+      background-color: var(--gs-bg);
+      background-image: radial-gradient(circle at top, #292929 0%, #121212 100%);
+      color: var(--gs-ink);
+      border: 3px solid #d4d4ce;
+      padding: 1.75rem 1.35rem;
+    }
+
+    .gs-masthead {
+      background: var(--gs-paper);
+      color: var(--gs-ink);
+      border: 4px double #1a1a1a;
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .gs-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.45rem;
+      color: #333;
+      font-weight: 700;
+    }
+
+    .gs-masthead h2 {
+      font-family: var(--font-western);
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      margin: 0 0 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .gs-masthead p {
+      margin: 0;
+      font-weight: 700;
+      color: #383838;
+      font-size: 0.95rem;
+    }
+
+    .gs-card {
+      background: var(--gs-paper);
+      color: var(--gs-ink);
+      border: 2px solid #2b2b2b;
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      box-shadow: 4px 4px 0px #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .gs-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0px #000000;
+    }
+
+    .gs-card.is-checked {
+      background: #e5ece6;
+      border-color: #164e24;
+    }
+
+    .gs-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .gs-badge {
+      background: #141414;
+      color: #ffffff;
+      font-family: var(--font-western);
+      font-weight: 800;
+      font-size: 1rem;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gs-card-title {
+      font-family: var(--font-western);
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0 0 0.15rem;
+      line-height: 1.25;
+    }
+
+    .gs-card-tagline {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #3d3d3d;
+      margin: 0;
+    }
+
+    .gs-card-desc {
+      font-size: 0.92rem;
+      color: #222222;
+      margin: 0.5rem 0 0.95rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid #c7c7c0;
+    }
+
+    .gs-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed #8c8c85;
+      padding-top: 0.65rem;
+      margin-top: auto;
+    }
+
+    .gs-card .check-toggle {
+      background: #e2e2dc;
+      border: 1px solid #333;
+      color: #111;
+    }
+
+    .gs-card.is-checked .check-toggle {
+      background: #164e24;
+      color: #ffffff;
+      border-color: #164e24;
+    }
+
+    /* ==========================================================================
+       ZONE 3: YELLOWSTONE DUTTON RANCH (RUSTIC TIMBER & BRASS BRAND)
+       ========================================================================== */
+    .zone-yellowstone {
+      background: linear-gradient(160deg, #1f1914 0%, #14110e 100%);
+      color: var(--ys-cream);
+      border: 3px solid var(--ys-brass);
+      padding: 1.75rem 1.35rem;
+    }
+
+    .ys-header {
+      background: linear-gradient(180deg, #2e241b 0%, #211912 100%);
+      border: 2px solid var(--ys-brass);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .ys-brand-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--ys-brass);
+      background: #18130e;
+      color: var(--ys-brass-light);
+      font-family: var(--font-western);
+      font-weight: 900;
+      font-size: 1.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .ys-header h2 {
+      font-family: var(--font-western);
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      color: var(--ys-brass-light);
+      margin: 0 0 0.25rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ys-header p {
+      margin: 0;
+      color: var(--ys-tan);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .ys-card {
+      background: var(--ys-card);
+      border: 1px solid rgba(217, 160, 54, 0.42);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ys-card:hover {
+      transform: translateY(-2px);
+      background: var(--ys-card-hover);
+      border-color: var(--ys-brass-light);
+    }
+
+    .ys-card.is-checked {
+      border-color: #48b864;
+      background: #222920;
+    }
+
+    .ys-plaque {
+      background: linear-gradient(90deg, #3c2d1e, #2b2015);
+      border: 1px solid var(--ys-brass);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .ys-card-title {
+      font-family: var(--font-western);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ys-brass-light);
+      margin: 0 0 0.12rem;
+    }
+
+    .ys-card-sub {
+      font-size: 0.83rem;
+      color: var(--ys-cream);
+      font-weight: 600;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .ys-card-desc {
+      font-size: 0.91rem;
+      color: var(--ys-tan);
+      margin: 0 0 0.85rem;
+    }
+
+    .ys-links-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .ys-launch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--ys-brass);
+      color: #17120c;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .ys-launch-link:hover {
+      background: var(--ys-brass-light);
+      transform: translateY(-1px);
+    }
+
+    .ys-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(217, 160, 54, 0.25);
+      padding-top: 0.65rem;
+      margin-top: auto;
+    }
+
+    .ys-card .check-toggle {
+      background: rgba(217, 160, 54, 0.14);
+      border: 1px solid rgba(217, 160, 54, 0.5);
+      color: var(--ys-brass-light);
+    }
+
+    .ys-card.is-checked .check-toggle {
+      background: #276e39;
+      border-color: #48b864;
+      color: #ffffff;
+    }
+
+    .slide-jump-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.8;
+      text-decoration: underline;
+      padding: 0.25rem 0.4rem;
+    }
+
+    .slide-jump-btn:hover {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       CONCLUDING 10x10x10 EDUCATOR'S TOOLKIT SUMMARY BANNER
+       ========================================================================== */
+    .toolkit-summary {
+      background: linear-gradient(180deg, #2d2219 0%, #1c1510 100%);
+      border: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.4rem;
+      margin: 2.5rem 0 2rem;
+      box-shadow: var(--shadow-heavy);
+      text-align: center;
+    }
+
+    .toolkit-summary h2 {
+      font-family: var(--font-western);
+      font-size: clamp(1.6rem, 3.6vw, 2.45rem);
+      color: var(--parchment);
+      margin: 0 0 0.25rem;
+      letter-spacing: 0.05em;
+    }
+
+    .toolkit-sub {
+      color: var(--gold-light);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 0.95rem;
+      margin: 0 0 1.6rem;
+      text-transform: uppercase;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pillar-box {
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-oregon {
+      background: var(--crt-bg);
+      border: 2px solid var(--crt-green);
+      color: var(--crt-green);
+      font-family: var(--font-mono);
+    }
+
+    .pillar-gunsmoke {
+      background: var(--gs-paper);
+      border: 2px solid #1e1e1e;
+      color: var(--gs-ink);
+    }
+
+    .pillar-yellowstone {
+      background: #231b14;
+      border: 2px solid var(--ys-brass);
+      color: var(--ys-brass-light);
+    }
+
+    .pillar-box h3 {
+      margin: 0.4rem 0 0.25rem;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pillar-count {
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.55rem;
+      opacity: 0.9;
+    }
+
+    .pillar-focus {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .toolkit-tagline-bar {
+      background: linear-gradient(90deg, #6e1c17, #8b2620, #6e1c17);
+      border: 2px solid var(--parchment);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-western);
+      font-weight: 800;
+      font-size: clamp(0.92rem, 2.2vw, 1.2rem);
+      letter-spacing: 0.08em;
+      color: #fff9ef;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       EMPTY FILTER STATE & FOOTER
+       ========================================================================== */
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: rgba(20, 14, 10, 0.85);
+      border: 1px dashed var(--gold);
+      border-radius: var(--radius-md);
+      margin: 1.5rem 0;
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: #b8a68e;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(212, 163, 69, 0.25);
+    }
+
+    /* ==========================================================================
+       FULL-SCREEN PRESENTATION / SLIDE MODE MODAL
+       ========================================================================== */
+    .slide-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 8, 6, 0.96);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem;
+    }
+
+    .slide-modal.open {
+      display: flex;
+    }
+
+    .slide-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 1050px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(212, 163, 69, 0.35);
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .slide-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+      margin: 1rem auto;
+      overflow-y: auto;
+    }
+
+    .slide-card-large {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.4rem, 4vw, 2.75rem);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .slide-card-large.theme-oregon {
+      background: var(--crt-bg);
+      color: var(--crt-green);
+      border: 4px solid var(--crt-green);
+      font-family: var(--font-mono);
+    }
+
+    .slide-card-large.theme-gunsmoke {
+      background: var(--gs-paper);
+      color: var(--gs-ink);
+      border: 5px double #141414;
+    }
+
+    .slide-card-large.theme-yellowstone {
+      background: linear-gradient(155deg, #2b221a, #1b1510);
+      color: var(--ys-cream);
+      border: 4px solid var(--ys-brass);
+    }
+
+    .slide-image-frame {
+      margin: 0.75rem 0 1rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0d0a08;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-preview-img {
+      display: block;
+      width: 100%;
+      max-height: 56vh;
+      object-fit: contain;
+      background: #0d0a08;
+    }
+
+    .slide-image-fallback {
+      padding: 2rem 1rem;
+      text-align: center;
+      font-size: 0.92rem;
+      opacity: 0.85;
+      display: none;
+    }
+
+    .slide-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .slide-zone-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 0;
+    }
+
+    .theme-oregon .slide-zone-tag {
+      background: var(--crt-green);
+      color: #050a05;
+    }
+
+    .theme-gunsmoke .slide-zone-tag {
+      background: #141414;
+      color: #ffffff;
+    }
+
+    .theme-yellowstone .slide-zone-tag {
+      background: var(--ys-brass);
+      color: #17120c;
+    }
+
+    .slide-main-title {
+      font-family: var(--font-western);
+      font-size: clamp(1.7rem, 4.2vw, 2.85rem);
+      margin: 0 0 0.45rem;
+      line-height: 1.15;
+    }
+
+    .theme-oregon .slide-main-title {
+      font-family: var(--font-mono);
+    }
+
+    .slide-main-sub {
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      margin: 0 0 1.2rem;
+      opacity: 0.9;
+    }
+
+    .slide-main-body {
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      line-height: 1.6;
+      margin: 0 0 1.4rem;
+    }
+
+    .slide-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 1050px;
+      width: 100%;
+      margin: 0 auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(212, 163, 69, 0.35);
+    }
+
+    /* ==========================================================================
+       CUSTOM TOAST NOTIFICATION (NEVER USE alert() OR confirm())
+       ========================================================================== */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 300;
+      background: #231912;
+      color: var(--parchment);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1.1rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 380px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .toast-banner.visible {
+      display: flex;
+    }
+
+    /* Inline confirmation dialog modal */
+    .confirm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .confirm-modal.open {
+      display: flex;
+    }
+
+    .confirm-box {
+      background: var(--parchment);
+      color: var(--ink-dark);
+      border: 3px solid var(--crimson);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow-heavy);
+      text-align: center;
+    }
+
+    .confirm-box h3 {
+      font-family: var(--font-western);
+      margin: 0 0 0.5rem;
+      color: var(--crimson);
+      font-size: 1.35rem;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    /* ==========================================================================
+       PRINT STYLESHEET (CLEAN HANDOUT / ACTION PLAN PRINT)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .top-utility-bar, .controls-section, .slide-jump-btn, .ys-launch-link::after {
+        display: none !important;
+      }
+      .zone-section, .crt-card, .gs-card, .ys-card, .wanted-poster, .enamel-sign, .toolkit-summary {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #444444 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .crt-card-title, .crt-card-sub, .crt-card-desc, .ys-card-title, .ys-card-sub, .ys-card-desc, .enamel-title, .enamel-subtitle, .toolkit-summary h2, .pillar-box {
+        color: #000000 !important;
+        background: #ffffff !important;
+      }
+      .zone-section.hidden {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP UTILITY BAR
+       ======================================================================== -->
+  <header class="top-utility-bar">
+    <div class="container utility-inner">
+      <div class="brand-mini">
+        <!-- Inline SVG Sheriff Star -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2" fill="rgba(212,163,69,0.28)"/>
+          <circle cx="12" cy="2" r="1.2" fill="currentColor"/>
+          <circle cx="22" cy="9.3" r="1.2" fill="currentColor"/>
+          <circle cx="18.2" cy="21" r="1.2" fill="currentColor"/>
+          <circle cx="5.8" cy="21" r="1.2" fill="currentColor"/>
+          <circle cx="2" cy="9.3" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>10×10×10 EDUCATOR'S TOOLKIT</span>
+      </div>
+
+      <div class="utility-actions">
+        <button type="button" class="btn btn-gold" id="openPresentationBtn" title="Launch Full-Screen Slide Deck Mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span>Slide Mode</span>
+        </button>
+
+        <button type="button" class="btn" id="exportPlanBtn" title="Download checked items as a .txt Action Plan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Export Action Plan (.txt)</span>
+        </button>
+
+        <button type="button" class="btn btn-crimson" id="resetProgressBtn" title="Clear all saved checkmarks">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION: WANTED POSTER & ENAMEL RANCH SIGN + FIELD TRACKER
+       ======================================================================== -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <!-- Left: Uploaded Wanted Teachers Poster Image -->
+      <div class="wanted-poster-tile">
+        <img
+          src="WW-Poster.png"
+          alt="Wanted: Teachers — The Wild West of Teaching: 30 Ways to Survive & Thrive in the Classroom"
+          class="wanted-poster-img"
+        />
+      </div>
+
+      <!-- Right: Enamel Sign + Interactive Field Progress Tracker -->
+      <div class="enamel-sign">
+        <div>
+          <h2 class="enamel-title">The Wild West<br/>of Teaching</h2>
+          <p class="enamel-subtitle">Interactive Web Guide &amp; Digital PD Companion</p>
+        </div>
+
+        <div class="progress-box" aria-live="polite">
+          <div class="progress-header">
+            <span class="progress-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>Field Progress Tracker</span>
+            </span>
+            <span class="progress-count" id="totalProgressBadge">0 / 30 Checked Off</span>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBarAria">
+            <div class="progress-fill" id="totalProgressFill"></div>
+          </div>
+
+          <div class="zone-mini-stats">
+            <div class="zone-stat-pill">
+              <strong id="statOregon">0 / 10</strong>
+              <span>Oregon Trail</span>
+            </div>
+            <div class="zone-stat-pill">
+              <strong id="statGunsmoke">0 / 10</strong>
+              <span>Gunsmoke</span>
+            </div>
+            <div class="zone-stat-pill">
+              <strong id="statYellowstone">0 / 10</strong>
+              <span>Yellowstone</span>
+            </div>
+          </div>
+
+          <p style="margin: 0.75rem 0 0; font-size: 0.8rem; color: #e2d4be; text-align: center;">
+            Check off strategies you want to adopt—progress saves automatically in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       NAVIGATION TABS (TRAIL SWITCHER) & SEARCH / FILTER BAR
+       ======================================================================== -->
+  <main class="container">
+    <nav class="controls-section" aria-label="Trail Zone Switcher and Search Filters">
+      <div class="tabs-row" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-zone="all">
+          <span class="tab-kicker">Complete Guide</span>
+          <span class="tab-title">All 30 Trails (10×10×10)</span>
+        </button>
+
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-zone="oregon">
+          <span class="tab-kicker">Zone 1 • Mindset</span>
+          <span class="tab-title">Oregon Trail (10 Tips)</span>
+        </button>
+
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-zone="gunsmoke">
+          <span class="tab-kicker">Zone 2 • Habits</span>
+          <span class="tab-title">Gunsmoke (10 Practices)</span>
+        </button>
+
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-zone="yellowstone">
+          <span class="tab-kicker">Zone 3 • Tech Tools</span>
+          <span class="tab-title">Yellowstone (10 Tools)</span>
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search tips, AI prompts, Canva, Plickers, seating, boundaries..."
+            aria-label="Search strategies and tools"
+          />
+        </div>
+
+        <select id="statusFilter" class="status-select" aria-label="Filter by completion status">
+          <option value="all">Show: All Items</option>
+          <option value="checked">Checked Off (My Plan)</option>
+          <option value="unchecked">Not Yet Checked</option>
+        </select>
+      </div>
+    </nav>
+
+    <!-- Empty Filter Message -->
+    <div id="emptyState" class="empty-state" role="status">
+      <h3 style="margin: 0 0 0.4rem; color: var(--gold-light); font-family: var(--font-western);">No Matching Trails Found</h3>
+      <p style="margin: 0 0 0.85rem; color: #d6c8b4;">Try clearing your search term or switching back to "All 30 Trails".</p>
+      <button type="button" class="btn btn-gold" id="clearFiltersBtn">Clear Search &amp; Filters</button>
+    </div>
+
+    <!-- ======================================================================
+         ZONE 1: THE OREGON TRAIL OF TEACHING (10 WEEKLY REFLECTIONS)
+         ====================================================================== -->
+    <section id="section-oregon" class="zone-section zone-oregon" aria-labelledby="heading-oregon">
+      <div class="crt-banner">
+        <!-- Inline Pixel-Style Covered Wagon SVG -->
+        <svg width="84" height="36" viewBox="0 0 84 36" fill="none" style="margin-bottom: 0.35rem;" aria-hidden="true">
+          <path d="M18 22 C18 7, 56 7, 56 22 Z" fill="#00ff41" fill-opacity="0.25" stroke="#00ff41" stroke-width="2"/>
+          <rect x="15" y="22" width="44" height="6" fill="#00ff41"/>
+          <circle cx="24" cy="30" r="4.5" stroke="#00ff41" stroke-width="2" fill="#0a0f0a"/>
+          <circle cx="50" cy="30" r="4.5" stroke="#00ff41" stroke-width="2" fill="#0a0f0a"/>
+          <line x1="59" y1="25" x2="76" y2="25" stroke="#00ff41" stroke-width="2"/>
+          <rect x="68" y="18" width="10" height="7" stroke="#00ff41" stroke-width="1.5"/>
+        </svg>
+        <h2 id="heading-oregon">10 THINGS TO REMEMBER &amp; REFLECT ON WEEKLY</h2>
+        <p>THE OREGON TRAIL OF TEACHING — WEEKLY CHECKLIST [APPLE II CRT EDITION]</p>
+      </div>
+
+      <div class="cards-grid" id="grid-oregon"></div>
+    </section>
+
+    <!-- ======================================================================
+         ZONE 2: GUNSMOKE / DODGE CITY CLASSROOM SURVIVAL GUIDE
+         ====================================================================== -->
+    <section id="section-gunsmoke" class="zone-section zone-gunsmoke" aria-labelledby="heading-gunsmoke">
+      <div class="gs-masthead">
+        <div class="gs-kicker">MARSHAL'S OFFICE • DODGE CITY EDITION • DAILY HABITS &amp; ROUTINES</div>
+        <h2 id="heading-gunsmoke">10 Practices to Develop &amp; Use</h2>
+        <p>Dodge City Classroom Survival Guide</p>
+      </div>
+
+      <div class="cards-grid" id="grid-gunsmoke"></div>
+    </section>
+
+    <!-- ======================================================================
+         ZONE 3: YELLOWSTONE DUTTON RANCH (10 DIGITAL RESOURCES)
+         ====================================================================== -->
+    <section id="section-yellowstone" class="zone-section zone-yellowstone" aria-labelledby="heading-yellowstone">
+      <div class="ys-header">
+        <div class="ys-brand-emblem" aria-hidden="true">Y</div>
+        <h2 id="heading-yellowstone">10 Digital Resources</h2>
+        <p>You Need to Bookmark &amp; Develop • Yellowstone Dutton Ranch Tech Gear</p>
+      </div>
+
+      <div class="cards-grid" id="grid-yellowstone"></div>
+    </section>
+
+    <!-- ======================================================================
+         CONCLUDING 10x10x10 EDUCATOR'S TOOLKIT SUMMARY BANNER
+         ====================================================================== -->
+    <section class="toolkit-summary" aria-labelledby="heading-summary">
+      <h2 id="heading-summary">THE 10 × 10 × 10 EDUCATOR'S TOOLKIT</h2>
+      <p class="toolkit-sub">It Takes All Three to Thrive</p>
+
+      <div class="pillars-grid">
+        <div class="pillar-box pillar-oregon">
+          <div>
+            <div style="font-size: 1.5rem;" aria-hidden="true">[▓▒░]</div>
+            <h3>Oregon Trail</h3>
+            <div class="pillar-count">10 THINGS TO REMEMBER</div>
+          </div>
+          <p class="pillar-focus">Mindset, Boundaries &amp; Reflection</p>
+        </div>
+
+        <div class="pillar-box pillar-gunsmoke">
+          <div>
+            <div style="font-size: 1.5rem;" aria-hidden="true">★</div>
+            <h3>Gunsmoke</h3>
+            <div class="pillar-count">10 PRACTICES TO DEVELOP</div>
+          </div>
+          <p class="pillar-focus">Daily Habits, Routines &amp; AI</p>
+        </div>
+
+        <div class="pillar-box pillar-yellowstone">
+          <div>
+            <div style="font-size: 1.5rem; font-family: var(--font-western); font-weight: 900;" aria-hidden="true">Y</div>
+            <h3>Yellowstone</h3>
+            <div class="pillar-count">10 DIGITAL RESOURCES</div>
+          </div>
+          <p class="pillar-focus">Tools, Tech &amp; Engagement</p>
+        </div>
+      </div>
+
+      <div class="toolkit-tagline-bar">
+        STAY GROUNDED • PROTECT YOUR PEACE • BUILD A CAREER THAT LASTS
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p style="margin: 0 0 0.35rem; font-weight: 700; color: var(--parchment);">
+      The Wild West of Teaching: 30 Ways to Survive &amp; Thrive in the Classroom
+    </p>
+    <p style="margin: 0;">
+      Self-contained GitHub Pages companion • Zero external dependencies • All progress stored locally on your device.
+    </p>
+  </footer>
+
+  <!-- ========================================================================
+       FULL-SCREEN PRESENTATION / SLIDE MODE MODAL
+       ======================================================================== -->
+  <div id="slideModal" class="slide-modal" role="dialog" aria-modal="true" aria-labelledby="slideModalTitle">
+    <div class="slide-topbar">
+      <span class="slide-counter" id="slideCounter">SLIDE 1 OF 30</span>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <button type="button" class="btn" id="slideCheckBtn">Check Off Item</button>
+        <button type="button" class="btn btn-crimson" id="closeSlideBtn">Exit Slide Mode (Esc)</button>
+      </div>
+    </div>
+
+    <div class="slide-stage">
+      <div id="slideCardLarge" class="slide-card-large theme-oregon">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </div>
+
+    <div class="slide-controls">
+      <button type="button" class="btn" id="prevSlideBtn">← Previous Slide</button>
+      <span style="font-size: 0.82rem; color: #cbbba2;">Tip: Use Left / Right Arrow keys to navigate</span>
+      <button type="button" class="btn btn-gold" id="nextSlideBtn">Next Slide →</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM CONFIRMATION MODAL (FOR RESETTING PROGRESS)
+       ======================================================================== -->
+  <div id="confirmModal" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-box">
+      <h3 id="confirmTitle">Reset Field Progress?</h3>
+      <p style="margin: 0; font-size: 0.95rem;">
+        This will clear all checked-off reflections, daily practices, and digital resources from your browser storage.
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn" id="cancelResetBtn">Keep My Progress</button>
+        <button type="button" class="btn btn-crimson" id="confirmResetBtn">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION BANNER
+       ======================================================================== -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <span id="toastMessage">Action plan downloaded!</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT DATA & INTERACTIVE ENGINE (VANILLA ES6, ZERO DEPENDENCIES)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         COMPLETE 30-ITEM DATASET FROM THE PRESENTATION
+         ---------------------------------------------------------------------- */
+      const TOOLKIT_ITEMS = [
+        // ==================== ZONE 1: OREGON TRAIL (10 WEEKLY REFLECTIONS) ====================
+        {
+          id: "ot-1",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 1,
+          title: "Tip 1: Be a Fan, Not a Fanatic",
+          subtitle: "Keep healthy boundaries",
+          statusBanner: "[ MIRROR NEURONS: ELEVATED ]",
+          description: "Don't let being a fan of student success turn you into a fanatic. Care deeply during contract hours, then step away so you remain sustainable all year.",
+          actions: ["1. Celebrate steadily", "2. Keep boundaries"]
+        },
+        {
+          id: "ot-2",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 2,
+          title: "Tip 2: Organization Is Not Culture",
+          subtitle: "Focus on both",
+          statusBanner: "[ DAY 1 OF 30 | MILES TO GO: 29.99 YEARS | SUPPLIES: NEAT | MORALE: CHECKING... ]",
+          description: "Classroom organization is not classroom culture. Labeled bins and neat desks help, but warmth, psychological safety, and connection make students thrive.",
+          actions: ["1. Build trust", "2. Foster community"]
+        },
+        {
+          id: "ot-3",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 3,
+          title: "Tip 3: Use Rubric Vocabulary",
+          subtitle: "Embed in daily lessons",
+          statusBanner: "[ OBSERVATION AHEAD ]",
+          description: "Weave administrator evaluation rubric vocabulary directly into daily lessons (Clear Criteria, Evidence-Based, Consistent, Objective) so expectations are transparent.",
+          actions: ["1. Align language", "2. Leave no doubt"]
+        },
+        {
+          id: "ot-4",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 4,
+          title: "Tip 4: Borrow Before You Create",
+          subtitle: "Share the load",
+          statusBanner: "[ TRADING POST OPEN ]",
+          description: "Borrow before you create. Save your energy for the trail by adapting proven lessons from colleagues and trusted repositories before building from scratch.",
+          actions: ["1. Trade lesson plans", "2. Adapt & go"]
+        },
+        {
+          id: "ot-5",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 5,
+          title: "Tip 5: Lean on Mentors & Peers",
+          subtitle: "Eat lunch together",
+          statusBanner: "[ LUNCH BREAK | PARTY: MENTOR + NEW TEACHER ]",
+          description: "Eat lunch with colleagues instead of working solo behind a closed door. Lean on veteran mentors and fellow teachers to share wisdom and encouragement.",
+          actions: ["1. Share a meal", "2. Build relationships"]
+        },
+        {
+          id: "ot-6",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 6,
+          title: "Tip 6: Imperfect Lessons Are OK",
+          subtitle: "Not every lesson succeeds — learn & improve",
+          statusBanner: "[ BROKEN WAGON AXLE — THAT'S OK! ]",
+          description: "Sometimes OK is enough. When a lesson hits a bump in the trail, treat it as diagnostic feedback—repair, adjust for next period, and keep moving.",
+          actions: ["1. Repair & learn", "2. Keep moving"]
+        },
+        {
+          id: "ot-7",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 7,
+          title: "Tip 7: Practice Makes Permanent",
+          subtitle: "Consistency calms",
+          statusBanner: "[ PACE: STEADY | PROCEDURES: CLEAR ]",
+          description: "Consistent rules and predictable daily procedures calm students, reduce decision fatigue, and create a steady rhythm across the entire school year.",
+          actions: ["1. Stay organized", "2. Keep routines"]
+        },
+        {
+          id: "ot-8",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 8,
+          title: "Tip 8: Keep a Reset Activity",
+          subtitle: "Have a go-to reset game — digital or analog",
+          statusBanner: "[ WEATHER: STORMY | TIME TO RESET ]",
+          description: "When energy dips or schedules get disrupted, pull out a go-to review game (digital quiz or analog cards/dice) and cleanly push the rest to tomorrow.",
+          actions: ["1. Digital game", "2. Analog game"]
+        },
+        {
+          id: "ot-9",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 9,
+          title: "Tip 9: Set Daily Anchors",
+          subtitle: "Ground every single day",
+          statusBanner: "[ DAY 9 | DAILY ANCHOR: SET ]",
+          description: "Anchors are important. Make sure each day has a reliable opening or closing anchor routine—and that you intentionally set it before the bell rings.",
+          actions: ["1. Set the raft's anchor", "2. Help wagons cross the river"]
+        },
+        {
+          id: "ot-10",
+          zone: "oregon",
+          zoneLabel: "Zone 1: The Oregon Trail of Teaching",
+          number: 10,
+          title: "Tip 10: Movement = On Task",
+          subtitle: "Don't just sit quietly",
+          statusBanner: "[ LONG TRAIL AHEAD | SEATED ≠ ON TASK ]",
+          description: "Students need purposeful movement to stay engaged during long class periods. Build in station rotations, board work, and quick stretch breaks.",
+          actions: ["1. Rotate stations", "2. Stretch & move"]
+        },
+
+        // ==================== ZONE 2: GUNSMOKE (10 DAILY PRACTICES) ====================
+        {
+          id: "gs-1",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 1,
+          title: "1. Digital Calendar & Notifications",
+          subtitle: "Schedule everything",
+          description: "Put every bell schedule change, IEP meeting, duty post, grading block, and reminder into your digital calendar with smart alerts so nothing ambushes you."
+        },
+        {
+          id: "gs-2",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 2,
+          title: "2. Email Hours",
+          subtitle: "Schedule replies during school hours",
+          description: "Draft replies whenever convenient, but use 'Schedule Send' so messages arrive during contract hours—modeling healthy communication boundaries for families and staff."
+        },
+        {
+          id: "gs-3",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 3,
+          title: "3. Automate with AI",
+          subtitle: "Offload menial tasks",
+          description: "Delegate repetitive formatting, rubric tables, parent newsletter drafts, permission slips, and differentiated reading passages to AI so you focus on students."
+        },
+        {
+          id: "gs-4",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 4,
+          title: "4. AI as an Assistant",
+          subtitle: "Talk & get 5 takeaways",
+          description: "Use voice mode to brainstorm lesson ideas or debrief after a busy day, then ask your AI assistant to summarize the conversation into 5 clear, actionable takeaways."
+        },
+        {
+          id: "gs-5",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 5,
+          title: "5. Record Conferences",
+          subtitle: "Keep eye contact; AI transcribes",
+          description: "With permission, record planning or parent conferences so you can stay fully present and maintain eye contact while AI transcribes notes and action items."
+        },
+        {
+          id: "gs-6",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 6,
+          title: "6. Basic Vibe-Coding",
+          subtitle: "Build simple tools with plain-English prompts",
+          description: "Describe the exact classroom utility you need—like a custom countdown timer, random name picker, or noise meter—in plain English and generate a single-file web tool."
+        },
+        {
+          id: "gs-7",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 7,
+          title: "7. AI-Formatted Reviews",
+          subtitle: "Kahoot!, Blooket, Gimkit, Quizlet",
+          description: "Prompt AI to export your unit vocabulary and questions directly into CSV or import-ready templates for Kahoot!, Blooket, Gimkit, and Quizlet in seconds."
+        },
+        {
+          id: "gs-8",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 8,
+          title: "8. Alarms & Custom Music",
+          subtitle: "Use computer alarms & music for smooth transitions",
+          description: "Pair scheduled computer alarms with upbeat instrumental tracks or transition cues so students shift smoothly between warm-ups, stations, and wrap-ups."
+        },
+        {
+          id: "gs-9",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 9,
+          title: "9. Color, Letter & Number Seating",
+          subtitle: "Group organization (Tables A–D, Seats 1–4)",
+          description: "Label table groups by Color/Letter (A, B, C, D) and individual spots by Number (1–4) to instantly assign roles ('All #2s grab supplies; Group B shares first')."
+        },
+        {
+          id: "gs-10",
+          zone: "gunsmoke",
+          zoneLabel: "Zone 2: Dodge City Classroom Survival Guide",
+          number: 10,
+          title: "10. Colored Paper Assignments",
+          subtitle: "Monitor off-task groups at a glance",
+          description: "Print station tasks, exit tickets, or differentiated tiers on distinct colored paper so you can scan the room from across the floor and spot who needs support."
+        },
+
+        // ==================== ZONE 3: YELLOWSTONE (10 DIGITAL RESOURCES) ====================
+        {
+          id: "ys-1",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 1,
+          title: "1. temp-mail.org",
+          subtitle: "Disposable Email",
+          description: "Protect your school inbox from promotional spam when testing new EdTech trials or signing up for one-off downloads.",
+          links: [
+            { label: "temp-mail.org", url: "https://temp-mail.org" }
+          ]
+        },
+        {
+          id: "ys-2",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 2,
+          title: "2. Canva",
+          subtitle: "Visual Design & Templates",
+          description: "Create anchor charts, slide decks, newsletters, certificates, and classroom posters rapidly using free Canva for Education templates.",
+          links: [
+            { label: "Canva", url: "https://www.canva.com" }
+          ]
+        },
+        {
+          id: "ys-3",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 3,
+          title: "3. Wayground",
+          subtitle: "Guided Learning & Checkpoints",
+          description: "Formerly Quizizz—deliver interactive lessons, self-paced checkpoints, and real-time formative assessments across student devices.",
+          links: [
+            { label: "Wayground", url: "https://wayground.com" }
+          ]
+        },
+        {
+          id: "ys-4",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 4,
+          title: "4. Plickers",
+          subtitle: "Paper-Card Quick Polls",
+          description: "Gather instant whole-class formative data without student devices—students hold up printed cards while you scan the room with your phone or tablet.",
+          links: [
+            { label: "plickers.com", url: "https://www.plickers.com" }
+          ]
+        },
+        {
+          id: "ys-5",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 5,
+          title: "5. Gemini Notebook",
+          subtitle: "Source-Grounded Research",
+          description: "Upload your own curriculum PDFs, standards, and notes into Gemini Notebook to generate grounded study guides, audio overviews, and lesson plans without hallucinations.",
+          links: [
+            { label: "Gemini Notebook", url: "https://notebook.google.com" }
+          ]
+        },
+        {
+          id: "ys-6",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 6,
+          title: "6. Gamified Review Suite",
+          subtitle: "Kahoot!, Blooket, Gimkit, Quizlet",
+          description: "Turn vocabulary drills and unit test prep into high-energy, student-favorite review games in minutes.",
+          links: [
+            { label: "Kahoot!", url: "https://kahoot.com" },
+            { label: "Blooket", url: "https://www.blooket.com" },
+            { label: "Gimkit", url: "https://www.gimkit.com" },
+            { label: "Quizlet", url: "https://quizlet.com" }
+          ]
+        },
+        {
+          id: "ys-7",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 7,
+          title: "7. Interactive Presentations",
+          subtitle: "Pear Deck, Nearpod, Curipod, Prezi",
+          description: "Transform passive lectures into two-way interactive slides with embedded polls, drawing prompts, and live student responses.",
+          links: [
+            { label: "Pear Deck", url: "https://www.peardeck.com" },
+            { label: "Nearpod", url: "https://nearpod.com" },
+            { label: "Curipod", url: "https://curipod.com" },
+            { label: "Prezi", url: "https://prezi.com" }
+          ]
+        },
+        {
+          id: "ys-8",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 8,
+          title: "8. Clean Scans & Printouts",
+          subtitle: "Genius Scan & PrintFriendly",
+          description: "Digitize student work cleanly from your phone camera and strip ads/clutter from web articles before printing classroom handouts.",
+          links: [
+            { label: "Genius Scan", url: "https://www.thegrizzlylabs.com" },
+            { label: "PrintFriendly", url: "https://www.printfriendly.com" }
+          ]
+        },
+        {
+          id: "ys-9",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 9,
+          title: "9. Collaborative Whiteboards",
+          subtitle: "Padlet, Excalidraw, Jotboard",
+          description: "Give every group a shared digital canvas for brainstorming, gallery walks, mind-mapping, and visual problem solving.",
+          links: [
+            { label: "Padlet", url: "https://padlet.com" },
+            { label: "Excalidraw", url: "https://excalidraw.com" },
+            { label: "Jotboard", url: "https://jotboard.co" }
+          ]
+        },
+        {
+          id: "ys-6",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 6,
+          title: "6. Gamified Review Suite",
+          subtitle: "Kahoot!, Blooket, Gimkit, Quizlet",
+          description: "Turn vocabulary drills and unit test prep into high-energy, student-favorite review games in minutes.",
+          links: [
+            { label: "Kahoot!", url: "https://kahoot.com" },
+            { label: "Blooket", url: "https://www.blooket.com" },
+            { label: "Gimkit", url: "https://www.gimkit.com" },
+            { label: "Quizlet", url: "https://quizlet.com" }
+          ]
+        },
+        {
+          id: "ys-7",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 7,
+          title: "7. Interactive Presentations",
+          subtitle: "Pear Deck, Nearpod, Curipod, Prezi",
+          description: "Transform passive lectures into two-way interactive slides with embedded polls, drawing prompts, and live student responses.",
+          links: [
+            { label: "Pear Deck", url: "https://www.peardeck.com" },
+            { label: "Nearpod", url: "https://nearpod.com" },
+            { label: "Curipod", url: "https://curipod.com" },
+            { label: "Prezi", url: "https://prezi.com" }
+          ]
+        },
+        {
+          id: "ys-8",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 8,
+          title: "8. Clean Scans & Printouts",
+          subtitle: "Genius Scan & PrintFriendly",
+          description: "Digitize student work cleanly from your phone camera and strip ads/clutter from web articles before printing classroom handouts.",
+          links: [
+            { label: "Genius Scan", url: "https://www.thegrizzlylabs.com/genius-scan" },
+            { label: "PrintFriendly", url: "https://www.printfriendly.com" }
+          ]
+        },
+        {
+          id: "ys-9",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 9,
+          title: "9. Collaborative Whiteboards",
+          subtitle: "Padlet, Excalidraw, Jotboard",
+          description: "Give every group a shared digital canvas for brainstorming, gallery walks, mind-mapping, and visual problem solving.",
+          links: [
+            { label: "Padlet", url: "https://padlet.com" },
+            { label: "Excalidraw", url: "https://excalidraw.com" },
+            { label: "Jotboard", url: "https://jotboard.com" }
+          ]
+        },
+        {
+          id: "ys-10",
+          zone: "yellowstone",
+          zoneLabel: "Zone 3: Yellowstone Dutton Ranch Resources",
+          number: 10,
+          title: "10. Instant Peer-to-Peer Sharing",
+          subtitle: "ToffeeShare & ShareDrop",
+          description: "Send large videos, slide decks, or handouts directly between nearby laptops and phones over encrypted peer-to-peer connections without logins.",
+          links: [
+            { label: "ToffeeShare", url: "https://toffeeshare.com" },
+            { label: "ShareDrop", url: "https://www.sharedrop.io" }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         APPLICATION STATE & STORAGE
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "wildWestTeachingProgress_v1";
+      let checkedSet = loadProgress();
+      let activeZone = "all";
+      let searchQuery = "";
+      let statusFilter = "all";
+      let currentSlideIndex = 0;
+      let toastTimeout = null;
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? new Set(parsed) : new Set();
+        } catch (err) {
+          return new Set();
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkedSet)));
+        } catch (err) {
+          // Ignore storage quota errors in restricted frames
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         DOM REFERENCES
+         ---------------------------------------------------------------------- */
+      const gridOregon = document.getElementById("grid-oregon");
+      const gridGunsmoke = document.getElementById("grid-gunsmoke");
+      const gridYellowstone = document.getElementById("grid-yellowstone");
+
+      const sectionOregon = document.getElementById("section-oregon");
+      const sectionGunsmoke = document.getElementById("section-gunsmoke");
+      const sectionYellowstone = document.getElementById("section-yellowstone");
+
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const searchInput = document.getElementById("searchInput");
+      const statusFilterSelect = document.getElementById("statusFilter");
+      const emptyState = document.getElementById("emptyState");
+      const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+
+      const totalProgressBadge = document.getElementById("totalProgressBadge");
+      const totalProgressFill = document.getElementById("totalProgressFill");
+      const progressBarAria = document.getElementById("progressBarAria");
+      const statOregon = document.getElementById("statOregon");
+      const statGunsmoke = document.getElementById("statGunsmoke");
+      const statYellowstone = document.getElementById("statYellowstone");
+
+      // Slide Modal Elements
+      const slideModal = document.getElementById("slideModal");
+      const slideCardLarge = document.getElementById("slideCardLarge");
+      const slideCounter = document.getElementById("slideCounter");
+      const slideCheckBtn = document.getElementById("slideCheckBtn");
+      const openPresentationBtn = document.getElementById("openPresentationBtn");
+      const closeSlideBtn = document.getElementById("closeSlideBtn");
+      const prevSlideBtn = document.getElementById("prevSlideBtn");
+      const nextSlideBtn = document.getElementById("nextSlideBtn");
+
+      // Confirm & Toast Elements
+      const confirmModal = document.getElementById("confirmModal");
+      const resetProgressBtn = document.getElementById("resetProgressBtn");
+      const cancelResetBtn = document.getElementById("cancelResetBtn");
+      const confirmResetBtn = document.getElementById("confirmResetBtn");
+      const exportPlanBtn = document.getElementById("exportPlanBtn");
+      const toastBanner = document.getElementById("toastBanner");
+      const toastMessage = document.getElementById("toastMessage");
+
+      /* ----------------------------------------------------------------------
+         HELPER: SHOW NON-BLOCKING TOAST
+         ---------------------------------------------------------------------- */
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.add("visible");
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.remove("visible");
+        }, 3200);
+      }
+
+      /* ----------------------------------------------------------------------
+         HELPER: ESCAPE HTML
+         ---------------------------------------------------------------------- */
+      function escapeHTML(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      /* ----------------------------------------------------------------------
+         HELPER: RESOLVE CORRESPONDING SLIDE IMAGE FILENAME
+         (oregon_01.png..10.png, gunsmoke_01.png..10.png, yellowstone_01.png..10.png)
+         ---------------------------------------------------------------------- */
+      function getSlideImagePath(item) {
+        const padded = String(item.number).padStart(2, "0");
+        return `${item.zone}_${padded}.png`;
+      }
+
+      /* ----------------------------------------------------------------------
+         RENDER CARDS FOR ALL THREE ZONES
+         ---------------------------------------------------------------------- */
+      function matchesFilters(item) {
+        if (activeZone !== "all" && item.zone !== activeZone) {
+          return false;
+        }
+        const isChecked = checkedSet.has(item.id);
+        if (statusFilter === "checked" && !isChecked) return false;
+        if (statusFilter === "unchecked" && isChecked) return false;
+
+        if (searchQuery.trim() !== "") {
+          const q = searchQuery.toLowerCase();
+          const haystack = [
+            item.title,
+            item.subtitle,
+            item.description,
+            item.statusBanner || "",
+            (item.actions || []).join(" "),
+            (item.links || []).map(l => l.label).join(" ")
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function renderCards() {
+        gridOregon.innerHTML = "";
+        gridGunsmoke.innerHTML = "";
+        gridYellowstone.innerHTML = "";
+
+        let visibleOregon = 0;
+        let visibleGunsmoke = 0;
+        let visibleYellowstone = 0;
+
+        TOOLKIT_ITEMS.forEach((item, globalIndex) => {
+          if (!matchesFilters(item)) return;
+
+          const isChecked = checkedSet.has(item.id);
+          const slideImagePath = getSlideImagePath(item);
+          const card = document.createElement("article");
+
+          if (item.zone === "oregon") {
+            visibleOregon++;
+            card.className = "crt-card" + (isChecked ? " is-checked" : "");
+            card.innerHTML = `
+              <div>
+                <div class="crt-status-bar">${escapeHTML(item.statusBanner)}</div>
+                <h3 class="crt-card-title">${escapeHTML(item.title)}</h3>
+                <div class="crt-card-sub">» ${escapeHTML(item.subtitle)}</div>
+                <p class="crt-card-desc">${escapeHTML(item.description)}</p>
+                <div class="crt-actions-list">
+                  ${item.actions.map(act => `<span class="crt-action-pill">${escapeHTML(act)}</span>`).join("")}
+                </div>
+              </div>
+              <div class="crt-card-footer">
+                <label class="check-toggle">
+                  <input type="checkbox" data-id="${item.id}" ${isChecked ? "checked" : ""} />
+                  <span>${isChecked ? "TRAIL CHECKED ✓" : "TRAIL CHECK-IN"}</span>
+                </label>
+                <a href="${escapeHTML(slideImagePath)}" class="slide-jump-btn" style="color: var(--crt-green);" data-slide-index="${globalIndex}">
+                  View Slide
+                </a>
+              </div>
+            `;
+            gridOregon.appendChild(card);
+          } else if (item.zone === "gunsmoke") {
+            visibleGunsmoke++;
+            card.className = "gs-card" + (isChecked ? " is-checked" : "");
+            card.innerHTML = `
+              <div>
+                <div class="gs-card-header">
+                  <span class="gs-badge">${item.number}</span>
+                  <div>
+                    <h3 class="gs-card-title">${escapeHTML(item.title)}</h3>
+                    <p class="gs-card-tagline">— ${escapeHTML(item.subtitle)}</p>
+                  </div>
+                </div>
+                <p class="gs-card-desc">${escapeHTML(item.description)}</p>
+              </div>
+              <div class="gs-card-footer">
+                <label class="check-toggle">
+                  <input type="checkbox" data-id="${item.id}" ${isChecked ? "checked" : ""} />
+                  <span>${isChecked ? "Habit Adopted ✓" : "Adopt Practice"}</span>
+                </label>
+                <a href="${escapeHTML(slideImagePath)}" class="slide-jump-btn" style="color: #1a1a1a;" data-slide-index="${globalIndex}">
+                  View Slide
+                </a>
+              </div>
+            `;
+            gridGunsmoke.appendChild(card);
+          } else if (item.zone === "yellowstone") {
+            visibleYellowstone++;
+            card.className = "ys-card" + (isChecked ? " is-checked" : "");
+            const linksHTML = item.links.map(link => `
+              <a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer" class="ys-launch-link">
+                <span>${escapeHTML(link.label)}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            `).join("");
+
+            card.innerHTML = `
+              <div>
+                <div class="ys-plaque">
+                  <h3 class="ys-card-title">${escapeHTML(item.title)}</h3>
+                  <p class="ys-card-sub">${escapeHTML(item.subtitle)}</p>
+                </div>
+                <p class="ys-card-desc">${escapeHTML(item.description)}</p>
+                <div class="ys-links-group">${linksHTML}</div>
+              </div>
+              <div class="ys-card-footer">
+                <label class="check-toggle">
+                  <input type="checkbox" data-id="${item.id}" ${isChecked ? "checked" : ""} />
+                  <span>${isChecked ? "Bookmarked ✓" : "Add to Toolkit"}</span>
+                </label>
+                <a href="${escapeHTML(slideImagePath)}" class="slide-jump-btn" style="color: var(--ys-brass-light);" data-slide-index="${globalIndex}">
+                  View Slide
+                </a>
+              </div>
+            `;
+            gridYellowstone.appendChild(card);
+          }
+        });
+
+        // Toggle section visibility based on active tab & search matches
+        sectionOregon.classList.toggle("hidden", visibleOregon === 0);
+        sectionGunsmoke.classList.toggle("hidden", visibleGunsmoke === 0);
+        sectionYellowstone.classList.toggle("hidden", visibleYellowstone === 0);
+
+        const totalVisible = visibleOregon + visibleGunsmoke + visibleYellowstone;
+        emptyState.classList.toggle("visible", totalVisible === 0);
+
+        updateProgressUI();
+      }
+
+      /* ----------------------------------------------------------------------
+         UPDATE PROGRESS TRACKER & ZONE COUNTERS
+         ---------------------------------------------------------------------- */
+      function updateProgressUI() {
+        const totalChecked = checkedSet.size;
+        const pct = Math.round((totalChecked / TOOLKIT_ITEMS.length) * 100);
+
+        totalProgressBadge.textContent = `${totalChecked} / 30 Checked Off`;
+        totalProgressFill.style.width = `${pct}%`;
+        progressBarAria.setAttribute("aria-valuenow", String(totalChecked));
+
+        const otCount = TOOLKIT_ITEMS.filter(i => i.zone === "oregon" && checkedSet.has(i.id)).length;
+        const gsCount = TOOLKIT_ITEMS.filter(i => i.zone === "gunsmoke" && checkedSet.has(i.id)).length;
+        const ysCount = TOOLKIT_ITEMS.filter(i => i.zone === "yellowstone" && checkedSet.has(i.id)).length;
+
+        statOregon.textContent = `${otCount} / 10`;
+        statGunsmoke.textContent = `${gsCount} / 10`;
+        statYellowstone.textContent = `${ysCount} / 10`;
+      }
+
+      /* ----------------------------------------------------------------------
+         TOGGLE ITEM CHECK STATE
+         ---------------------------------------------------------------------- */
+      function toggleItem(id) {
+        if (checkedSet.has(id)) {
+          checkedSet.delete(id);
+        } else {
+          checkedSet.add(id);
+        }
+        saveProgress();
+        renderCards();
+        if (slideModal.classList.contains("open")) {
+          renderSlideModal();
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         EVENT DELEGATION FOR CHECKBOXES & SLIDE JUMP BUTTONS
+         ---------------------------------------------------------------------- */
+      document.addEventListener("change", (e) => {
+        if (e.target && e.target.matches('input[type="checkbox"][data-id]')) {
+          toggleItem(e.target.getAttribute("data-id"));
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const jumpBtn = e.target.closest("[data-slide-index]");
+        if (jumpBtn) {
+          e.preventDefault();
+          const idx = parseInt(jumpBtn.getAttribute("data-slide-index"), 10);
+          if (!isNaN(idx)) {
+            openSlideMode(idx);
+          }
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         TABS & FILTER LISTENERS
+         ---------------------------------------------------------------------- */
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeZone = btn.getAttribute("data-zone");
+          renderCards();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderCards();
+      });
+
+      statusFilterSelect.addEventListener("change", (e) => {
+        statusFilter = e.target.value;
+        renderCards();
+      });
+
+      clearFiltersBtn.addEventListener("click", () => {
+        searchQuery = "";
+        statusFilter = "all";
+        activeZone = "all";
+        searchInput.value = "";
+        statusFilterSelect.value = "all";
+        tabButtons.forEach((b) => {
+          const isAll = b.getAttribute("data-zone") === "all";
+          b.classList.toggle("active", isAll);
+          b.setAttribute("aria-selected", String(isAll));
+        });
+        renderCards();
+      });
+
+      /* ----------------------------------------------------------------------
+         EXPORT PERSONAL ACTION PLAN (.TXT DOWNLOAD)
+         ---------------------------------------------------------------------- */
+      exportPlanBtn.addEventListener("click", () => {
+        const selected = TOOLKIT_ITEMS.filter(item => checkedSet.has(item.id));
+        const itemsToExport = selected.length > 0 ? selected : TOOLKIT_ITEMS;
+        const headerNote = selected.length > 0
+          ? `MY PERSONAL ACTION PLAN (${selected.length} of 30 Selected)`
+          : `COMPLETE 10x10x10 EDUCATOR'S TOOLKIT REFERENCE (All 30 Items)`;
+
+        const lines = [
+          "====================================================================",
+          "THE WILD WEST OF TEACHING: 30 WAYS TO SURVIVE & THRIVE",
+          headerNote,
+          "====================================================================",
+          ""
+        ];
+
+        const zones = [
+          { key: "oregon", name: "ZONE 1: THE OREGON TRAIL OF TEACHING (WEEKLY REFLECTIONS)" },
+          { key: "gunsmoke", name: "ZONE 2: GUNSMOKE / DODGE CITY SURVIVAL GUIDE (DAILY PRACTICES)" },
+          { key: "yellowstone", name: "ZONE 3: YELLOWSTONE DUTTON RANCH (DIGITAL RESOURCES)" }
+        ];
+
+        zones.forEach(z => {
+          const zItems = itemsToExport.filter(i => i.zone === z.key);
+          if (zItems.length > 0) {
+            lines.push(z.name);
+            lines.push("--------------------------------------------------------------------");
+            zItems.forEach(item => {
+              const mark = checkedSet.has(item.id) ? "[X]" : "[ ]";
+              lines.push(`${mark} ${item.title} — ${item.subtitle}`);
+              lines.push(`    ${item.description}`);
+              if (item.actions) {
+                lines.push(`    Actions: ${item.actions.join(" | ")}`);
+              }
+              if (item.links) {
+                lines.push(`    Links: ${item.links.map(l => `${l.label} (${l.url})`).join(", ")}`);
+              }
+              lines.push("");
+            });
+          }
+        });
+
+        lines.push("====================================================================");
+        lines.push("STAY GROUNDED • PROTECT YOUR PEACE • BUILD A CAREER THAT LASTS");
+        lines.push("====================================================================");
+
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Wild-West-of-Teaching-Action-Plan.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(
+          selected.length > 0
+            ? `Exported ${selected.length} checked item(s) to Action Plan (.txt)!`
+            : "Exported full 30-item Toolkit (.txt)!"
+        );
+      });
+
+      /* ----------------------------------------------------------------------
+         RESET PROGRESS CONFIRMATION MODAL
+         ---------------------------------------------------------------------- */
+      resetProgressBtn.addEventListener("click", () => {
+        confirmModal.classList.add("open");
+      });
+
+      cancelResetBtn.addEventListener("click", () => {
+        confirmModal.classList.remove("open");
+      });
+
+      confirmResetBtn.addEventListener("click", () => {
+        checkedSet.clear();
+        saveProgress();
+        renderCards();
+        if (slideModal.classList.contains("open")) {
+          renderSlideModal();
+        }
+        confirmModal.classList.remove("open");
+        showToast("Field progress cleared.");
+      });
+
+      /* ----------------------------------------------------------------------
+         PRESENTATION / SLIDE DECK MODE
+         ---------------------------------------------------------------------- */
+      function openSlideMode(index) {
+        currentSlideIndex = index;
+        slideModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderSlideModal();
+      }
+
+      function closeSlideMode() {
+        slideModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function renderSlideModal() {
+        const item = TOOLKIT_ITEMS[currentSlideIndex];
+        const isChecked = checkedSet.has(item.id);
+        const slideImagePath = getSlideImagePath(item);
+
+        slideCounter.textContent = `SLIDE ${currentSlideIndex + 1} OF ${TOOLKIT_ITEMS.length}`;
+        slideCheckBtn.textContent = isChecked ? "✓ Checked Off" : "Check Off Item";
+        slideCheckBtn.className = isChecked ? "btn btn-gold" : "btn";
+
+        slideCardLarge.className = `slide-card-large theme-${item.zone}`;
+
+        slideCardLarge.innerHTML = `
+          <div class="slide-header-row">
+            <span class="slide-zone-tag">${escapeHTML(item.zoneLabel)}</span>
+            <a href="${escapeHTML(slideImagePath)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.82rem; padding:0.38rem 0.75rem;">
+              Open Full Image ↗
+            </a>
+          </div>
+          <div class="slide-image-frame">
+            <img
+              src="${escapeHTML(slideImagePath)}"
+              alt="${escapeHTML(item.title)} — ${escapeHTML(item.subtitle)}"
+              class="slide-preview-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <div class="slide-image-fallback">
+              <strong>Slide Image Not Found</strong><br/>
+              Place <code>${escapeHTML(slideImagePath)}</code> in the same repository folder as <code>index.html</code> to display the visual slide here.
+            </div>
+          </div>
+          <h2 class="slide-main-title" id="slideModalTitle" style="font-size: clamp(1.3rem, 2.8vw, 1.95rem);">${escapeHTML(item.title)}</h2>
+          <p class="slide-main-sub" style="font-size: clamp(0.95rem, 1.8vw, 1.15rem); margin-bottom: 0.65rem;">${escapeHTML(item.subtitle)}</p>
+          <p class="slide-main-body" style="font-size: clamp(0.92rem, 1.6vw, 1.05rem); margin-bottom: 0.85rem;">${escapeHTML(item.description)}</p>
+          ${item.actions ? `<div style="display:flex; flex-wrap:wrap; gap:0.65rem;">${item.actions.map(a => `<span style="border:2px solid currentColor; padding:0.35rem 0.75rem; border-radius:4px; font-weight:700; font-size:0.88rem;">${escapeHTML(a)}</span>`).join("")}</div>` : ""}
+          ${item.links ? `<div style="display:flex; flex-wrap:wrap; gap:0.65rem;">${item.links.map(l => `<a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer" class="ys-launch-link" style="font-size:0.9rem; padding:0.45rem 0.85rem;">Launch ${escapeHTML(l.label)} ↗</a>`).join("")}</div>` : ""}
+        `;
+      }
+
+      openPresentationBtn.addEventListener("click", () => openSlideMode(0));
+      closeSlideBtn.addEventListener("click", closeSlideMode);
+
+      slideCheckBtn.addEventListener("click", () => {
+        const item = TOOLKIT_ITEMS[currentSlideIndex];
+        toggleItem(item.id);
+      });
+
+      prevSlideBtn.addEventListener("click", () => {
+        currentSlideIndex = (currentSlideIndex - 1 + TOOLKIT_ITEMS.length) % TOOLKIT_ITEMS.length;
+        renderSlideModal();
+      });
+
+      nextSlideBtn.addEventListener("click", () => {
+        currentSlideIndex = (currentSlideIndex + 1) % TOOLKIT_ITEMS.length;
+        renderSlideModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (confirmModal.classList.contains("open") && e.key === "Escape") {
+          confirmModal.classList.remove("open");
+          return;
+        }
+        if (!slideModal.classList.contains("open")) return;
+        if (e.key === "Escape") closeSlideMode();
+        if (e.key === "ArrowLeft") {
+          currentSlideIndex = (currentSlideIndex - 1 + TOOLKIT_ITEMS.length) % TOOLKIT_ITEMS.length;
+          renderSlideModal();
+        }
+        if (e.key === "ArrowRight") {
+          currentSlideIndex = (currentSlideIndex + 1) % TOOLKIT_ITEMS.length;
+          renderSlideModal();
+        }
+      });
+
+      // Initial render on load
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
