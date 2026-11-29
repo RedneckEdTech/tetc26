@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>Stage 2 Chamber Terminal — Transfiguration • Order of Merlin</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne Base Tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', ui-monospace, monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+      /* 2. Stage 2 Second Class Purple Ribbon Tokens (dignified satin amethyst, high contrast) */
+      --ribbon-purple: #b89af5;
+      --ribbon-purple-bg: #211738;
+      --ribbon-purple-border: #6849a6;
+      --ribbon-purple-text: #ebe2ff;
+      --ribbon-purple-tint: color-mix(in srgb, var(--ribbon-purple) 14%, transparent);
+
+      /* 3. Shared Design Foundation Tokens */
+      --positive: #52d19c;
+      --positive-bg: #102a24;
+      --positive-border: #2c7a5f;
+      --warning: #e6b450;
+      --warning-bg: #2c2312;
+      --error-bg: #2d1418;
+      --focus: var(--primary);
+
+      /* Type scale — Focused Tool */
+      --display-size:  clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size:  clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size:     clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size:    0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .hidden { display: none !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    p { margin: 0; }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .badge-purple {
+      background: var(--ribbon-purple-bg);
+      color: var(--ribbon-purple-text);
+      border: 1px solid var(--ribbon-purple-border);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    .badge-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+    }
+
+    /* Panels & Recessed Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Form Controls */
+    label.field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input:hover, select:hover, textarea:hover {
+      border-color: var(--tertiary);
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--primary);
+    }
+    .mono-input {
+      font-family: var(--font-label) !important;
+      letter-spacing: 0.04em;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn-purple {
+      background: var(--ribbon-purple-bg);
+      color: var(--ribbon-purple-text);
+      border: 1px solid var(--ribbon-purple-border);
+    }
+    .btn-purple:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--ribbon-purple-bg) 75%, var(--ribbon-purple));
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Inline feedback */
+    .inline-msg {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      border: 1px solid transparent;
+    }
+    .inline-msg.msg-error {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .inline-msg.msg-success {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+    .inline-msg.msg-info {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    /* Entry Gate View */
+    .entry-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: var(--space-lg);
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+    }
+    .entry-card {
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .entry-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .crest-box {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded-lg);
+      background: var(--ribbon-purple-bg);
+      border: 1px solid var(--ribbon-purple-border);
+      color: var(--ribbon-purple-text);
+    }
+    .row-align-end {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .row-align-end .field-grow {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Main Page Shell */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-lede {
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    /* Master Countdown Clock Widget */
+    .clock-panel {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .clock-readout-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .clock-digits {
+      font-family: var(--font-label);
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+    .clock-digits.clock-warn { color: var(--warning); }
+    .clock-digits.clock-urgent { color: var(--error); }
+    .clock-digits.clock-done { color: var(--positive); }
+
+    .clock-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pacing-cue-bar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .pacing-cue-bar strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* House Registry Strip */
+    .registry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .hatstall-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .hatstall-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .column-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Section Header Inside Panels */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Preset Bar */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Form Grid */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .form-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xs);
+    }
+    .field-toolbar label.field-label {
+      margin-bottom: 0;
+    }
+
+    /* Prompt Output */
+    .prompt-well-wrap {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .prompt-pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Refinement Cards Grid */
+    .refinement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .refinement-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+    .refinement-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .refinement-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Marauder's Map Checklist */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ribbon-purple);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .checklist-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quest-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quest-item:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+    }
+    .quest-item.is-done {
+      border-color: var(--ribbon-purple-border);
+      background: color-mix(in srgb, var(--ribbon-purple-bg) 55%, var(--surface-container-low));
+    }
+    .quest-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      margin-top: 2px;
+      accent-color: var(--ribbon-purple);
+      cursor: pointer;
+    }
+    .quest-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .quest-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .quest-desc {
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Scoring Rubric Mini-Strip */
+    .scoring-strip {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Collapsible Liquid Luck Drawer */
+    details.rescue-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    details.rescue-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      min-height: 36px;
+    }
+    details.rescue-drawer summary::-webkit-details-marker { display: none; }
+    .rescue-content {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Gate 2 Celebration & Keeper's Bonus Trial #2 */
+    .celebration-banner {
+      background: linear-gradient(145deg, var(--ribbon-purple-bg), var(--surface-container));
+      border: 1px solid var(--ribbon-purple-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: gateReveal var(--dur-long) var(--ease-out);
+    }
+    @keyframes gateReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .celebration-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .ribbon-medallion {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 2px solid var(--ribbon-purple);
+      display: grid;
+      place-items: center;
+      color: var(--ribbon-purple-text);
+    }
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .ledger-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .ledger-figure {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-top: var(--space-xs);
+    }
+    .bonus-trial-box {
+      background: var(--background);
+      border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .terminal-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-header {
+        grid-template-columns: 1fr;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .registry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .form-grid-2,
+      .registry-strip,
+      .ledger-grid {
+        grid-template-columns: 1fr;
+      }
+      .row-align-end {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CHAMBER ENTRY PASSWORD GATE -->
+  <main id="entry-gate" class="entry-shell" aria-label="Chamber Stage 2 Entry Seal">
+    <section class="panel entry-card">
+      <div class="entry-brand">
+        <div class="crest-box" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            <circle cx="12" cy="16" r="1.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="badge badge-purple">Order of Merlin • Second Class</span>
+          <h1 class="title" style="margin-top: var(--space-xs);">Chamber Stage 2: <em>Transfiguration</em></h1>
+        </div>
+      </div>
+
+      <p class="muted-note">
+        This chamber terminal translates your House’s Stage 1 unplugged tabletop game into a standalone offline HTML web artifact via Google Gemini Canvas. Enter your Stage 1 Gate Cipher (or Headmaster override) to unseal the workspace.
+      </p>
+
+      <div class="row-align-end">
+        <div class="field-grow">
+          <label for="entry-passcode" class="field-label">Stage 1 Entry Passcode</label>
+          <input type="password" id="entry-passcode" class="mono-input" autocomplete="off" onkeydown="handleEntryKey(event)">
+        </div>
+        <button type="button" class="btn-primary" onclick="unlockEntryGate()">Unseal Terminal</button>
+      </div>
+
+      <div id="entry-msg" class="inline-msg msg-error hidden" role="status" aria-live="polite"></div>
+
+      <details class="rescue-drawer">
+        <summary>
+          <span>Need the Headmaster’s Entry Cue?</span>
+          <span class="coord-label">Reveal</span>
+        </summary>
+        <div class="rescue-content">
+          <p>Enter the cipher that unlocked your Stage 1 White Ribbon (<strong>12D6</strong> or <strong>1206</strong> — 12 index cards + 2 D6 dice) or use a universal Headmaster bypass (<strong>MUGGLE</strong>, <strong>MERLIN</strong>, or <strong>TRANSFIGURE</strong>).</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- MAIN STAGE 2 CHAMBER TERMINAL -->
+  <div id="terminal-main" class="page-grid hidden">
+
+    <!-- HERO HEADER & 10:00 MASTER COUNTDOWN TIMER -->
+    <header class="hero-header">
+      <div>
+        <div class="hero-meta-row">
+          <span class="badge badge-purple">Second Class • Purple Ribbon</span>
+          <span class="badge badge-brass">Zero-Dependency Offline Terminal</span>
+        </div>
+        <h1 class="title">Chamber Stage 2: <em>Transfiguration</em> Terminal</h1>
+        <p class="deck-brass">stage2_transfiguration_terminal.html • Google Gemini Canvas Incantation Engine</p>
+        <p class="hero-lede">
+          Take your physical 12-card and 2 D6 dice prototype from Muggle Studies and transfigure it into an interactive, standalone HTML classroom game that runs offline with zero external dependencies.
+        </p>
+      </div>
+
+      <!-- Built-in 10:00 Countdown Clock -->
+      <section class="panel clock-panel" aria-label="10-Minute Chamber Countdown Timer">
+        <div class="clock-top">
+          <span class="coord-label">Chamber Clock • 10:00 Limit</span>
+          <span id="timer-status-badge" class="badge">Standby</span>
+        </div>
+        <div class="clock-readout-row">
+          <div id="timer-display" class="clock-digits" aria-live="off">10:00</div>
+          <div class="clock-controls">
+            <button type="button" id="btn-timer-start" class="btn-primary btn-sm" onclick="toggleTimer()">Start Clock</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="resetTimer(this)">Reset 10:00</button>
+            <button type="button" id="btn-sound-toggle" class="btn-secondary btn-sm" onclick="toggleSound()">Chime: On</button>
+          </div>
+        </div>
+        <div id="pacing-cue-bar" class="pacing-cue-bar">
+          <strong>0:00 Launch Cue:</strong> Enter Stage 1 parameters, generate your Canvas Incantation, and start the 10-minute clock.
+        </div>
+      </section>
+    </header>
+
+    <!-- HOUSE & TABLE REGISTRY -->
+    <section class="panel-low" aria-label="House Table Registry">
+      <div class="registry-strip">
+        <div>
+          <label for="reg-house" class="field-label">Hogwarts House</label>
+          <select id="reg-house" onchange="saveRegistry()">
+            <option value="Gryffindor">Gryffindor</option>
+            <option value="Ravenclaw">Ravenclaw</option>
+            <option value="Hufflepuff">Hufflepuff</option>
+            <option value="Slytherin">Slytherin</option>
+          </select>
+        </div>
+        <div>
+          <label for="reg-table" class="field-label">Table Number (1–8)</label>
+          <select id="reg-table" onchange="saveRegistry()">
+            <option value="1">Table 1</option>
+            <option value="2">Table 2</option>
+            <option value="3">Table 3</option>
+            <option value="4">Table 4</option>
+            <option value="5">Table 5</option>
+            <option value="6">Table 6</option>
+            <option value="7">Table 7</option>
+            <option value="8">Table 8</option>
+          </select>
+        </div>
+        <div>
+          <label for="reg-scribe" class="field-label">Designated Scribe</label>
+          <input type="text" id="reg-scribe" oninput="saveRegistry()">
+        </div>
+        <div>
+          <label class="field-label" for="reg-hatstall">Sorting Hat Perk</label>
+          <label class="hatstall-toggle">
+            <input type="checkbox" id="reg-hatstall" onchange="saveRegistry()">
+            <span>Hatstall Loyalty (+5 pts)</span>
+          </label>
+        </div>
+        <div>
+          <button type="button" class="btn-secondary" onclick="lockTerminal()" title="Re-seal Chamber Entry Gate">Seal Gate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIMARY TWO-COLUMN WORKSPACE -->
+    <div class="workspace-grid">
+
+      <!-- LEFT COLUMN: GEMINI CANVAS INCANTATION GENERATOR -->
+      <div class="column-stack">
+        <section class="panel" aria-label="Google Gemini Canvas Prompt Generator">
+          <div class="section-head">
+            <div>
+              <span class="coord-label">Phase 1 &amp; 2 • Incantation Compiler</span>
+              <h2 class="section-heading" style="margin-top: var(--space-xs);">Google Gemini Canvas Prompt Generator</h2>
+            </div>
+            <span id="param-readiness" class="badge">0 / 5 Parameters</span>
+          </div>
+
+          <div class="preset-bar">
+            <span class="coord-label" style="color: var(--on-surface-variant);">Sample Blueprints:</span>
+            <button type="button" class="btn-secondary btn-sm" onclick="loadPreset('science')">Science: Energy Web</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="loadPreset('history')">History: Bill of Rights</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="loadPreset('math')">Math: Fraction Race</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="clearPromptFields(this)">Clear Fields</button>
+          </div>
+
+          <div class="form-stack">
+            <div class="form-grid-2">
+              <div>
+                <label for="input-title" class="field-label">Stage 1 Game Title</label>
+                <input type="text" id="input-title" oninput="handlePromptInput()">
+              </div>
+              <div>
+                <label for="input-grade" class="field-label">Target Grade Band</label>
+                <select id="input-grade" onchange="handlePromptInput()">
+                  <option value="Elementary (Grades K–5)">Elementary (Grades K–5)</option>
+                  <option value="Middle School (Grades 6–8)" selected>Middle School (Grades 6–8)</option>
+                  <option value="High School (Grades 9–12)">High School (Grades 9–12)</option>
+                  <option value="Higher Ed / Adult PD">Higher Ed / Adult PD</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label for="input-subject" class="field-label">Content Subject</label>
+                <select id="input-subject" onchange="handlePromptInput()">
+                  <option value="Science / STEM">Science / STEM</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="English Language Arts">English Language Arts</option>
+                  <option value="Social Studies / History">Social Studies / History</option>
+                  <option value="World Languages">World Languages</option>
+                  <option value="Arts / Interdisciplinary">Arts / Interdisciplinary</option>
+                </select>
+              </div>
+              <div>
+                <label for="input-standard" class="field-label">Target Concept / Curriculum Standard</label>
+                <input type="text" id="input-standard" oninput="handlePromptInput()">
+              </div>
+            </div>
+
+            <div>
+              <div class="field-toolbar">
+                <label for="input-cards" class="field-label">The 12 Challenge Cards (4 Recall • 4 Application • 4 Wildcard)</label>
+                <button type="button" class="btn-secondary btn-sm" onclick="insertCardSkeleton()">Insert 12-Card Skeleton</button>
+              </div>
+              <textarea id="input-cards" rows="7" oninput="handlePromptInput()"></textarea>
+            </div>
+
+            <div>
+              <div class="field-toolbar">
+                <label for="input-rules" class="field-label">2 D6 Movement &amp; Sticky-Note Rules</label>
+                <button type="button" class="btn-secondary btn-sm" onclick="insertDefaultRules()">Insert 2 D6 Roll Table</button>
+              </div>
+              <textarea id="input-rules" rows="4" oninput="handlePromptInput()"></textarea>
+            </div>
+          </div>
+
+          <!-- Compiled Output Well -->
+          <div class="prompt-well-wrap">
+            <div class="prompt-actions">
+              <span class="coord-label">Compiled Stage 2 Canvas Incantation</span>
+              <div class="btn-group">
+                <button type="button" class="btn-primary" onclick="copyMainPrompt()">Copy Incantation</button>
+                <button type="button" class="btn-secondary" onclick="downloadPromptTxt()">Export .txt</button>
+              </div>
+            </div>
+            <div class="observation-well">
+              <pre id="compiled-prompt-output" class="prompt-pre"></pre>
+            </div>
+            <div id="copy-feedback" class="inline-msg msg-success hidden" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- TARGETED CANVAS REFINEMENT PROMPTS -->
+        <section class="panel" aria-label="Targeted Gemini Canvas Refinement Prompts">
+          <div class="section-head">
+            <div>
+              <span class="coord-label">Follow-Up Spells • Side-by-Side Workspace</span>
+              <h2 class="section-heading" style="margin-top: var(--space-xs);">Targeted Canvas Refinement Prompts</h2>
+            </div>
+            <span class="badge badge-purple">Optional Polish</span>
+          </div>
+          <p class="muted-note" style="margin-bottom: var(--space-md);">
+            Verify your 12 cards and 2 D6 dice mechanics function first. Once playable in Canvas, cast any follow-up refinement below to elevate theme, motion, or Chromebook layout.
+          </p>
+          <div class="refinement-grid">
+            <div class="refinement-card">
+              <div>
+                <div class="refinement-title">1. Visual Styling (Parchment &amp; Purple)</div>
+                <p class="refinement-body" style="margin-top: var(--space-xs);">
+                  Adjust the CSS theme in Canvas to match a wizarding parchment aesthetic with deep purple accent borders (#5b21b6) and gold highlights (#e3a857).
+                </p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" onclick="copyRefinement(0, this)">Copy Style Prompt</button>
+            </div>
+
+            <div class="refinement-card">
+              <div>
+                <div class="refinement-title">2. Animation Polish</div>
+                <p class="refinement-body" style="margin-top: var(--space-xs);">
+                  Add an animated dice roll shake effect and a celebratory victory banner whenever a player lands on the final space.
+                </p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" onclick="copyRefinement(1, this)">Copy Motion Prompt</button>
+            </div>
+
+            <div class="refinement-card">
+              <div>
+                <div class="refinement-title">3. Chromebook &amp; Mobile Layout</div>
+                <p class="refinement-body" style="margin-top: var(--space-xs);">
+                  Ensure the game layout flexes cleanly on both Chromebook screens and mobile devices with a vertical stacking layout.
+                </p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" onclick="copyRefinement(2, this)">Copy Layout Prompt</button>
+            </div>
+
+            <div class="refinement-card">
+              <div>
+                <div class="refinement-title">4. Emergency 1-Button Simplifier</div>
+                <p class="refinement-body" style="margin-top: var(--space-xs);">
+                  Simplify to a clean 1-button card cycler with random 2D6 dice roll and all JavaScript wrapped inside a single &lt;script&gt; tag.
+                </p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" onclick="copyRefinement(3, this)">Copy Rescue Prompt</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: MARAUDER'S MAP CHECKLIST, LIQUID LUCK, GATE 2 LOCK -->
+      <div class="column-stack">
+
+        <!-- 6-PHASE MARAUDER'S MAP STAGE 2 QUEST CHECKLIST -->
+        <section class="panel" aria-label="Marauder's Map Stage 2 Quest Checklist">
+          <div class="section-head">
+            <div>
+              <span class="coord-label">Chamber Audit Trail</span>
+              <h2 class="section-heading" style="margin-top: var(--space-xs);">Marauder’s Map • Stage 2 Checklist</h2>
+            </div>
+            <span id="checklist-progress-badge" class="badge badge-purple">0 / 6 Complete</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="checklist-progress-fill" class="progress-fill"></div>
+          </div>
+
+          <div id="checklist-container" class="checklist-list">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="scoring-strip">
+            <span>Base Clear: <strong style="color: var(--primary);">+25 pts</strong></span>
+            <span>Speed: <strong style="color: var(--on-surface);">+10 / +5 / +3</strong></span>
+            <span>Keeper’s Bonus #2: <strong style="color: var(--positive);">+15 pts</strong></span>
+          </div>
+        </section>
+
+        <!-- FELIX FELICIS LIQUID LUCK RESCUE CARD -->
+        <details class="rescue-drawer">
+          <summary>
+            <span>Felix Felicis • Stage 2 “Liquid Luck” Scaffold</span>
+            <span class="badge badge-brass">3:00 Nudge</span>
+          </summary>
+          <div class="rescue-content">
+            <p><strong>Code Overwhelmed?</strong> Tell Gemini Canvas: <em>“Simplify to a clean 1-button card cycler with random 2D6 dice roll.”</em></p>
+            <p><strong>Preview Blank?</strong> Double-check that all JavaScript is wrapped inside a single <code>&lt;script&gt;</code> tag and zero external CDN links were added.</p>
+            <p><strong>Chamber Gate 2 Clue:</strong> Combine your <strong>2 D6</strong> dice with your <strong>HTML</strong> format (<strong>2D6HTML</strong> or <strong>2062</strong>).</p>
+          </div>
+        </details>
+
+        <!-- CHAMBER GATE 2 VERIFICATION LOCK -->
+        <section id="gate2-section" class="panel" aria-label="Chamber Gate 2 Verification Lock">
+          <div class="section-head">
+            <div>
+              <span class="coord-label">Chamber Seal • Verification Cipher</span>
+              <h2 class="section-heading" style="margin-top: var(--space-xs);">Chamber Gate 2 Lock</h2>
+            </div>
+            <span id="gate2-status-badge" class="badge">Locked</span>
+          </div>
+
+          <!-- Locked Form -->
+          <div id="gate2-locked-view">
+            <p class="muted-note" style="margin-bottom: var(--space-md);">
+              Once your exported offline HTML game runs cleanly in a new local browser tab, combine your <strong>2 D6 dice mechanics</strong> with your <strong>standalone HTML format</strong> to forge the verification cipher.
+            </p>
+            <div class="row-align-end">
+              <div class="field-grow">
+                <label for="gate2-cipher-input" class="field-label">Chamber Gate 2 Cipher</label>
+                <input type="text" id="gate2-cipher-input" class="mono-input" autocomplete="off" onkeydown="handleGate2Key(event)">
+              </div>
+              <button type="button" class="btn-primary" onclick="submitGate2Cipher()">Crack Gate 2</button>
+            </div>
+            <div id="gate2-error-msg" class="inline-msg msg-error hidden" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Conquered Celebration View -->
+          <div id="gate2-conquered-view" class="hidden">
+            <div class="celebration-banner">
+              <div class="celebration-head">
+                <div class="ribbon-medallion" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="badge badge-purple">Order of Merlin • Second Class</span>
+                  <h3 class="section-heading" style="margin-top: var(--space-xs);">Chamber Gate 2 Conquered!</h3>
+                </div>
+              </div>
+
+              <p class="muted-note">
+                Transfiguration complete. Display your <strong>Purple Ribbon</strong> proudly on your House Table Tent!
+              </p>
+
+              <!-- Live House Point Ledger -->
+              <div class="ledger-grid">
+                <div class="ledger-tile">
+                  <span class="coord-label">Base Gate Clear</span>
+                  <div class="ledger-figure">+25 pts</div>
+                </div>
+                <div class="ledger-tile">
+                  <span class="coord-label">Stage 2 House Total</span>
+                  <div id="stage2-total-points" class="ledger-figure">25 pts</div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div>
+                  <label for="speed-honor-select" class="field-label">Speed Honor (Headmaster Awarded)</label>
+                  <select id="speed-honor-select" onchange="updateScoring()">
+                    <option value="0">Standard Finish (+0 pts)</option>
+                    <option value="10">1st House to Crack Gate (+10 pts)</option>
+                    <option value="5">2nd House to Crack Gate (+5 pts)</option>
+                    <option value="3">3rd House to Crack Gate (+3 pts)</option>
+                  </select>
+                </div>
+                <div style="display:flex; align-items:end;">
+                  <button type="button" class="btn-secondary" style="width:100%;" onclick="copyStage2Summary(this)">Copy Stage 2 Ledger</button>
+                </div>
+              </div>
+
+              <!-- Keeper's Bonus Trial #2 Interactive Extension -->
+              <div class="bonus-trial-box">
+                <div class="quest-title-row">
+                  <span class="badge badge-brass">Early Finisher Side Quest • +15 Pts</span>
+                  <span id="bonus2-status" class="badge">Pending</span>
+                </div>
+                <div>
+                  <h4 class="subhead" style="font-family: var(--font-headline); font-weight: 500;">Keeper’s Bonus Trial #2 • Transfiguration</h4>
+                  <p class="muted-note" style="margin-top: var(--space-xs); font-size: 0.875rem;">
+                    Record 2 concrete classroom workflows where an offline HTML game solves a district technology barrier before the 10:00 timer expires:
+                  </p>
+                </div>
+
+                <div>
+                  <label for="bonus-lms" class="field-label">1. District Filter / LMS Integration Workflow</label>
+                  <textarea id="bonus-lms" rows="2" oninput="saveBonusInputs()"></textarea>
+                </div>
+                <div>
+                  <label for="bonus-station" class="field-label">2. Student Offline / Chromebook Station Workflow</label>
+                  <textarea id="bonus-station" rows="2" oninput="saveBonusInputs()"></textarea>
+                </div>
+
+                <div class="btn-group">
+                  <button type="button" id="btn-claim-bonus2" class="btn-purple" onclick="toggleBonus2Claim()">Claim +15 Bonus Points</button>
+                </div>
+                <div id="bonus2-msg" class="inline-msg msg-info hidden" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <footer class="terminal-footer">
+      <span>Department of Magical Education • The Merlin Trials (Stage 2 of 3: Transfiguration)</span>
+      <span>Zero-Dependency Offline Architecture • Proceed to Chamber Stage 3: Charms upon Gate Release</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       STATE & CONSTANTS (All strings backtick-escaped per defensive JS)
+    ================================================================ */
+    const ENTRY_CODES = [`12D6`, `1206`, `MUGGLE`, `MERLIN`, `TRANSFIGURE`, `ALOHOMORA`];
+    const GATE2_CODES = [`2D6HTML`, `2062`, `TRANSFIGURE`, `MERLIN`];
+
+    const QUEST_PHASES = [
+      {
+        id: `phase1`,
+        title: `1. Terminal Ingestion (Stage 1 Data Transfer)`,
+        statusTag: `Concept locked`,
+        desc: `Enter your Stage 1 Game Title, grade band, subject, standard, 12 challenge cards, and 2 D6 movement rules into the generator.`
+      },
+      {
+        id: `phase2`,
+        title: `2. Canvas Prompt Cast (Incantation Execution)`,
+        statusTag: `Canvas active`,
+        desc: `Copy the compiled Transfiguration Incantation and paste it into Google Gemini Canvas (gemini.google.com) to inspect the side-by-side build.`
+      },
+      {
+        id: `phase3`,
+        title: `3. Digital HUD & Deck (Card Component Verification)`,
+        statusTag: `Cards functional`,
+        desc: `Inspect the live Canvas preview and verify all 12 challenge cards appear with answer-reveal buttons and point triggers (+1, +2, Wildcard).`
+      },
+      {
+        id: `phase4`,
+        title: `4. Dice Roller & Track (Movement Logic)`,
+        statusTag: `Dice rolling`,
+        desc: `Test the interactive 2 D6 dice button to confirm random rolls (2–12) advance player tokens along the 15–20 space board track.`
+      },
+      {
+        id: `phase5`,
+        title: `5. Offline HTML Export (Local Resilience Check)`,
+        statusTag: `Runs offline`,
+        desc: `Download the generated HTML file from Canvas and open it in a new browser tab locally to confirm zero internet dependencies.`
+      },
+      {
+        id: `phase6`,
+        title: `6. Chamber Gate 2 Lock (Cipher Submission)`,
+        statusTag: `Gate 2 Conquered`,
+        desc: `Combine your 2 D6 dice mechanics with your HTML file to submit the verification cipher (2D6HTML or 2062) and claim your Purple Ribbon.`
+      }
+    ];
+
+    const REFINEMENT_PROMPTS = [
+      `Adjust the CSS theme in Canvas to match a wizarding parchment aesthetic with deep purple accent borders (#5b21b6) and gold highlights (#e3a857).`,
+      `Add an animated dice roll shake effect and a celebratory victory banner whenever a player lands on the final space.`,
+      `Ensure the game layout flexes cleanly on both Chromebook screens and mobile devices with a vertical stacking layout.`,
+      `Simplify the offline HTML game to a clean 1-button 12-card cycler with answer reveal and a random 2D6 dice roll button, keeping all CSS inside \x3Cstyle> and all JavaScript inside a single \x3Cscript> tag.`
+    ];
+
+    const PRESETS = {
+      science: {
+        title: `Trophic Energy Quest`,
+        grade: `Middle School (Grades 6–8)`,
+        subject: `Science / STEM`,
+        standard: `NGSS MS-LS2-3: Energy Transfer in Food Webs & Trophic Levels`,
+        cards: `Card 1 (Recall, +1 pt): Define a primary consumer and name one in a grassland ecosystem. | Answer: Herbivore that eats producers (e.g., rabbit or grasshopper).\nCard 2 (Recall, +1 pt): What original energy source powers nearly all food webs? | Answer: Sunlight captured by photosynthetic producers.\nCard 3 (Recall, +1 pt): Roughly what percentage of energy transfers from one trophic level to the next? | Answer: About 10% (90% lost as heat/metabolism).\nCard 4 (Recall, +1 pt): Role of decomposers in an ecosystem? | Answer: Break down dead matter and recycle nutrients to soil.\nCard 5 (Application, +2 pts): If a disease wipes out 80% of frogs in a pond, predict the immediate impact on mosquito and hawk populations. | Answer: Mosquitoes surge; hawks decline or seek alternative prey.\nCard 6 (Application, +2 pts): Why are there fewer apex predators than producers in a biomass pyramid? | Answer: Only ~10% of energy transfers per level, limiting top biomass.\nCard 7 (Application, +2 pts): Classify a grizzly bear eating berries and salmon. | Answer: Omnivore acting as both primary and secondary/tertiary consumer.\nCard 8 (Application, +2 pts): An invasive plant shades out native pond algae. Trace two downstream effects. | Answer: Native herbivores lose food; dissolved oxygen drops when plants decay.\nCard 9 (Wildcard): Solar Flare! Roll 2 D6: sum 8+ doubles all producers (+2 pts); sum 7 or less loses 1 energy token.\nCard 10 (Wildcard): Decomposer Surge! Trade 1 point to draw a bonus Application card for +3 pts if answered correctly.\nCard 11 (Wildcard): Drought Strikes! Roll 2 D6: if sum is 7 or higher, ecosystem survives; if lower, skip next advance.\nCard 12 (Wildcard): Keystone Debate! In 30 seconds, defend why sea otters stabilize kelp forests. Table votes pass/fail (+3 pts).`,
+        rules: `2 D6 Movement Table on 18-space sticky-note track:\n- Roll Even Sum: Advance 2 spaces and draw 1 Recall/Application card.\n- Roll Odd Sum: Advance 1 space and draw 1 Challenge card.\n- Roll Doubles: Double movement + free re-roll!\n- Sticky-note colored tokens mark each team's energy level and board position. First team to reach Space 18 with at least 12 Energy Points wins.`
+      },
+      history: {
+        title: `Constitutional Quorum Duel`,
+        grade: `High School (Grades 9–12)`,
+        subject: `Social Studies / History`,
+        standard: `US History: The Bill of Rights & Landmark Supreme Court Cases`,
+        cards: `Card 1 (Recall, +1 pt): Which amendment protects against unreasonable searches and seizures? | Answer: 4th Amendment.\nCard 2 (Recall, +1 pt): Name the five freedoms guaranteed in the 1st Amendment. | Answer: Speech, religion, press, assembly, petition.\nCard 3 (Recall, +1 pt): Which amendment guarantees the right to counsel and a speedy public trial? | Answer: 6th Amendment.\nCard 4 (Recall, +1 pt): What does the 10th Amendment reserve? | Answer: Powers not delegated to the federal government are reserved to states or the people.\nCard 5 (Application, +2 pts): A school principal searches a student's backpack based on a credible tip. Does this violate the 4th Amendment under New Jersey v. T.L.O.? | Answer: No; schools require 'reasonable suspicion' rather than probable cause.\nCard 6 (Application, +2 pts): Under Tinker v. Des Moines, when may a school limit student symbolic speech? | Answer: Only when it causes a material and substantial disruption to schoolwork.\nCard 7 (Application, +2 pts): A suspect is questioned in custody without being told their right to remain silent. Which precedent applies? | Answer: Miranda v. Arizona (5th Amendment self-incrimination).\nCard 8 (Application, +2 pts): Compare Gideon v. Wainwright to modern public defender rights. | Answer: States must provide felony defense counsel to indigent defendants (6th/14th Amendments).\nCard 9 (Wildcard): Writ of Certiorari! Roll 2 D6: 9+ lets you steal 2 spaces on the tug-of-war track.\nCard 10 (Wildcard): Hung Jury! Both teams answer a rapid-fire amendment identification; fastest accurate team moves +2.\nCard 11 (Wildcard): Veto Override! Roll doubles to block an opponent's move and gain +1 bonus draw.\nCard 12 (Wildcard): Executive Order Challenge! 45-second debate on whether national security overrides press freedom in wartime; opposing pair votes winner (+3 pts).`,
+        rules: `Turn-Based Knowledge Duel on a 16-space tug-of-war sticky-note track:\n- Start token in center (Space 8). Team A pushes toward Space 16; Team B pushes toward Space 1.\n- Roll 2 D6 before each turn: Sum 2–5 = Recall Card (1 space); Sum 6–9 = Application Card (2 spaces); Sum 10–12 = Wildcard.\n- Doubles grant a rebuttal re-roll. First team to push the quorum marker to their end space wins.`
+      },
+      math: {
+        title: `Fraction Trail Expedition`,
+        grade: `Elementary (Grades K–5)`,
+        subject: `Mathematics`,
+        standard: `CCSS 4.NF.A.1: Equivalent Fractions & Number Line Reasoning`,
+        cards: `Card 1 (Recall, +1 pt): Name a fraction equivalent to 1/2 with denominator 6. | Answer: 3/6.\nCard 2 (Recall, +1 pt): Which is larger: 2/3 or 2/5? | Answer: 2/3 (same numerator, larger pieces).\nCard 3 (Recall, +1 pt): Write 4/8 in simplest form. | Answer: 1/2.\nCard 4 (Recall, +1 pt): How many fourths equal one whole? | Answer: 4/4.\nCard 5 (Application, +2 pts): Maya ate 3/4 of a granola bar and Leo ate 6/8. Who ate more? | Answer: They ate the same amount (3/4 = 6/8).\nCard 6 (Application, +2 pts): Place 5/6 and 2/3 in order from least to greatest. | Answer: 2/3 (4/6), then 5/6.\nCard 7 (Application, +2 pts): A trail is 12 miles long. You hike 1/3 of it before lunch. How many miles did you hike? | Answer: 4 miles.\nCard 8 (Application, +2 pts): Find two different fractions equivalent to 2/3. | Answer: 4/6, 6/9, 8/12, etc.\nCard 9 (Wildcard): Shortcut Bridge! Roll 2 D6: if your sum is even, leap ahead 3 spaces!\nCard 10 (Wildcard): Fraction Swap! Trade sticky-note positions with the player one spot ahead if you solve a bonus comparison.\nCard 11 (Wildcard): Double Ration! Roll doubles to earn +2 bonus points and roll again.\nCard 12 (Wildcard): Trail Map Maker! Sketch 3/4 on a sticky-note number line in 20 seconds; teammates verify for +3 spaces.`,
+        rules: `2 D6 Dice Race across a 15-space sticky-note trail:\n- Roll Even: Advance 2 spaces and draw 1 Recall or Application card.\n- Roll Odd: Advance 1 space and draw 1 Challenge card.\n- Roll Doubles: Double movement + free re-roll!\n- Sticky notes track each explorer's trail position and earned Campfire Tokens. First explorer to reach Space 15 wins.`
+      }
+    };
+
+    const CARD_SKELETON = `Card 1 (Recall, +1 pt): [Question] | Answer: [Answer]\nCard 2 (Recall, +1 pt): [Question] | Answer: [Answer]\nCard 3 (Recall, +1 pt): [Question] | Answer: [Answer]\nCard 4 (Recall, +1 pt): [Question] | Answer: [Answer]\nCard 5 (Application, +2 pts): [Problem] | Answer: [Answer]\nCard 6 (Application, +2 pts): [Problem] | Answer: [Answer]\nCard 7 (Application, +2 pts): [Problem] | Answer: [Answer]\nCard 8 (Application, +2 pts): [Problem] | Answer: [Answer]\nCard 9 (Wildcard): [High-risk roll / bonus rule]\nCard 10 (Wildcard): [Team debate / challenge]\nCard 11 (Wildcard): [Resource swap / obstacle]\nCard 12 (Wildcard): [Final showdown challenge]`;
+
+    const DEFAULT_RULES = `- Roll Even Sum: Advance 2 spaces on the sticky-note track & draw 1 Challenge Card.\n- Roll Odd Sum: Advance 1 space & draw 1 Challenge Card.\n- Roll Doubles: Double movement + free re-roll!\n- Sticky Notes: Colored sticky notes act as player tokens and a 16-space tabletop path. First team to reach Space 16 with 12+ points wins.`;
+
+    let appState = {
+      entryUnlocked: false,
+      house: `Gryffindor`,
+      tableNum: `1`,
+      scribe: ``,
+      hatstall: false,
+      promptFields: {
+        title: ``,
+        grade: `Middle School (Grades 6–8)`,
+        subject: `Science / STEM`,
+        standard: ``,
+        cards: ``,
+        rules: ``
+      },
+      checklist: {
+        phase1: false,
+        phase2: false,
+        phase3: false,
+        phase4: false,
+        phase5: false,
+        phase6: false
+      },
+      gate2Conquered: false,
+      speedHonor: 0,
+      bonus2Lms: ``,
+      bonus2Station: ``,
+      bonus2Claimed: false,
+      timerSeconds: 600,
+      soundEnabled: true
+    };
+
+    let timerInterval = null;
+    let timerRunning = false;
+    let lastCueMilestone = -1;
+
+    /* ================================================================
+       PERSISTENCE HELPERS (NotebookAppApi only — zero localStorage)
+    ================================================================ */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient host write errors */
+        }
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.entryUnlocked === `boolean`) appState.entryUnlocked = saved.entryUnlocked;
+      if (typeof saved.house === `string`) appState.house = saved.house;
+      if (typeof saved.tableNum === `string`) appState.tableNum = saved.tableNum;
+      if (typeof saved.scribe === `string`) appState.scribe = saved.scribe;
+      if (typeof saved.hatstall === `boolean`) appState.hatstall = saved.hatstall;
+      if (saved.promptFields && typeof saved.promptFields === `object`) {
+        appState.promptFields = Object.assign({}, appState.promptFields, saved.promptFields);
+      }
+      if (saved.checklist && typeof saved.checklist === `object`) {
+        appState.checklist = Object.assign({}, appState.checklist, saved.checklist);
+      }
+      if (typeof saved.gate2Conquered === `boolean`) appState.gate2Conquered = saved.gate2Conquered;
+      if (typeof saved.speedHonor === `number`) appState.speedHonor = saved.speedHonor;
+      if (typeof saved.bonus2Lms === `string`) appState.bonus2Lms = saved.bonus2Lms;
+      if (typeof saved.bonus2Station === `string`) appState.bonus2Station = saved.bonus2Station;
+      if (typeof saved.bonus2Claimed === `boolean`) appState.bonus2Claimed = saved.bonus2Claimed;
+      if (typeof saved.timerSeconds === `number` && saved.timerSeconds >= 0 && saved.timerSeconds <= 600) {
+        appState.timerSeconds = saved.timerSeconds;
+      }
+      if (typeof saved.soundEnabled === `boolean`) appState.soundEnabled = saved.soundEnabled;
+    }
+
+    /* ================================================================
+       AUDIO CHIME (Pure Web Audio API, zero external assets)
+    ================================================================ */
+    function playChime(freq, duration) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {
+        /* Audio blocked before gesture or unsupported */
+      }
+    }
+
+    /* ================================================================
+       ENTRY PASSWORD GATE
+    ================================================================ */
+    function handleEntryKey(ev) {
+      if (ev && ev.key === `Enter`) unlockEntryGate();
+    }
+
+    function unlockEntryGate() {
+      const input = document.getElementById(`entry-passcode`);
+      const msg = document.getElementById(`entry-msg`);
+      if (!input || !msg) return;
+
+      const raw = input.value.trim().toUpperCase();
+      if (!raw) {
+        msg.textContent = `Enter a passcode first. Use your Stage 1 Gate cipher (12D6 or 1206) or a Headmaster bypass.`;
+        msg.classList.remove(`hidden`);
+        return;
+      }
+
+      if (ENTRY_CODES.indexOf(raw) !== -1) {
+        msg.classList.add(`hidden`);
+        appState.entryUnlocked = true;
+        input.value = ``;
+        renderViewMode();
+        playChime(587.33, 0.35);
+        persistState();
+      } else {
+        msg.textContent = `Passcode "${raw}" did not unseal Chamber Stage 2. Combine your 12 cards + 2 D6 dice (12D6) or check the Headmaster’s Entry Cue below.`;
+        msg.classList.remove(`hidden`);
+        playChime(220, 0.2);
+      }
+    }
+
+    function lockTerminal() {
+      if (timerRunning) toggleTimer();
+      appState.entryUnlocked = false;
+      renderViewMode();
+      persistState();
+    }
+
+    function renderViewMode() {
+      const gate = document.getElementById(`entry-gate`);
+      const main = document.getElementById(`terminal-main`);
+      if (!gate || !main) return;
+      if (appState.entryUnlocked) {
+        gate.classList.add(`hidden`);
+        main.classList.remove(`hidden`);
+      } else {
+        main.classList.add(`hidden`);
+        gate.classList.remove(`hidden`);
+      }
+    }
+
+    /* ================================================================
+       10-MINUTE CHAMBER COUNTDOWN TIMER
+    ================================================================ */
+    function formatClock(totalSecs) {
+      const mins = Math.floor(totalSecs / 60);
+      const secs = totalSecs % 60;
+      return `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
+    }
+
+    function renderTimerUI() {
+      const disp = document.getElementById(`timer-display`);
+      const badge = document.getElementById(`timer-status-badge`);
+      const cue = document.getElementById(`pacing-cue-bar`);
+      const btnStart = document.getElementById(`btn-timer-start`);
+      const btnSound = document.getElementById(`btn-sound-toggle`);
+      if (!disp || !badge || !cue || !btnStart || !btnSound) return;
+
+      const s = appState.timerSeconds;
+      disp.textContent = formatClock(s);
+      disp.classList.remove(`clock-warn`, `clock-urgent`, `clock-done`);
+      badge.className = `badge`;
+
+      if (s === 0) {
+        disp.classList.add(`clock-done`);
+        badge.classList.add(`badge-warning`);
+        badge.textContent = `Gate Closing`;
+        cue.innerHTML = `<strong>0:00 Time Expired:</strong> Enter Gate 2 cipher (2D6HTML or 2062) immediately to claim your Purple Ribbon!`;
+      } else if (s <= 60) {
+        disp.classList.add(`clock-urgent`);
+        badge.classList.add(`badge-warning`);
+        badge.textContent = `60s Soft Gate`;
+        cue.innerHTML = `<strong>1:00 Remaining:</strong> Export your HTML from Canvas, test offline, and submit 2D6HTML in Chamber Gate 2.`;
+      } else if (s <= 180) {
+        disp.classList.add(`clock-warn`);
+        badge.classList.add(`badge-brass`);
+        badge.textContent = `3:00 Liquid Luck`;
+        cue.innerHTML = `<strong>3:00 Remaining:</strong> Stalled? Open the Felix Felicis drawer below for the 1-button card cycler rescue prompt.`;
+      } else if (s <= 300) {
+        disp.classList.add(`clock-warn`);
+        badge.classList.add(`badge-brass`);
+        badge.textContent = `5:00 Guidance`;
+        cue.innerHTML = `<strong>5:00 Professor’s Cue:</strong> Focus on core mechanics first! Verify your 12 cards and 2 D6 dice roll before polishing CSS.`;
+      } else if (timerRunning) {
+        badge.classList.add(`badge-purple`);
+        badge.textContent = `Trial Active`;
+        cue.innerHTML = `<strong>Transfiguration Active:</strong> Paste your Stage 2 Incantation into Google Gemini Canvas and inspect the live preview.`;
+      } else {
+        badge.textContent = `Standby`;
+        cue.innerHTML = `<strong>0:00 Launch Cue:</strong> Enter Stage 1 parameters, generate your Canvas Incantation, and start the 10-minute clock.`;
+      }
+
+      btnStart.textContent = timerRunning ? `Pause Clock` : (s < 600 && s > 0 ? `Resume Clock` : `Start Clock`);
+      btnSound.textContent = appState.soundEnabled ? `Chime: On` : `Chime: Off`;
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+      } else {
+        if (appState.timerSeconds === 0) appState.timerSeconds = 600;
+        timerRunning = true;
+        playChime(523.25, 0.25);
+        timerInterval = setInterval(function () {
+          if (appState.timerSeconds > 0) {
+            appState.timerSeconds -= 1;
+            const s = appState.timerSeconds;
+            if ((s === 300 || s === 180 || s === 60) && lastCueMilestone !== s) {
+              lastCueMilestone = s;
+              playChime(659.25, 0.35);
+            }
+            if (s === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              timerRunning = false;
+              playChime(440, 0.6);
+            }
+            renderTimerUI();
+            if (s % 5 === 0 || s === 0) persistState();
+          }
+        }, 1000);
+      }
+      renderTimerUI();
+    }
+
+    function resetTimer(btn) {
+      if (btn && btn.dataset.armed !== `true` && appState.timerSeconds < 600) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset 10:00`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset 10:00`;
+      }
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+      }
+      appState.timerSeconds = 600;
+      lastCueMilestone = -1;
+      renderTimerUI();
+      persistState();
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      if (appState.soundEnabled) playChime(659.25, 0.2);
+      renderTimerUI();
+      persistState();
+    }
+
+    /* ================================================================
+       HOUSE TABLE REGISTRY
+    ================================================================ */
+    function saveRegistry() {
+      const h = document.getElementById(`reg-house`);
+      const t = document.getElementById(`reg-table`);
+      const s = document.getElementById(`reg-scribe`);
+      const hat = document.getElementById(`reg-hatstall`);
+      if (h) appState.house = h.value;
+      if (t) appState.tableNum = t.value;
+      if (s) appState.scribe = s.value;
+      if (hat) appState.hatstall = hat.checked;
+      updateScoring();
+      persistState();
+    }
+
+    function populateRegistryUI() {
+      const h = document.getElementById(`reg-house`);
+      const t = document.getElementById(`reg-table`);
+      const s = document.getElementById(`reg-scribe`);
+      const hat = document.getElementById(`reg-hatstall`);
+      if (h) h.value = appState.house;
+      if (t) t.value = appState.tableNum;
+      if (s) s.value = appState.scribe;
+      if (hat) hat.checked = appState.hatstall;
+    }
+
+    /* ================================================================
+       GOOGLE GEMINI CANVAS PROMPT GENERATOR
+    ================================================================ */
+    function handlePromptInput() {
+      const titleEl = document.getElementById(`input-title`);
+      const gradeEl = document.getElementById(`input-grade`);
+      const subjectEl = document.getElementById(`input-subject`);
+      const stdEl = document.getElementById(`input-standard`);
+      const cardsEl = document.getElementById(`input-cards`);
+      const rulesEl = document.getElementById(`input-rules`);
+
+      if (titleEl) appState.promptFields.title = titleEl.value;
+      if (gradeEl) appState.promptFields.grade = gradeEl.value;
+      if (subjectEl) appState.promptFields.subject = subjectEl.value;
+      if (stdEl) appState.promptFields.standard = stdEl.value;
+      if (cardsEl) appState.promptFields.cards = cardsEl.value;
+      if (rulesEl) appState.promptFields.rules = rulesEl.value;
+
+      compilePromptOutput();
+      persistState();
+    }
+
+    function populatePromptInputsUI() {
+      const f = appState.promptFields;
+      const titleEl = document.getElementById(`input-title`);
+      const gradeEl = document.getElementById(`input-grade`);
+      const subjectEl = document.getElementById(`input-subject`);
+      const stdEl = document.getElementById(`input-standard`);
+      const cardsEl = document.getElementById(`input-cards`);
+      const rulesEl = document.getElementById(`input-rules`);
+
+      if (titleEl) titleEl.value = f.title;
+      if (gradeEl) gradeEl.value = f.grade;
+      if (subjectEl) subjectEl.value = f.subject;
+      if (stdEl) stdEl.value = f.standard;
+      if (cardsEl) cardsEl.value = f.cards;
+      if (rulesEl) rulesEl.value = f.rules;
+      compilePromptOutput();
+    }
+
+    function compilePromptOutput() {
+      const f = appState.promptFields;
+      const outEl = document.getElementById(`compiled-prompt-output`);
+      const badgeEl = document.getElementById(`param-readiness`);
+      if (!outEl || !badgeEl) return;
+
+      const titleVal = f.title.trim() || `[INSERT GAME TITLE]`;
+      const subjectGradeVal = `${f.subject || `Science / STEM`} — ${f.grade || `Middle School (Grades 6–8)`}`;
+      const stdVal = f.standard.trim() || `[INSERT TOPIC / STANDARD]`;
+      const cardsVal = f.cards.trim() || `[PASTE 12 CARDS FROM STAGE 1 (4 Recall, 4 Application, 4 Wildcard)]`;
+      const rulesVal = f.rules.trim() || `[PASTE 2 D6 ROLL RULES & STICKY NOTE PATH RULES]`;
+
+      let filledCount = 0;
+      if (f.title.trim()) filledCount += 1;
+      if (f.subject.trim() && f.grade.trim()) filledCount += 1;
+      if (f.standard.trim()) filledCount += 1;
+      if (f.cards.trim()) filledCount += 1;
+      if (f.rules.trim()) filledCount += 1;
+
+      badgeEl.className = `badge`;
+      if (filledCount === 5) {
+        badgeEl.classList.add(`badge-positive`);
+        badgeEl.textContent = `5 / 5 Ready to Cast`;
+      } else {
+        badgeEl.classList.add(`badge-brass`);
+        badgeEl.textContent = `${filledCount} / 5 Parameters`;
+      }
+
+      const compiled = `Act as a master creative technologist and senior front-end software architect.
+I am transfiguring our team's physical classroom tabletop game into a single, fully self-contained offline vanilla HTML web application.
+
+### GAME PARAMETERS FROM STAGE 1:
+- Subject & Grade Level: ${subjectGradeVal}
+- Target Concept / Standard: ${stdVal}
+- Game Title: ${titleVal}
+- The 12 Challenge Cards:
+${cardsVal}
+- Movement Rules:
+${rulesVal}
+
+### STRICT TECHNICAL SPECIFICATIONS (OFFLINE VANILLA HTML):
+1. SINGLE STANDALONE FILE: Produce an entire HTML5 file with embedded CSS (\x3Cstyle>) and JavaScript (\x3Cscript>). ZERO external CDNs, fonts, or scripts. Runs offline on click.
+2. INTERACTIVE COMPONENTS: Include HUD (title, turn indicator, score), 2 D6 Dice Roller button, 12-Card Deck flip cycler with answer reveal, and 15-20 space visual board track.
+3. WIN CONDITION: Automatic celebration banner when target space/score is achieved.
+
+Generate the complete, runnable code in Canvas so our team can test, preview, and refine elements directly in the side-by-side workspace.`;
+
+      outEl.textContent = compiled;
+    }
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      appState.promptFields = {
+        title: p.title,
+        grade: p.grade,
+        subject: p.subject,
+        standard: p.standard,
+        cards: p.cards,
+        rules: p.rules
+      };
+      populatePromptInputsUI();
+      showCopyFeedback(`Loaded "${p.title}" Stage 1 blueprint into the compiler.`);
+      persistState();
+    }
+
+    function clearPromptFields(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Clear`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Clear Fields`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Clear Fields`;
+      }
+      appState.promptFields.title = ``;
+      appState.promptFields.standard = ``;
+      appState.promptFields.cards = ``;
+      appState.promptFields.rules = ``;
+      populatePromptInputsUI();
+      persistState();
+    }
+
+    function insertCardSkeleton() {
+      const cardsEl = document.getElementById(`input-cards`);
+      if (!cardsEl) return;
+      cardsEl.value = CARD_SKELETON;
+      handlePromptInput();
+    }
+
+    function insertDefaultRules() {
+      const rulesEl = document.getElementById(`input-rules`);
+      if (!rulesEl) return;
+      rulesEl.value = DEFAULT_RULES;
+      handlePromptInput();
+    }
+
+    function copyTextSafely(text, onDone) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          onDone(true);
+        }).catch(function () {
+          fallbackCopy(text, onDone);
+        });
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand(`copy`);
+        document.body.removeChild(ta);
+        onDone(ok);
+      } catch (e) {
+        onDone(false);
+      }
+    }
+
+    function showCopyFeedback(message) {
+      const fb = document.getElementById(`copy-feedback`);
+      if (!fb) return;
+      fb.textContent = message;
+      fb.classList.remove(`hidden`);
+      setTimeout(function () {
+        if (fb) fb.classList.add(`hidden`);
+      }, 3500);
+    }
+
+    function copyMainPrompt() {
+      const outEl = document.getElementById(`compiled-prompt-output`);
+      if (!outEl) return;
+      copyTextSafely(outEl.textContent, function (ok) {
+        if (ok) {
+          showCopyFeedback(`Incantation copied! Paste directly into Google Gemini Canvas (gemini.google.com).`);
+          playChime(659.25, 0.2);
+        } else {
+          showCopyFeedback(`Select and press Ctrl+C / Cmd+C inside the incantation well to copy.`);
+        }
+      });
+    }
+
+    function downloadPromptTxt() {
+      const outEl = document.getElementById(`compiled-prompt-output`);
+      if (!outEl) return;
+      const slug = (appState.promptFields.title || `stage2_incantation`).toLowerCase().replace(/[^a-z0-9]+/g, `_`);
+      const filename = `${slug}_canvas_prompt.txt`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: outEl.textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        showCopyFeedback(`Exported ${filename}.`);
+        return;
+      }
+      const blob = new Blob([outEl.textContent], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement(`a`);
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showCopyFeedback(`Exported ${filename}.`);
+    }
+
+    function copyRefinement(idx, btn) {
+      const txt = REFINEMENT_PROMPTS[idx];
+      if (!txt) return;
+      copyTextSafely(txt, function (ok) {
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = ok ? `Copied!` : `Select Text`;
+          setTimeout(function () {
+            if (btn) btn.textContent = orig;
+          }, 2000);
+        }
+      });
+    }
+
+    /* ================================================================
+       MARAUDER'S MAP 6-PHASE CHECKLIST
+    ================================================================ */
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      const badge = document.getElementById(`checklist-progress-badge`);
+      const fill = document.getElementById(`checklist-progress-fill`);
+      if (!container || !badge || !fill) return;
+
+      let doneCount = 0;
+      let html = ``;
+
+      for (let i = 0; i < QUEST_PHASES.length; i += 1) {
+        const p = QUEST_PHASES[i];
+        const checked = Boolean(appState.checklist[p.id]);
+        if (checked) doneCount += 1;
+
+        html += `
+          <label class="quest-item ${checked ? `is-done` : ``}">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleQuestPhase('${p.id}', this.checked)">
+            <div>
+              <div class="quest-title-row">
+                <span class="quest-title">${p.title}</span>
+                <span class="badge ${checked ? `badge-purple` : ``}">${checked ? p.statusTag : `Pending`}</span>
+              </div>
+              <p class="quest-desc">${p.desc}</p>
+            </div>
+          </label>
+        `;
+      }
+
+      container.innerHTML = html;
+      badge.textContent = `${doneCount} / ${QUEST_PHASES.length} Complete`;
+      badge.className = `badge ${doneCount === QUEST_PHASES.length ? `badge-positive` : `badge-purple`}`;
+      fill.style.width = `${Math.round((doneCount / QUEST_PHASES.length) * 100)}%`;
+    }
+
+    function toggleQuestPhase(phaseId, isChecked) {
+      appState.checklist[phaseId] = Boolean(isChecked);
+      renderChecklist();
+      persistState();
+    }
+
+    /* ================================================================
+       CHAMBER GATE 2 VERIFICATION LOCK & KEEPER'S BONUS TRIAL #2
+    ================================================================ */
+    function handleGate2Key(ev) {
+      if (ev && ev.key === `Enter`) submitGate2Cipher();
+    }
+
+    function submitGate2Cipher() {
+      const input = document.getElementById(`gate2-cipher-input`);
+      const err = document.getElementById(`gate2-error-msg`);
+      if (!input || !err) return;
+
+      const raw = input.value.trim().toUpperCase();
+      if (!raw) {
+        err.textContent = `Enter the Chamber Gate 2 cipher first. Hint: 2 D6 dice + HTML format.`;
+        err.classList.remove(`hidden`);
+        return;
+      }
+
+      if (GATE2_CODES.indexOf(raw) !== -1) {
+        err.classList.add(`hidden`);
+        appState.gate2Conquered = true;
+        appState.checklist.phase6 = true;
+        input.value = ``;
+        renderChecklist();
+        renderGate2State();
+        playChime(783.99, 0.45);
+        persistState();
+      } else {
+        err.textContent = `"${raw}" did not turn the Gate 2 lock. Combine your 2 D6 dice with HTML (2D6HTML or 2062), or request a Liquid Luck card.`;
+        err.classList.remove(`hidden`);
+        playChime(220, 0.25);
+      }
+    }
+
+    function renderGate2State() {
+      const lockedView = document.getElementById(`gate2-locked-view`);
+      const conqueredView = document.getElementById(`gate2-conquered-view`);
+      const badge = document.getElementById(`gate2-status-badge`);
+      const speedSel = document.getElementById(`speed-honor-select`);
+      const lmsEl = document.getElementById(`bonus-lms`);
+      const stEl = document.getElementById(`bonus-station`);
+      if (!lockedView || !conqueredView || !badge) return;
+
+      if (appState.gate2Conquered) {
+        lockedView.classList.add(`hidden`);
+        conqueredView.classList.remove(`hidden`);
+        badge.className = `badge badge-positive`;
+        badge.textContent = `Gate Conquered`;
+        if (speedSel) speedSel.value = String(appState.speedHonor);
+        if (lmsEl) lmsEl.value = appState.bonus2Lms;
+        if (stEl) stEl.value = appState.bonus2Station;
+        updateBonus2UI();
+        updateScoring();
+      } else {
+        conqueredView.classList.add(`hidden`);
+        lockedView.classList.remove(`hidden`);
+        badge.className = `badge`;
+        badge.textContent = `Locked`;
+      }
+    }
+
+    function updateScoring() {
+      const speedSel = document.getElementById(`speed-honor-select`);
+      const totalEl = document.getElementById(`stage2-total-points`);
+      if (speedSel) appState.speedHonor = parseInt(speedSel.value, 10) || 0;
+      const base = appState.gate2Conquered ? 25 : 0;
+      const hat = appState.hatstall ? 5 : 0;
+      const bonus = appState.bonus2Claimed ? 15 : 0;
+      const total = base + appState.speedHonor + hat + bonus;
+      if (totalEl) totalEl.textContent = `${total} pts`;
+      persistState();
+    }
+
+    function saveBonusInputs() {
+      const lmsEl = document.getElementById(`bonus-lms`);
+      const stEl = document.getElementById(`bonus-station`);
+      if (lmsEl) appState.bonus2Lms = lmsEl.value;
+      if (stEl) appState.bonus2Station = stEl.value;
+      persistState();
+    }
+
+    function updateBonus2UI() {
+      const statusBadge = document.getElementById(`bonus2-status`);
+      const btn = document.getElementById(`btn-claim-bonus2`);
+      if (!statusBadge || !btn) return;
+      if (appState.bonus2Claimed) {
+        statusBadge.className = `badge badge-positive`;
+        statusBadge.textContent = `+15 Pts Verified`;
+        btn.textContent = `Verified (+15 pts) — Undo`;
+      } else {
+        statusBadge.className = `badge`;
+        statusBadge.textContent = `Pending`;
+        btn.textContent = `Claim +15 Bonus Points`;
+      }
+    }
+
+    function toggleBonus2Claim() {
+      const msg = document.getElementById(`bonus2-msg`);
+      if (!appState.bonus2Claimed) {
+        if (!appState.bonus2Lms.trim() || !appState.bonus2Station.trim()) {
+          if (msg) {
+            msg.textContent = `Complete both classroom workflow reflections above before claiming the +15 Keeper’s Bonus Trial #2 points.`;
+            msg.className = `inline-msg msg-error`;
+            msg.classList.remove(`hidden`);
+          }
+          return;
+        }
+        appState.bonus2Claimed = true;
+        if (msg) {
+          msg.textContent = `Keeper’s Bonus Trial #2 recorded (+15 House Points added to your Stage 2 ledger).`;
+          msg.className = `inline-msg msg-success`;
+          msg.classList.remove(`hidden`);
+        }
+        playChime(880, 0.3);
+      } else {
+        appState.bonus2Claimed = false;
+        if (msg) msg.classList.add(`hidden`);
+      }
+      updateBonus2UI();
+      updateScoring();
+      persistState();
+    }
+
+    function copyStage2Summary(btn) {
+      const base = appState.gate2Conquered ? 25 : 0;
+      const hat = appState.hatstall ? 5 : 0;
+      const bonus = appState.bonus2Claimed ? 15 : 0;
+      const total = base + appState.speedHonor + hat + bonus;
+      const summary = `THE MERLIN TRIALS — STAGE 2: TRANSFIGURATION LEDGER
+House: ${appState.house} (Table #${appState.tableNum})
+Designated Scribe: ${appState.scribe || `Not recorded`}
+Game Title: ${appState.promptFields.title || `Untitled Game`} (${appState.promptFields.subject} • ${appState.promptFields.grade})
+Gate 2 Status: ${appState.gate2Conquered ? `CONQUERED (Purple Ribbon Earned)` : `Locked`}
+Points Breakdown: Base (+${base}) + Speed (+${appState.speedHonor}) + Hatstall (+${hat}) + Keeper's Bonus #2 (+${bonus}) = ${total} pts
+Keeper's Bonus #2 Workflows:
+1. District Filter / LMS: ${appState.bonus2Lms || `N/A`}
+2. Offline Chromebook Station: ${appState.bonus2Station || `N/A`}`;
+
+      copyTextSafely(summary, function (ok) {
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = ok ? `Ledger Copied!` : `Copy Failed`;
+          setTimeout(function () {
+            if (btn) btn.textContent = orig;
+          }, 2200);
+        }
+      });
+    }
+
+    /* ================================================================
+       INITIALIZATION
+    ================================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) mergeSavedState(saved);
+        } catch (err) {
+          /* Continue with default state if host returns error */
+        }
+      }
+
+      renderViewMode();
+      populateRegistryUI();
+      populatePromptInputsUI();
+      renderChecklist();
+      renderTimerUI();
+      renderGate2State();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
