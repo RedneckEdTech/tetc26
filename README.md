@@ -1,6 +1,6 @@
 # TETC26 Professional Development Sessions
 
-## Matrix Themed Sessions (neo repository)
+## Proxy Server Access for Operatives (neo repository)
 **index.html - Operative login with red or blue pill decision**  
 
 **101.html - Create stand-alone vanilla .html file for game or activity using AI**  
@@ -10,7 +10,7 @@
 - UPLINK-02
 
 ---
-## Harry Potter Themed Session (oom repository)
+## The Order of Merlin (oom repository)
 **index.html - Interactive escape room .html file for the Order of Merlin.**  
 Stage 1 - muggle_studies.html | Create a stand-alone activity or game using AI over a specific topic  
 Stage 2 - tansfiguration.html | Create a digital activity or game from Stage 1  
