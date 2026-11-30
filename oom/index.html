@@ -808,6 +808,11 @@
       text-transform: uppercase;
     }
 
+    .clue-input {
+      font-family: var(--font-label);
+      letter-spacing: 0.08em;
+    }
+
     .gate-feedback {
       font-family: var(--font-body);
       font-size: var(--body-size);
@@ -1108,7 +1113,7 @@
             <div class="stage-meta-grid">
               <form class="gate-form-row" onsubmit="handleClueOpenSubmit(event, 1)">
                 <div class="field-group">
-                  <input type="text" id="clue-input-1" class="cipher-input" aria-label="Stage 1 Clue" autocomplete="off" placeholder="Enter clue">
+                  <input type="text" id="clue-input-1" class="clue-input" aria-label="Stage 1 Clue" autocomplete="off" placeholder="Enter clue">
                 </div>
                 <button type="submit" class="btn-secondary">Open Stage</button>
               </form>
@@ -1172,7 +1177,7 @@
             <div class="stage-meta-grid">
               <form class="gate-form-row" onsubmit="handleClueOpenSubmit(event, 2)">
                 <div class="field-group">
-                  <input type="text" id="clue-input-2" class="cipher-input" aria-label="Stage 2 Clue" autocomplete="off" placeholder="Enter clue">
+                  <input type="text" id="clue-input-2" class="clue-input" aria-label="Stage 2 Clue" autocomplete="off" placeholder="Enter clue">
                 </div>
                 <button type="submit" class="btn-secondary">Open Stage</button>
               </form>
@@ -1236,7 +1241,7 @@
             <div class="stage-meta-grid">
               <form class="gate-form-row" onsubmit="handleClueOpenSubmit(event, 3)">
                 <div class="field-group">
-                  <input type="text" id="clue-input-3" class="cipher-input" aria-label="Stage 3 Clue" autocomplete="off" placeholder="Enter clue">
+                  <input type="text" id="clue-input-3" class="clue-input" aria-label="Stage 3 Clue" autocomplete="off" placeholder="Enter clue">
                 </div>
                 <button type="submit" class="btn-secondary">Open Stage</button>
               </form>
@@ -1370,7 +1375,7 @@
         title: `Muggle Studies`,
         file: `stage1.html`,
         basePts: 25,
-        clues: [`12D6`, `1206`, `MUGGLE`, `MERLIN`, `STAGE1`],
+        clues: [`PRIVATE`, `Hogwarts`],
         ciphers: [`12D6`, `1206`, `MUGGLE`, `MERLIN`]
       },
       2: {
@@ -1378,7 +1383,7 @@
         title: `Transfiguration`,
         file: `stage2.html`,
         basePts: 25,
-        clues: [`2D6HTML`, `2062`, `TRANSFIGURE`, `MERLIN`, `STAGE2`],
+        clues: [`MINERVA`, `Beauxbatons`],
         ciphers: [`2D6HTML`, `2062`, `TRANSFIGURE`, `MERLIN`]
       },
       3: {
@@ -1386,7 +1391,7 @@
         title: `Charms`,
         file: `stage3.html`,
         basePts: 25,
-        clues: [`CHARMS`, `GITHUB`, `PAGES`, `GREEN`, `12D6HTMLGIT`, `3063`, `MERLIN`, `ALOHOMORA`, `STAGE3`],
+        clues: [`FEATHER`, `Durmstrang`],
         ciphers: [`CHARMS`, `GITHUB`, `PAGES`, `GREEN`, `12D6HTMLGIT`, `3063`, `MERLIN`, `ALOHOMORA`]
       }
     };
@@ -1544,7 +1549,7 @@
       const feedback = document.getElementById(`clue-feedback-` + stageNum);
       if (!input || !feedback) return;
 
-      const entered = input.value.trim().toUpperCase().replace(/\s+/g, ``);
+      const entered = input.value.trim();
       const validClues = STAGE_META[stageNum].clues;
 
       if (!entered) {
@@ -1559,7 +1564,7 @@
         playBrassChime();
         window.open(STAGE_META[stageNum].file, `_blank`, `noopener,noreferrer`);
       } else {
-        feedback.textContent = `Clue “${entered}” did not match Stage ${stageNum}. Check your Sorting Envelope Kit.`;
+        feedback.textContent = `Clue “${entered}” did not match Stage ${stageNum}. Check exact capitalization in your Sorting Envelope Kit.`;
         feedback.className = `gate-feedback is-error`;
       }
     }
