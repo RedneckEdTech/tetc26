@@ -932,18 +932,10 @@
       border-top: var(--hairline);
       padding-top: var(--space-lg);
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       flex-wrap: wrap;
       gap: var(--space-md);
-    }
-
-    .footer-note {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      margin: 0;
-      max-width: 65ch;
     }
 
     .footer-actions {
@@ -1346,9 +1338,6 @@
     </section>
 
     <footer class="hub-footer">
-      <p class="footer-note">
-        Grounded in the Order of Merlin Facilitator Pacing Guide, Opening Keynote Script, and Stage 1&ndash;3 Integration Guides. Runs fully offline with zero external runtime dependencies.
-      </p>
       <div class="footer-actions">
         <button type="button" class="btn-secondary" onclick="exportTableSummary()">
           Export Table Ledger (.txt)
