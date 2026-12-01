@@ -1,6 +1,7 @@
 # TETC26 Professional Development Sessions
 
 ## Proxy Server Access for Operatives (neo repository)
+**redneckedtech.github.io/tetc26/neo**  
 **index.html - Operative login with red or blue pill decision**  
 
 **101.html - Create stand-alone vanilla .html file for game or activity using AI**  
@@ -11,10 +12,14 @@
 
 ---
 ## The Order of Merlin (oom repository)
+**redneckedtech.github.io/tetc26/oom**  
 **index.html - Interactive escape room .html file for the Order of Merlin.**  
 Stage 1 - muggle_studies.html | Create a stand-alone activity or game using AI over a specific topic  
-Stage 2 - tansfiguration.html | Create a digital activity or game from Stage 1  
-Stage 3 - charms.html | Host digital artifact and package both analog game rules and digital artifact  
+- PRIVATE or Hogwarts  (DURSLEY or Cedric)  
+Stage 2 - tansfiguration.html | Create a digital activity or game from Stage 1
+- MINERVA or Beauxbatons  (TABBY or Fleur)  
+Stage 3 - charms.html | Host digital artifact and package both analog game rules and digital artifact
+- FEATHER or Durmstrang  (LEVIOSO or Viktor)  
   
 ---
 ## The Wild West of Teaching (tsin repository)
