@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="nocturne">
   <title>Chamber Stage 1: Muggle Studies — Order of Merlin Terminal</title>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -34,13 +32,6 @@
       --tertiary: #7cc4e8;
       --error: #f27474;
       --on-error: #1a0606;
-
-      /* Data series */
-      --data-1: #dfaa5b;
-      --data-2: #7cc4e8;
-      --data-3: #52d19c;
-      --data-4: #e07a5f;
-      --data-context: #4a5d80;
 
       /* Semantic tokens */
       --positive: #52d19c;
@@ -75,14 +66,14 @@
       --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
       --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
 
-      /* Type scale — Focused Tool */
+      /* Type scale */
       --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
       --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
-      /* Spacing scale (4pt base) */
+      /* Spacing scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -92,13 +83,11 @@
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
     }
 
-    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -137,7 +126,7 @@
     }
     .page-grid * { min-width: 0; }
 
-    /* Nocturne treatments */
+    /* Header */
     .hero-header {
       background-color: var(--background);
       background-image: var(--brass-glow);
@@ -398,83 +387,6 @@
     .feedback-success { color: var(--positive); }
     .feedback-info { color: var(--tertiary); }
 
-    /* Entry Gate Screen */
-    .entry-shell {
-      min-height: calc(100vh - 5rem);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-lg);
-      background-image: var(--brass-glow);
-    }
-    .entry-card {
-      width: 100%;
-      max-width: 34rem;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-    .entry-crest {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--hairline);
-    }
-    .crest-medallion {
-      width: 3rem;
-      height: 3rem;
-      flex-shrink: 0;
-      border-radius: var(--rounded-full);
-      border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
-      background: var(--brass-tint);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .house-pills {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-xs);
-    }
-    .house-pill {
-      min-height: 2.75rem;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--background);
-      border: var(--hairline-strong);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--on-surface-variant);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  border-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out);
-    }
-    .house-pill:hover {
-      border-color: var(--tertiary);
-      color: var(--on-surface);
-    }
-    .house-pill[aria-pressed="true"] {
-      background: var(--brass-tint);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .password-wrap {
-      display: flex;
-      align-items: stretch;
-      gap: var(--space-xs);
-    }
-    .password-wrap .input-control {
-      flex: 1 1 auto;
-      font-family: var(--font-label);
-      letter-spacing: 0.08em;
-    }
-
     /* Telemetry Strip */
     .telemetry-strip {
       display: grid;
@@ -609,6 +521,44 @@
       }
     }
 
+    /* Manipulative chips */
+    .manip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .manip-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 2.35rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .manip-chip:hover {
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .manip-chip.selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .manip-chip input[type="checkbox"] {
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
     /* Vector selector cards */
     .vector-grid {
       display: grid;
@@ -682,15 +632,6 @@
     }
 
     /* Checklist (Marauder's Map) */
-    .inventory-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-    }
     .quest-list {
       display: flex;
       flex-direction: column;
@@ -763,39 +704,7 @@
       line-height: 1.42;
     }
 
-    /* Details Drawer for Felix Felicis */
-    details.nudge-drawer {
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-    }
-    details.nudge-drawer summary {
-      cursor: pointer;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      color: var(--primary);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 2.25rem;
-    }
-    details.nudge-drawer summary::-webkit-details-marker { display: none; }
-    .nudge-content {
-      padding-top: var(--space-sm);
-      border-top: var(--hairline);
-      margin-top: var(--space-sm);
-      font-size: 0.85rem;
-      color: var(--on-surface-variant);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    /* Celebration Banner (Gate 1 Conquered) */
+    /* Celebration Banner */
     .celebration-panel {
       background-color: var(--surface-container);
       background-image: var(--positive-glow);
@@ -845,17 +754,7 @@
       color: var(--positive);
     }
 
-    /* Header Roster Modal-free inline drawer */
-    .roster-editor {
-      margin-top: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: var(--hairline);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap: var(--space-sm);
-      align-items: end;
-    }
-
+    /* Header Roster inline drawer */
     .footer-colophon {
       max-width: 1240px;
       margin: 0 auto;
@@ -863,6 +762,7 @@
       border-top: var(--hairline);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
       color: var(--on-surface-variant);
@@ -883,7 +783,6 @@
       .page-grid { grid-template-columns: 1fr; padding: var(--space-md); }
       .hero-header { padding: var(--space-md); }
       .pacing-ladder { grid-template-columns: 1fr; }
-      .house-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .panel { padding: var(--space-md); }
     }
 
@@ -904,109 +803,17 @@
         <h1 class="title">Muggle Studies <em>Chamber Terminal</em></h1>
         <p class="deck-brass">Unplugged Pedagogy · White Ribbon Trial · Zero-Dependency Workbench</p>
       </div>
-      <div id="header-actions" class="inline-row hidden">
-        <span id="header-house-badge" class="badge badge-brass">House Unassigned</span>
-        <button type="button" class="btn btn-secondary btn-compact" onclick="toggleRosterEditor()">House &amp; Scribe</button>
-        <button type="button" class="btn btn-secondary btn-compact" onclick="lockTerminal()">Seal Terminal</button>
-        <button type="button" id="reset-all-btn" class="btn btn-secondary btn-compact" onclick="handleResetTerminal(this)">Reset Stage 1</button>
-      </div>
-    </div>
-    <div id="roster-editor" class="roster-editor hidden" style="max-width: 1240px; margin-left: auto; margin-right: auto;">
-      <div class="field-group">
-        <label class="field-label" for="roster-house">House Table</label>
-        <select id="roster-house" class="select-control" onchange="updateRoster()">
-          <option value="Gryffindor">Gryffindor</option>
-          <option value="Ravenclaw">Ravenclaw</option>
-          <option value="Hufflepuff">Hufflepuff</option>
-          <option value="Slytherin">Slytherin</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="roster-table">Table # (1–8)</label>
-        <input id="roster-table" class="input-control" type="number" min="1" max="8" value="1" oninput="updateRoster()">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="roster-scribe">Designated Scribe</label>
-        <input id="roster-scribe" class="input-control" type="text" placeholder="Enter Scribe name" oninput="updateRoster()">
-      </div>
-      <button type="button" class="btn btn-primary" onclick="toggleRosterEditor()">Done</button>
     </div>
   </header>
 
-  <!-- ENTRY PASSWORD GATE -->
-  <section id="entry-gate" class="entry-shell" aria-label="Chamber Entry Authentication">
-    <div class="panel entry-card">
-      <div class="entry-crest">
-        <div class="crest-medallion">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </div>
-        <div>
-          <div class="coord-label">Department of Magical Education</div>
-          <h2 class="section-title">Unseal <em>Chamber Stage 1</em></h2>
-        </div>
-      </div>
-
-      <p class="muted-copy">
-        <em>“I solemnly swear that I am up to no good (and dedicated to resilient classroom pedagogy).”</em>
-        Select your House table and enter the Headmaster’s Stage 1 passphrase to activate the 10-minute clock, Gemini Incantation generator, and Marauder’s Map checklist.
-      </p>
-
-      <div class="field-group">
-        <span class="field-label">Select Your House</span>
-        <div class="house-pills" role="group" aria-label="House Selection">
-          <button type="button" class="house-pill" data-house="Gryffindor" aria-pressed="true" onclick="selectEntryHouse('Gryffindor')">Gryffindor</button>
-          <button type="button" class="house-pill" data-house="Ravenclaw" aria-pressed="false" onclick="selectEntryHouse('Ravenclaw')">Ravenclaw</button>
-          <button type="button" class="house-pill" data-house="Hufflepuff" aria-pressed="false" onclick="selectEntryHouse('Hufflepuff')">Hufflepuff</button>
-          <button type="button" class="house-pill" data-house="Slytherin" aria-pressed="false" onclick="selectEntryHouse('Slytherin')">Slytherin</button>
-        </div>
-      </div>
-
-      <div class="inline-row">
-        <div class="field-group" style="flex: 0 0 7.5rem;">
-          <label class="field-label" for="entry-table">Table #</label>
-          <input id="entry-table" class="input-control" type="number" min="1" max="8" value="1">
-        </div>
-        <div class="field-group field-grow">
-          <label class="field-label" for="entry-scribe">Designated Scribe</label>
-          <input id="entry-scribe" class="input-control" type="text" placeholder="Scribe name (optional)">
-        </div>
-      </div>
-
-      <form onsubmit="submitEntryPassword(event)" class="field-group">
-        <label class="field-label" for="entry-passphrase">Chamber Entry Passphrase</label>
-        <div class="password-wrap">
-          <input id="entry-passphrase" class="input-control" type="password" autocomplete="off" placeholder="Enter launch incantation">
-          <button type="button" id="toggle-pw-btn" class="btn btn-secondary" onclick="togglePasswordVisibility()">Show</button>
-        </div>
-        <div id="entry-feedback" class="feedback-msg feedback-error" role="alert"></div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-xs);">
-          Unseal Chamber Terminal
-        </button>
-      </form>
-
-      <details class="nudge-drawer">
-        <summary>
-          <span>Facilitator Launch Passphrase Cue</span>
-          <span>Reveal</span>
-        </summary>
-        <div class="nudge-content">
-          <div>Wait for the Headmaster’s launch cue, or enter one of the Ministry launch passphrases: <strong>MERLIN</strong>, <strong>MUGGLE</strong>, <strong>ALOHOMORA</strong>, or <strong>STAGE1</strong>.</div>
-        </div>
-      </details>
-    </div>
-  </section>
-
   <!-- MAIN CHAMBER WORKSPACE -->
-  <main id="chamber-workspace" class="page-grid hidden">
+  <main id="chamber-workspace" class="page-grid">
     <!-- TELEMETRY STRIP -->
     <section class="telemetry-strip" aria-label="Chamber Telemetry">
       <!-- Timer Tile -->
       <div class="metric-card">
         <div class="metric-top">
-          <span class="coord-label">Chamber Clock · 10:00 Cap</span>
+          <span id="timer-cap-label" class="coord-label">Chamber Clock · 10:00 Cap</span>
           <span id="timer-status-badge" class="badge">Standby</span>
         </div>
         <div id="timer-display" class="timer-readout" aria-live="polite">10:00</div>
@@ -1014,6 +821,11 @@
           <button type="button" id="timer-toggle-btn" class="btn btn-primary btn-compact" onclick="toggleTimer()">Start 10:00</button>
           <button type="button" class="btn btn-secondary btn-compact" onclick="resetTimer()">Reset</button>
           <button type="button" id="sound-toggle-btn" class="btn btn-secondary btn-compact" onclick="toggleSound()">Chime: Off</button>
+        </div>
+        <div class="inline-row" style="align-items: center; padding-top: var(--space-xs); border-top: var(--hairline);">
+          <label class="field-label" for="timer-custom-mins" style="margin: 0; white-space: nowrap;">Custom Mins:</label>
+          <input id="timer-custom-mins" class="input-control" type="number" min="1" max="120" value="10" style="width: 4.5rem; min-height: 2.1rem; padding: 0.25rem 0.5rem; font-family: var(--font-label); font-size: 0.85rem;">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyCustomTimer()">Set</button>
         </div>
       </div>
 
@@ -1028,19 +840,19 @@
           <div id="quest-progress-bar" class="progress-fill" style="width: 0%;"></div>
         </div>
         <div class="muted-copy" style="font-size: 0.8125rem;">
-          Deliverables: 12 handwritten Challenge Cards, 2 D6 rules on sticky notes, 2-min playtest.
+          Deliverables: Complete teacher game document, assemble chosen manipulatives, trouble-check playability, and save document for GitHub.
         </div>
       </div>
 
       <!-- Chamber Gate Tile -->
       <div class="metric-card">
         <div class="metric-top">
-          <span class="coord-label">Chamber Gate 1 · Third Class</span>
-          <span id="gate-status-badge" class="badge">Gate Sealed</span>
+          <span class="coord-label">Tier Verification · Third Class</span>
+          <span id="gate-status-badge" class="badge">In Progress</span>
         </div>
         <div id="gate-points-readout" class="hero-stat">+0 / +25 Pts</div>
         <div id="gate-summary-copy" class="muted-copy" style="font-size: 0.8125rem;">
-          Crack Verification Lock to claim White Ribbon &amp; unlock Keeper’s Bonus Trial #1 (+15 pts).
+          Complete all checklist phases, build your game document, and confirm trouble-checking to reveal your verification incantation.
         </div>
       </div>
     </section>
@@ -1052,28 +864,28 @@
           <div class="coord-label">Run-of-Show Intervention Cues</div>
           <h2 class="section-title">Stage 1 <em>Pacing Ladder</em></h2>
         </div>
-        <span class="muted-copy" style="font-size: 0.8125rem;">Active cue advances automatically as the 10-minute clock counts down.</span>
+        <span class="muted-copy" style="font-size: 0.8125rem;">Active cue advances automatically as the clock counts down.</span>
       </div>
       <div class="pacing-ladder">
         <div id="pace-step-0" class="pacing-step active">
           <span class="pacing-time">10:00 – 05:01</span>
           <span class="pacing-title">Chamber Open</span>
-          <span class="pacing-desc">Unseal Sorting Envelope. Scribe generates Gemini Incantation; team divides 12 cards (2–3 per wizard).</span>
+          <span class="pacing-desc">Select your manipulatives and gameplay style. Scribe generates the Gemini Incantation and drafts the game rules.</span>
         </div>
         <div id="pace-step-1" class="pacing-step">
           <span class="pacing-time">05:00 Left</span>
           <span class="pacing-title">Professor’s Guidance</span>
-          <span class="pacing-desc">Divide and conquer! Stop debating edge rules—handwrite 2 cards per wizard so your game is playable.</span>
+          <span class="pacing-desc">Divide and conquer! Stop debating edge rules—finalize your Teacher Game Document and prepare physical pieces.</span>
         </div>
         <div id="pace-step-2" class="pacing-step">
           <span class="pacing-time">03:00 Left</span>
-          <span class="pacing-title">Felix Felicis Drop</span>
-          <span class="pacing-desc">Need Liquid Luck? Use the emergency 2 D6 roll table inside the Quest drawer and verify your 12-card count.</span>
+          <span class="pacing-title">Playtest &amp; Trouble-Check</span>
+          <span class="pacing-desc">Run a quick 2-minute mock round to verify turn order, clarity of rules, and win condition balance.</span>
         </div>
         <div id="pace-step-3" class="pacing-step">
           <span class="pacing-time">01:00 Left</span>
-          <span class="pacing-title">Soft Gate Release</span>
-          <span class="pacing-desc">Combine 12 Challenge Cards + 2 D6 Dice to enter cipher <strong>12D6</strong> in Chamber Gate 1 before the buzzer.</span>
+          <span class="pacing-title">Tier Verification</span>
+          <span class="pacing-desc">Check off all phases and activate teacher sign-off to reveal the Stage 1 verification incantation.</span>
         </div>
       </div>
     </section>
@@ -1092,7 +904,7 @@
           </div>
 
           <p class="muted-copy" style="margin-bottom: var(--space-md);">
-            Configure your curriculum anchor and tabletop mechanic below. The Incantation updates live for direct copy-paste into Google Gemini (<strong>gemini.google.com</strong>).
+            Configure your curriculum anchor, physical manipulatives, and gameplay style below. The Incantation updates live for direct copy-paste into Google Gemini (<strong>gemini.google.com</strong>).
           </p>
 
           <!-- Calibration Presets -->
@@ -1136,32 +948,91 @@
             <input id="gen-topic" class="input-control" type="text" value="Photosynthesis &amp; Cellular Respiration" oninput="onGeneratorChange()">
           </div>
 
+          <!-- Classroom Manipulatives -->
           <div class="field-group" style="margin-bottom: var(--space-md);">
-            <span class="field-label">Core Game Vector (Unplugged Mechanic)</span>
-            <div class="vector-grid" role="radiogroup" aria-label="Core Game Vector">
-              <label class="vector-option selected" id="vec-opt-A">
-                <input type="radio" name="game-vector" value="Dice Race with Card Obstacles (2 D6 Movement Table)" checked onchange="onGeneratorChange()">
+            <span class="field-label">Classroom Manipulatives (Select &amp; Customize)</span>
+            <div class="manip-grid" role="group" aria-label="Classroom Manipulatives">
+              <label class="manip-chip" id="manip-chip-indexCards">
+                <input type="checkbox" id="manip-cb-indexCards" onchange="onManipulativeChange()">
+                <span>Index Cards</span>
+              </label>
+              <label class="manip-chip" id="manip-chip-postItNotes">
+                <input type="checkbox" id="manip-cb-postItNotes" onchange="onManipulativeChange()">
+                <span>Post-it Notes</span>
+              </label>
+              <label class="manip-chip" id="manip-chip-playingCards">
+                <input type="checkbox" id="manip-cb-playingCards" onchange="onManipulativeChange()">
+                <span>Playing Cards</span>
+              </label>
+              <label class="manip-chip" id="manip-chip-dice">
+                <input type="checkbox" id="manip-cb-dice" onchange="onManipulativeChange()">
+                <span id="manip-dice-label">Dice (2 D6)</span>
+              </label>
+            </div>
+            <div id="dice-count-wrap" class="inline-row hidden" style="align-items: center; margin-top: var(--space-xs);">
+              <label class="field-label" for="manip-dice-count" style="margin: 0; white-space: nowrap;">Number of D6 Dice:</label>
+              <input id="manip-dice-count" class="input-control" type="number" min="1" max="12" value="2" style="width: 4.5rem; min-height: 2.1rem; padding: 0.25rem 0.5rem; font-family: var(--font-label); font-size: 0.85rem;" oninput="onManipulativeChange()">
+              <span class="muted-copy" style="font-size: 0.8125rem;">Adjust how many six-sided dice players roll.</span>
+            </div>
+            <div style="margin-top: var(--space-xs);">
+              <input id="manip-custom-input" class="input-control" type="text" placeholder="Optional custom manipulative(s) — e.g., dominoes, paperclips, bingo chips, dry-erase boards..." oninput="onManipulativeChange()">
+            </div>
+          </div>
+
+          <!-- Core Game Vector (Gameplay Style) -->
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <span class="field-label">Core Game Vector (Gameplay Style)</span>
+            <div class="vector-grid" role="radiogroup" aria-label="Core Game Vector Gameplay Style">
+              <label class="vector-option selected" id="vec-opt-turn-based">
+                <input type="radio" name="game-vector" value="Turn-Based Strategy" checked onchange="onGeneratorChange()">
                 <span class="vector-meta">
-                  <span class="vector-name">Vector A: Dice Race with Card Obstacles (2 D6 Movement Table)</span>
-                  <span class="vector-detail">Best for Math, Science, Fact Retention. Roll 2 D6 to advance sticky-note tokens; challenge spaces trigger card draws.</span>
+                  <span class="vector-name">Turn-Based Strategy</span>
+                  <span class="vector-detail">Players take structured turns making tactical choices, answering curriculum prompts, and advancing positions.</span>
                 </span>
               </label>
 
-              <label class="vector-option" id="vec-opt-B">
-                <input type="radio" name="game-vector" value="Card-Matching & Resource Battle" onchange="onGeneratorChange()">
+              <label class="vector-option" id="vec-opt-matching">
+                <input type="radio" name="game-vector" value="Matching & Memory" onchange="onGeneratorChange()">
                 <span class="vector-meta">
-                  <span class="vector-name">Vector B: Card-Matching &amp; Resource Battle</span>
-                  <span class="vector-detail">Best for Biology, History Timelines, Vocabulary. Dice rolls gather resources spent to resolve challenge cards.</span>
+                  <span class="vector-name">Matching &amp; Memory</span>
+                  <span class="vector-detail">Players pair terms, concepts, causes/effects, or equations to claim sets and score points.</span>
                 </span>
               </label>
 
-              <label class="vector-option" id="vec-opt-C">
-                <input type="radio" name="game-vector" value="Turn-Based Knowledge Duel" onchange="onGeneratorChange()">
+              <label class="vector-option" id="vec-opt-battle-royale">
+                <input type="radio" name="game-vector" value="Battle Royale (Last Team Standing)" onchange="onGeneratorChange()">
                 <span class="vector-meta">
-                  <span class="vector-name">Vector C: Turn-Based Knowledge Duel</span>
-                  <span class="vector-detail">Best for ELA Debates, Social Studies Dilemmas, Ethics. Teams duel along a tug-of-war sticky track.</span>
+                  <span class="vector-name">Battle Royale (Last Team Standing)</span>
+                  <span class="vector-detail">Head-to-head knowledge clashes where correct answers defend life/shields or eliminate rival tokens.</span>
                 </span>
               </label>
+
+              <label class="vector-option" id="vec-opt-race">
+                <input type="radio" name="game-vector" value="Race to the Finish" onchange="onGeneratorChange()">
+                <span class="vector-meta">
+                  <span class="vector-name">Race to the Finish</span>
+                  <span class="vector-detail">Fast-paced sprint along a tabletop path where mastering prompts unlocks shortcuts and boosts.</span>
+                </span>
+              </label>
+
+              <label class="vector-option" id="vec-opt-coop">
+                <input type="radio" name="game-vector" value="Cooperative Quest" onchange="onGeneratorChange()">
+                <span class="vector-meta">
+                  <span class="vector-name">Cooperative Quest</span>
+                  <span class="vector-detail">The whole group collaborates to solve interconnected challenges before a shared clock or hazard runs out.</span>
+                </span>
+              </label>
+
+              <label class="vector-option" id="vec-opt-custom">
+                <input type="radio" name="game-vector" value="Custom Style" onchange="onGeneratorChange()">
+                <span class="vector-meta">
+                  <span class="vector-name">Custom Gameplay Style</span>
+                  <span class="vector-detail">Specify your own game genre (e.g., Auction/Trading, Deduction Mystery, Tower Defense, Trivia Relay).</span>
+                </span>
+              </label>
+            </div>
+            <div id="custom-vector-wrap" class="hidden" style="margin-top: var(--space-xs);">
+              <input id="vec-custom-input" class="input-control" type="text" placeholder="Enter your custom gameplay style..." oninput="onGeneratorChange()">
             </div>
           </div>
 
@@ -1193,30 +1064,57 @@
           </div>
 
           <p class="muted-copy" style="font-size: 0.8125rem; margin-top: var(--space-sm);">
-            Next step: Open Google Gemini (<strong>gemini.google.com</strong>), paste the Incantation, then divide the 12 generated cards evenly across your table (2–3 index cards per wizard).
+            Next step: Open Google Gemini (<strong>gemini.google.com</strong>), paste the Incantation, and compile your complete Teacher Game Document on the right.
           </p>
         </section>
       </div>
 
-      <!-- RIGHT COLUMN: MARAUDER'S MAP CHECKLIST + CHAMBER GATE 1 LOCK -->
+      <!-- RIGHT COLUMN: TEACHER GAME DOCUMENT + MARAUDER'S MAP CHECKLIST + VERIFICATION -->
       <div class="workspace-col">
+        <!-- Teacher Game Document Builder -->
+        <section class="panel" aria-label="Teacher Complete Game Document">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <div class="coord-label">Mandatory Deliverable</div>
+              <h2 class="section-title">Teacher <em>Game Document</em></h2>
+            </div>
+            <span id="game-doc-badge" class="badge badge-brass">Drafting</span>
+          </div>
+
+          <p class="muted-copy" style="margin-bottom: var(--space-md); font-size: 0.9rem;">
+            Create your complete classroom game document containing the title, learning objective, materials setup, step-by-step rules, challenge prompts/answers, and win condition.
+          </p>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="teacher-game-title">Game Title</label>
+            <input id="teacher-game-title" class="input-control" type="text" placeholder="Enter your classroom game title..." oninput="onGameDocInput()">
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="teacher-game-setup">Setup &amp; Manipulative Rules</label>
+            <textarea id="teacher-game-setup" class="textarea-control" placeholder="Explain how players set up the chosen manipulatives, turn order, and how dice/cards/notes function..." oninput="onGameDocInput()"></textarea>
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="teacher-game-rules">Complete Gameplay Rules, Prompts &amp; Win Condition</label>
+            <textarea id="teacher-game-rules" class="textarea-control" style="min-height: 8.5rem;" placeholder="Paste or write your full ruleset, challenge prompts with answer keys, scoring, and exact win condition..." oninput="onGameDocInput()"></textarea>
+          </div>
+
+          <div class="inline-row">
+            <button type="button" class="btn btn-secondary" onclick="exportTeacherGameDoc()">Download Game Document (.txt)</button>
+            <button type="button" class="btn btn-secondary" onclick="copyTeacherGameDoc()">Copy Document</button>
+            <span id="doc-copy-feedback" class="coord-label" style="color: var(--positive);" aria-live="polite"></span>
+          </div>
+        </section>
+
         <!-- Marauder's Map 6-Phase Checklist -->
         <section class="panel" aria-label="Marauder's Map Stage 1 Quest Checklist">
-          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
             <div>
               <div class="coord-label">Table Audit Trail</div>
               <h2 class="section-title">The Marauder’s Map <em>Quest Checklist</em></h2>
             </div>
             <span id="checklist-badge" class="badge">0 / 6 Complete</span>
-          </div>
-
-          <div class="inventory-strip" style="margin-bottom: var(--space-md);">
-            <span class="coord-label" style="width: 100%; margin-bottom: 0.125rem;">Sorting Envelope Physical Kit:</span>
-            <span class="badge">2 D6 Dice</span>
-            <span class="badge">12+ Index Cards</span>
-            <span class="badge">Sticky Notes</span>
-            <span class="badge">Fine Markers</span>
-            <span class="badge">Table Tent</span>
           </div>
 
           <ul id="quest-list" class="quest-list">
@@ -1238,101 +1136,85 @@
                   <span class="quest-title">2. Gemini Incantation</span>
                   <span class="quest-tag" id="quest-tag-1">Pending</span>
                 </div>
-                <span class="quest-desc">Generate the Stage 1 Incantation, paste into Google Gemini, and review the 12-card blueprint.</span>
+                <span class="quest-desc">Generate the Stage 1 Incantation, paste into Google Gemini, and review the full game ruleset.</span>
               </div>
             </li>
 
             <li class="quest-item" data-phase="2" onclick="toggleQuestItem(2, event)">
-              <input id="quest-cb-2" class="quest-checkbox" type="checkbox" aria-label="Phase 3: The 12 Challenge Cards" onchange="onQuestCheckboxChange(2, this.checked)">
+              <input id="quest-cb-2" class="quest-checkbox" type="checkbox" aria-label="Phase 3: Teacher Game Document" onchange="onQuestCheckboxChange(2, this.checked)">
               <div class="quest-body">
                 <div class="quest-head">
-                  <span class="quest-title">3. The 12 Challenge Cards</span>
+                  <span class="quest-title">3. Teacher Game Document</span>
                   <span class="quest-tag" id="quest-tag-2">Pending</span>
                 </div>
-                <span class="quest-desc">Divide &amp; conquer: handwrite 12 index cards — Recall (1–4), Application (5–8), and Wildcards (9–12) with answers.</span>
+                <span class="quest-desc">Compile your complete Teacher Game Document above with game title, setup, rules, prompts/cards, and win condition.</span>
               </div>
             </li>
 
             <li class="quest-item" data-phase="3" onclick="toggleQuestItem(3, event)">
-              <input id="quest-cb-3" class="quest-checkbox" type="checkbox" aria-label="Phase 4: Dice and Movement" onchange="onQuestCheckboxChange(3, this.checked)">
+              <input id="quest-cb-3" class="quest-checkbox" type="checkbox" aria-label="Phase 4: Manipulative Setup" onchange="onQuestCheckboxChange(3, this.checked)">
               <div class="quest-body">
                 <div class="quest-head">
-                  <span class="quest-title">4. Dice &amp; Movement</span>
+                  <span class="quest-title">4. Manipulative &amp; Materials Setup</span>
                   <span class="quest-tag" id="quest-tag-3">Pending</span>
                 </div>
-                <span class="quest-desc">Write your 2 D6 roll table on sticky notes; set up colored sticky notes as player tokens or board spaces.</span>
+                <span class="quest-desc">Prepare your chosen classroom manipulatives (cards, notes, dice, or custom items) so students can play immediately.</span>
               </div>
             </li>
 
             <li class="quest-item" data-phase="4" onclick="toggleQuestItem(4, event)">
-              <input id="quest-cb-4" class="quest-checkbox" type="checkbox" aria-label="Phase 5: Playtest and Win State" onchange="onQuestCheckboxChange(4, this.checked)">
+              <input id="quest-cb-4" class="quest-checkbox" type="checkbox" aria-label="Phase 5: Playtest and Trouble-Check" onchange="onQuestCheckboxChange(4, this.checked)">
               <div class="quest-body">
                 <div class="quest-head">
-                  <span class="quest-title">5. Playtest &amp; Win State</span>
+                  <span class="quest-title">5. Playtest &amp; Trouble-Check</span>
                   <span class="quest-tag" id="quest-tag-4">Pending</span>
                 </div>
-                <span class="quest-desc">Run a 2-minute mock round with at least 2 teammates. Confirm win condition finishes in 8–12 minutes.</span>
+                <span class="quest-desc">Run a 2-minute mock round to trouble-check rules, verify answer keys, and confirm the win condition finishes cleanly.</span>
               </div>
             </li>
 
             <li class="quest-item" data-phase="5" onclick="toggleQuestItem(5, event)">
-              <input id="quest-cb-5" class="quest-checkbox" type="checkbox" aria-label="Phase 6: Chamber Lock" onchange="onQuestCheckboxChange(5, this.checked)">
+              <input id="quest-cb-5" class="quest-checkbox" type="checkbox" aria-label="Phase 6: Copy and Download Game Document for GitHub" onchange="onQuestCheckboxChange(5, this.checked)">
               <div class="quest-body">
                 <div class="quest-head">
-                  <span class="quest-title">6. Chamber Lock</span>
+                  <span class="quest-title">6. Copy &amp; Download Game Document for GitHub</span>
                   <span class="quest-tag" id="quest-tag-5">Pending</span>
                 </div>
-                <span class="quest-desc">Combine your 12 Challenge Cards with your 2 D6 dice to crack the Chamber Gate 1 cipher below.</span>
+                <span class="quest-desc">Download your Teacher Game Document (you will need this file later to upload to GitHub) and affirm that you have copied the game document to use in the next step.</span>
               </div>
             </li>
           </ul>
-
-          <details class="nudge-drawer" style="margin-top: var(--space-md);">
-            <summary>
-              <span>Felix Felicis (“Liquid Luck”) Rescue Nudge</span>
-              <span>Open Vial</span>
-            </summary>
-            <div class="nudge-content">
-              <div><strong>Card Count Stuck?</strong> Assign each wizard at the table exactly 2 index cards right now.</div>
-              <div><strong>Dice Rule Stalled?</strong> Copy this instant roll table onto a sticky note:</div>
-              <div class="observation-well" style="padding: var(--space-sm);">• Roll Even: Advance 2 spaces
-• Roll Odd: Draw 1 Challenge Card
-• Roll Doubles: Double movement + free re-roll!</div>
-              <div><strong>Gate Riddle Clue:</strong> Your 12 Challenge Cards + your D6 dice = <strong>12D6</strong> (or <strong>1206</strong>).</div>
-            </div>
-          </details>
         </section>
 
-        <!-- Chamber Gate 1 Verification Lock -->
-        <section id="gate-lock-panel" class="panel" aria-label="Chamber Gate 1 Verification Lock">
-          <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M12 16v-4"></path>
-              <path d="M12 8h.01"></path>
-            </svg>
-            <div class="coord-label">Chamber Gate 1 · Verification Lock</div>
+        <!-- Teacher Sign-Off & Tier Verification Activation -->
+        <section id="teacher-signoff-panel" class="panel" aria-label="Teacher Game Creation and Trouble-Check Activation">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <div class="coord-label">Final Gate Activation</div>
+              <h2 class="section-title">Teacher <em>Verification Sign-Off</em></h2>
+            </div>
+            <span id="signoff-status-badge" class="badge">Awaiting Completion</span>
           </div>
 
-          <h2 class="section-title" style="margin-bottom: var(--space-sm);">Crack the <em>Chamber Cipher</em></h2>
           <p class="muted-copy" style="margin-bottom: var(--space-md); font-size: 0.9rem;">
-            <strong>Marauder’s Map Riddle:</strong> <em>“Combine your 12 challenge cards with your two six-sided dice to forge the cipher that releases the gate.”</em>
+            Once every item on the Marauder’s Map Quest Checklist is checked off and your Teacher Game Document is complete, activate the confirmation below after trouble-checking your game.
           </p>
 
-          <form onsubmit="submitGateCipher(event)" class="field-group">
-            <label class="field-label" for="gate-cipher-input">Verification Cipher (Case-Insensitive)</label>
-            <div class="inline-row">
-              <div class="field-grow">
-                <input id="gate-cipher-input" class="input-control" type="text" autocomplete="off" placeholder="e.g. 12D6" style="font-family: var(--font-label); letter-spacing: 0.08em; text-transform: uppercase;">
-              </div>
-              <button type="submit" class="btn btn-primary">Crack Lock</button>
-            </div>
-            <div id="gate-feedback" class="feedback-msg" role="alert"></div>
-          </form>
+          <label class="quest-item" style="margin-bottom: var(--space-md); align-items: center;">
+            <input id="teacher-troublecheck-cb" class="quest-checkbox" type="checkbox" style="margin-top: 0;" onchange="onTroubleCheckToggle(this.checked)">
+            <span class="quest-title" style="font-size: 0.9rem;">
+              I confirm our team has created our complete Teacher Game Document and trouble-checked our game for classroom playability.
+            </span>
+          </label>
+
+          <button type="button" id="activate-verification-btn" class="btn btn-primary" style="width: 100%;" onclick="activateTierVerification()">
+            Activate Tier Verification &amp; Reveal Incantation
+          </button>
+          <div id="signoff-feedback" class="feedback-msg" role="alert"></div>
         </section>
 
-        <!-- Gate Conquered Celebration & Keeper's Bonus Trial #1 -->
-        <section id="gate-conquered-panel" class="celebration-panel hidden" aria-label="Chamber Gate 1 Conquered Celebration">
+        <!-- Gate Conquered Celebration & Tier Verification Incantation -->
+        <section id="gate-conquered-panel" class="celebration-panel hidden" aria-label="Tier Verification Incantation Revealed">
           <div class="ribbon-award-row">
             <div class="white-ribbon-seal">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1342,16 +1224,24 @@
             </div>
             <div style="flex: 1 1 14rem;">
               <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xs);">
-                <span class="badge badge-mint">Gate 1 Conquered</span>
+                <span class="badge badge-mint">Tier Verified</span>
                 <span class="badge badge-ribbon">White Ribbon · Third Class</span>
               </div>
               <h2 class="section-title">Order of Merlin: <em>Third Class Unlocked!</em></h2>
             </div>
           </div>
 
+          <div class="panel-low" style="text-align: center; border-color: color-mix(in srgb, var(--primary) 55%, transparent);">
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Official Stage 1 Tier Verification Incantation</div>
+            <div style="font-family: var(--font-label); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem); font-weight: 700; letter-spacing: 0.16em; color: var(--primary);" id="conquered-cipher-label">LEVIOSA</div>
+            <div class="muted-copy" style="font-size: 0.85rem; margin: var(--space-xs) auto 0;">
+              Present this incantation and your Teacher Game Document to the Headmaster to prove Tier Verification and claim your <strong>White Ribbon</strong>!
+            </div>
+          </div>
+
           <div class="points-callout">
             <div class="point-box">
-              <div class="coord-label">Gate Completion</div>
+              <div class="coord-label">Tier Verification</div>
               <div class="point-val">+25 House Points</div>
             </div>
             <div class="point-box">
@@ -1364,10 +1254,6 @@
             </div>
           </div>
 
-          <p class="muted-copy" style="font-size: 0.9rem;">
-            <strong>Table Action:</strong> Wave down the Headmaster to display your physical <strong>White Ribbon</strong> on your House Table Tent! Verified cipher: <strong id="conquered-cipher-label">12D6</strong>.
-          </p>
-
           <!-- Keeper's Bonus Trial #1 Prompt -->
           <div class="panel-low" style="display: flex; flex-direction: column; gap: var(--space-md);">
             <div>
@@ -1379,18 +1265,18 @@
                 Keeper’s Bonus Trial #1: <em>Classroom Adaptation Card</em>
               </h3>
               <p class="muted-copy" style="font-size: 0.85rem; margin-top: var(--space-xs);">
-                While other Houses finish their card builds, record 2 concrete ways to adapt this 12-card / 2 D6 dice mechanic for your own classroom before the 10:00 timer expires:
+                While other Houses finish their game builds, record 2 concrete ways to adapt this game mechanic for your own classroom before the timer expires:
               </p>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="keeper-adapt-1">1. Adaptation for My Curriculum / Standards</label>
-              <textarea id="keeper-adapt-1" class="textarea-control" placeholder="Describe how you will map the 12-card tiering (Recall, Application, Wildcard) to an upcoming unit..." oninput="onKeeperInput()"></textarea>
+              <textarea id="keeper-adapt-1" class="textarea-control" placeholder="Describe how you will map these challenge prompts and rules to an upcoming unit..." oninput="onKeeperInput()"></textarea>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="keeper-adapt-2">2. Differentiation / Modification for Diverse Learners</label>
-              <textarea id="keeper-adapt-2" class="textarea-control" placeholder="Describe scaffolds, bilingual/visual cues, or modified dice rules for learners..." oninput="onKeeperInput()"></textarea>
+              <textarea id="keeper-adapt-2" class="textarea-control" placeholder="Describe scaffolds, bilingual/visual cues, or modified rules for learners..." oninput="onKeeperInput()"></textarea>
             </div>
 
             <div class="inline-row">
@@ -1406,52 +1292,64 @@
 
   <footer class="footer-colophon">
     <span>The Merlin Trials · Chamber Stage 1: Muggle Studies (Order of Merlin, Third Class)</span>
-    <span>Zero-Dependency Standalone Terminal · Runs Offline &amp; Online</span>
+    <button type="button" id="reset-all-btn" class="btn btn-secondary btn-compact" onclick="handleResetTerminal(this)">Reset Stage 1 Progress</button>
   </footer>
 
-  <api-shim></api-shim>
   <script>
-    const VALID_ENTRY_PASSWORDS = ['MERLIN', 'MUGGLE', 'ALOHOMORA', 'LUMOS', 'STAGE1', '12D6'];
-    const VALID_GATE_CIPHERS = ['12D6', '1206', 'MUGGLE', 'MERLIN'];
+    const TIER_VERIFICATION_CODE = 'LEVIOSA';
     const DEFAULT_SECONDS = 600;
+    const CHECKLIST_TOTAL = 6;
 
     const PRESETS = {
       photosynthesis: {
         grade: `Middle School (6th–8th Grade)`,
         subject: `Science / STEM`,
         topic: `Photosynthesis & Cellular Respiration`,
-        vector: `Dice Race with Card Obstacles (2 D6 Movement Table)`
+        vector: `Turn-Based Strategy`
       },
       ecosystems: {
         grade: `Middle School (6th–8th Grade)`,
         subject: `Science / STEM`,
         topic: `Energy Transfer in Food Webs & Trophic Levels`,
-        vector: `Card-Matching & Resource Battle`
+        vector: `Matching & Memory`
       },
       billofrights: {
         grade: `High School (9th–12th Grade)`,
         subject: `Social Studies / History`,
         topic: `The Bill of Rights & Landmark Supreme Court Cases`,
-        vector: `Turn-Based Knowledge Duel`
+        vector: `Battle Royale (Last Team Standing)`
       }
     };
 
     const appState = {
-      unlocked: false,
       house: `Gryffindor`,
       tableNum: 1,
       scribe: ``,
+      timerDuration: DEFAULT_SECONDS,
       timerRemaining: DEFAULT_SECONDS,
       timerRunning: false,
       soundEnabled: false,
       gradeBand: `Middle School (6th–8th Grade)`,
       subject: `Science / STEM`,
       topic: `Photosynthesis & Cellular Respiration`,
-      gameVector: `Dice Race with Card Obstacles (2 D6 Movement Table)`,
+      manipulatives: {
+        indexCards: false,
+        postItNotes: false,
+        playingCards: false,
+        dice: false
+      },
+      diceCount: 2,
+      customManipulative: ``,
+      gameVector: `Turn-Based Strategy`,
+      customVector: ``,
       strictStd: false,
       checklist: [false, false, false, false, false, false],
+      gameDocTitle: ``,
+      gameDocSetup: ``,
+      gameDocRules: ``,
+      teacherTroubleChecked: false,
       gateConquered: false,
-      unlockedCode: ``,
+      unlockedCode: TIER_VERIFICATION_CODE,
       keeperAdapt1: ``,
       keeperAdapt2: ``,
       keeperClaimed: false
@@ -1495,78 +1393,6 @@
       }
     }
 
-    function selectEntryHouse(houseName) {
-      appState.house = houseName;
-      const pills = document.querySelectorAll('.house-pill');
-      pills.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.house === houseName ? 'true' : 'false');
-      });
-      const rosterHouse = byId('roster-house');
-      if (rosterHouse) rosterHouse.value = houseName;
-      updateHeaderBadge();
-      persistState();
-    }
-
-    function togglePasswordVisibility() {
-      const input = byId('entry-passphrase');
-      const btn = byId('toggle-pw-btn');
-      if (!input || !btn) return;
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.textContent = 'Hide';
-      } else {
-        input.type = 'password';
-        btn.textContent = 'Show';
-      }
-    }
-
-    function submitEntryPassword(evt) {
-      if (evt) evt.preventDefault();
-      const input = byId('entry-passphrase');
-      const feedback = byId('entry-feedback');
-      const tableEl = byId('entry-table');
-      const scribeEl = byId('entry-scribe');
-      if (!input || !feedback) return;
-
-      const raw = (input.value || '').trim().toUpperCase();
-      if (!raw) {
-        input.classList.add('input-error');
-        feedback.textContent = `Enter the launch passphrase announced by the Headmaster (e.g., MERLIN or MUGGLE).`;
-        return;
-      }
-
-      if (VALID_ENTRY_PASSWORDS.indexOf(raw) === -1) {
-        input.classList.add('input-error');
-        feedback.textContent = `Passphrase not recognized. Verify with the Headmaster or open the Facilitator Cue below.`;
-        return;
-      }
-
-      input.classList.remove('input-error');
-      feedback.textContent = ``;
-
-      if (tableEl) {
-        const parsedTable = parseInt(tableEl.value, 10);
-        appState.tableNum = (parsedTable >= 1 && parsedTable <= 8) ? parsedTable : 1;
-      }
-      if (scribeEl) {
-        appState.scribe = scribeEl.value.trim();
-      }
-      appState.unlocked = true;
-      input.value = '';
-      renderViewMode();
-      persistState();
-    }
-
-    function lockTerminal() {
-      stopTimerInterval();
-      appState.timerRunning = false;
-      appState.unlocked = false;
-      const editor = byId('roster-editor');
-      if (editor) editor.classList.add('hidden');
-      renderViewMode();
-      persistState();
-    }
-
     function handleResetTerminal(btn) {
       if (!btn) return;
       if (btn.dataset.armed !== 'true') {
@@ -1575,31 +1401,31 @@
         setTimeout(function () {
           if (btn.dataset.armed === 'true') {
             btn.dataset.armed = 'false';
-            btn.textContent = `Reset Stage 1`;
+            btn.textContent = `Reset Stage 1 Progress`;
           }
         }, 4000);
         return;
       }
       btn.dataset.armed = 'false';
-      btn.textContent = `Reset Stage 1`;
+      btn.textContent = `Reset Stage 1 Progress`;
       stopTimerInterval();
-      appState.timerRemaining = DEFAULT_SECONDS;
+      const resetDuration = appState.timerDuration || DEFAULT_SECONDS;
+      appState.timerRemaining = resetDuration;
       appState.timerRunning = false;
       appState.checklist = [false, false, false, false, false, false];
+      appState.gameDocTitle = ``;
+      appState.gameDocSetup = ``;
+      appState.gameDocRules = ``;
+      appState.teacherTroubleChecked = false;
       appState.gateConquered = false;
-      appState.unlockedCode = ``;
+      appState.unlockedCode = TIER_VERIFICATION_CODE;
       appState.keeperAdapt1 = ``;
       appState.keeperAdapt2 = ``;
       appState.keeperClaimed = false;
       lastAlertMilestone = null;
 
-      const gateInput = byId('gate-cipher-input');
-      if (gateInput) {
-        gateInput.value = '';
-        gateInput.classList.remove('input-error');
-      }
-      const gateFb = byId('gate-feedback');
-      if (gateFb) gateFb.textContent = '';
+      const signoffFb = byId('signoff-feedback');
+      if (signoffFb) signoffFb.textContent = '';
       const keeper1 = byId('keeper-adapt-1');
       if (keeper1) keeper1.value = '';
       const keeper2 = byId('keeper-adapt-2');
@@ -1609,51 +1435,6 @@
 
       syncAllUI();
       persistState();
-    }
-
-    function toggleRosterEditor() {
-      const editor = byId('roster-editor');
-      if (!editor) return;
-      editor.classList.toggle('hidden');
-    }
-
-    function updateRoster() {
-      const h = byId('roster-house');
-      const t = byId('roster-table');
-      const s = byId('roster-scribe');
-      if (h) appState.house = h.value;
-      if (t) {
-        const val = parseInt(t.value, 10);
-        appState.tableNum = (val >= 1 && val <= 8) ? val : 1;
-      }
-      if (s) appState.scribe = s.value.trim();
-      updateHeaderBadge();
-      persistState();
-    }
-
-    function updateHeaderBadge() {
-      const badge = byId('header-house-badge');
-      if (!badge) return;
-      const scribeNote = appState.scribe ? ` · Scribe: ${appState.scribe}` : ``;
-      badge.textContent = `${appState.house} · Table ${appState.tableNum}${scribeNote}`;
-    }
-
-    function renderViewMode() {
-      const gate = byId('entry-gate');
-      const main = byId('chamber-workspace');
-      const headerActions = byId('header-actions');
-      if (!gate || !main || !headerActions) return;
-
-      if (appState.unlocked) {
-        gate.classList.add('hidden');
-        main.classList.remove('hidden');
-        headerActions.classList.remove('hidden');
-        syncAllUI();
-      } else {
-        gate.classList.remove('hidden');
-        main.classList.add('hidden');
-        headerActions.classList.add('hidden');
-      }
     }
 
     /* TIMER LOGIC */
@@ -1707,8 +1488,9 @@
     }
 
     function toggleTimer() {
+      const targetDuration = appState.timerDuration || DEFAULT_SECONDS;
       if (appState.timerRemaining <= 0) {
-        appState.timerRemaining = DEFAULT_SECONDS;
+        appState.timerRemaining = targetDuration;
       }
       appState.timerRunning = !appState.timerRunning;
       if (appState.timerRunning) {
@@ -1723,7 +1505,24 @@
     function resetTimer() {
       stopTimerInterval();
       appState.timerRunning = false;
-      appState.timerRemaining = DEFAULT_SECONDS;
+      appState.timerRemaining = appState.timerDuration || DEFAULT_SECONDS;
+      lastAlertMilestone = null;
+      renderTimerUI();
+      persistState();
+    }
+
+    function applyCustomTimer() {
+      const input = byId('timer-custom-mins');
+      if (!input) return;
+      let mins = parseInt(input.value, 10);
+      if (isNaN(mins) || mins < 1) mins = 1;
+      if (mins > 120) mins = 120;
+      input.value = String(mins);
+
+      stopTimerInterval();
+      appState.timerRunning = false;
+      appState.timerDuration = mins * 60;
+      appState.timerRemaining = appState.timerDuration;
       lastAlertMilestone = null;
       renderTimerUI();
       persistState();
@@ -1742,9 +1541,19 @@
       const toggleBtn = byId('timer-toggle-btn');
       const badge = byId('timer-status-badge');
       const soundBtn = byId('sound-toggle-btn');
+      const capLabel = byId('timer-cap-label');
+      const customMinsInput = byId('timer-custom-mins');
       if (!display || !toggleBtn || !badge) return;
 
+      const totalCap = appState.timerDuration || DEFAULT_SECONDS;
+      const formattedCap = formatTime(totalCap);
       const sec = appState.timerRemaining;
+
+      if (capLabel) capLabel.textContent = `Chamber Clock · ${formattedCap} Cap`;
+      if (customMinsInput && document.activeElement !== customMinsInput) {
+        customMinsInput.value = String(Math.max(1, Math.round(totalCap / 60)));
+      }
+
       display.textContent = formatTime(sec);
       display.classList.remove('timer-warn', 'timer-urgent', 'timer-done');
       badge.className = 'badge';
@@ -1756,7 +1565,7 @@
       if (appState.gateConquered) {
         display.classList.add('timer-done');
         badge.classList.add('badge-mint');
-        badge.textContent = `Gate Cleared`;
+        badge.textContent = `Tier Verified`;
       } else if (sec === 0) {
         display.classList.add('timer-urgent');
         badge.classList.add('badge-error');
@@ -1764,11 +1573,11 @@
       } else if (sec <= 60) {
         display.classList.add('timer-urgent');
         badge.classList.add('badge-error');
-        badge.textContent = `Soft Gate (≤60s)`;
+        badge.textContent = `Final Minute (≤60s)`;
       } else if (sec <= 180) {
         display.classList.add('timer-warn');
         badge.classList.add('badge-brass');
-        badge.textContent = `Liquid Luck (≤3m)`;
+        badge.textContent = `Playtest Cue (≤3m)`;
       } else if (sec <= 300) {
         display.classList.add('timer-warn');
         badge.classList.add('badge-brass');
@@ -1782,11 +1591,11 @@
       if (appState.timerRunning) {
         toggleBtn.textContent = `Pause`;
       } else if (sec === 0) {
-        toggleBtn.textContent = `Restart 10:00`;
-      } else if (sec < DEFAULT_SECONDS) {
+        toggleBtn.textContent = `Restart ${formattedCap}`;
+      } else if (sec < totalCap) {
         toggleBtn.textContent = `Resume`;
       } else {
-        toggleBtn.textContent = `Start 10:00`;
+        toggleBtn.textContent = `Start ${formattedCap}`;
       }
 
       updatePacingLadder(sec);
@@ -1831,18 +1640,92 @@
       if (topicEl) topicEl.value = appState.topic;
       if (stdEl) stdEl.checked = Boolean(appState.strictStd);
 
+      const diceCount = Math.min(12, Math.max(1, parseInt(appState.diceCount, 10) || 2));
+      appState.diceCount = diceCount;
+      const diceCountInput = byId('manip-dice-count');
+      if (diceCountInput && document.activeElement !== diceCountInput) {
+        diceCountInput.value = String(diceCount);
+      }
+      const diceLabel = byId('manip-dice-label');
+      if (diceLabel) diceLabel.textContent = `Dice (${diceCount} D6)`;
+
+      const m = appState.manipulatives || {};
+      ['indexCards', 'postItNotes', 'playingCards', 'dice'].forEach(function (key) {
+        const cb = byId(`manip-cb-${key}`);
+        const chip = byId(`manip-chip-${key}`);
+        const isChecked = Boolean(m[key]);
+        if (cb) cb.checked = isChecked;
+        if (chip) {
+          if (isChecked) chip.classList.add('selected');
+          else chip.classList.remove('selected');
+        }
+      });
+
+      const diceCountWrap = byId('dice-count-wrap');
+      if (diceCountWrap) {
+        if (m.dice) diceCountWrap.classList.remove('hidden');
+        else diceCountWrap.classList.add('hidden');
+      }
+
+      const customManipEl = byId('manip-custom-input');
+      if (customManipEl) customManipEl.value = appState.customManipulative || ``;
+
       const radios = document.querySelectorAll('input[name="game-vector"]');
       radios.forEach(function (r) {
         r.checked = (r.value === appState.gameVector);
       });
+      const customVecInput = byId('vec-custom-input');
+      if (customVecInput) customVecInput.value = appState.customVector || ``;
       highlightVectorCard();
+    }
+
+    function onManipulativeChange() {
+      if (!appState.manipulatives) {
+        appState.manipulatives = { indexCards: false, postItNotes: false, playingCards: false, dice: false };
+      }
+
+      const diceCountInput = byId('manip-dice-count');
+      let parsedDice = diceCountInput ? parseInt(diceCountInput.value, 10) : (appState.diceCount || 2);
+      if (isNaN(parsedDice) || parsedDice < 1) parsedDice = 1;
+      if (parsedDice > 12) parsedDice = 12;
+      appState.diceCount = parsedDice;
+      if (diceCountInput && document.activeElement !== diceCountInput) {
+        diceCountInput.value = String(parsedDice);
+      }
+      const diceLabel = byId('manip-dice-label');
+      if (diceLabel) diceLabel.textContent = `Dice (${parsedDice} D6)`;
+
+      ['indexCards', 'postItNotes', 'playingCards', 'dice'].forEach(function (key) {
+        const cb = byId(`manip-cb-${key}`);
+        const chip = byId(`manip-chip-${key}`);
+        const isChecked = cb ? cb.checked : false;
+        appState.manipulatives[key] = isChecked;
+        if (chip) {
+          if (isChecked) chip.classList.add('selected');
+          else chip.classList.remove('selected');
+        }
+      });
+
+      const diceCountWrap = byId('dice-count-wrap');
+      if (diceCountWrap) {
+        if (appState.manipulatives.dice) diceCountWrap.classList.remove('hidden');
+        else diceCountWrap.classList.add('hidden');
+      }
+
+      const customManipEl = byId('manip-custom-input');
+      if (customManipEl) appState.customManipulative = customManipEl.value;
+      renderIncantation();
+      persistState();
     }
 
     function highlightVectorCard() {
       const map = [
-        { id: 'vec-opt-A', val: `Dice Race with Card Obstacles (2 D6 Movement Table)` },
-        { id: 'vec-opt-B', val: `Card-Matching & Resource Battle` },
-        { id: 'vec-opt-C', val: `Turn-Based Knowledge Duel` }
+        { id: 'vec-opt-turn-based', val: `Turn-Based Strategy` },
+        { id: 'vec-opt-matching', val: `Matching & Memory` },
+        { id: 'vec-opt-battle-royale', val: `Battle Royale (Last Team Standing)` },
+        { id: 'vec-opt-race', val: `Race to the Finish` },
+        { id: 'vec-opt-coop', val: `Cooperative Quest` },
+        { id: 'vec-opt-custom', val: `Custom Style` }
       ];
       map.forEach(function (entry) {
         const el = byId(entry.id);
@@ -1850,6 +1733,11 @@
         if (appState.gameVector === entry.val) el.classList.add('selected');
         else el.classList.remove('selected');
       });
+      const customWrap = byId('custom-vector-wrap');
+      if (customWrap) {
+        if (appState.gameVector === 'Custom Style') customWrap.classList.remove('hidden');
+        else customWrap.classList.add('hidden');
+      }
     }
 
     function onGeneratorChange() {
@@ -1858,53 +1746,105 @@
       const topicEl = byId('gen-topic');
       const stdEl = byId('gen-strict-std');
       const checkedRadio = document.querySelector('input[name="game-vector"]:checked');
+      const customVecInput = byId('vec-custom-input');
 
       if (gradeEl) appState.gradeBand = gradeEl.value;
       if (subjEl) appState.subject = subjEl.value;
       if (topicEl) appState.topic = topicEl.value;
       if (stdEl) appState.strictStd = stdEl.checked;
       if (checkedRadio) appState.gameVector = checkedRadio.value;
+      if (customVecInput) appState.customVector = customVecInput.value;
 
       highlightVectorCard();
       renderIncantation();
       persistState();
     }
 
+    function getResolvedGameStyle() {
+      if (appState.gameVector === 'Custom Style') {
+        const custom = (appState.customVector || '').trim();
+        return custom || `Custom Classroom Game Style`;
+      }
+      return appState.gameVector;
+    }
+
     function buildIncantationText() {
       const topicText = (appState.topic || '').trim() || `[INSERT SPECIFIC TOPIC / STANDARD]`;
+      const resolvedStyle = getResolvedGameStyle();
       const strictLine = appState.strictStd
         ? `\nMake the questions specifically aligned to this exact curriculum standard and grade-level depth.`
         : ``;
 
+      const m = appState.manipulatives || {};
+      const diceCount = Math.min(12, Math.max(1, parseInt(appState.diceCount, 10) || 2));
+      const dicePhrase = diceCount === 1 ? `1 six-sided die (1 D6)` : `${diceCount} six-sided dice (${diceCount} D6)`;
+      const customRaw = (appState.customManipulative || '').trim();
+      const customItems = customRaw
+        ? customRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+        : [];
+
+      const materialsList = [];
+      if (m.indexCards) materialsList.push(`blank index cards`);
+      if (m.postItNotes) materialsList.push(`Post-it / sticky notes`);
+      if (m.playingCards) materialsList.push(`a standard deck of playing cards`);
+      if (m.dice) materialsList.push(dicePhrase);
+      customItems.forEach(function (item) {
+        materialsList.push(item);
+      });
+
+      const hasAnyMaterial = materialsList.length > 0;
+      const materialsSummary = hasAnyMaterial
+        ? `${materialsList.join(', ')}, and writing utensils/markers`
+        : `paper/pencils only (zero extra manipulatives)`;
+
+      const specSections = [];
+      specSections.push(`1. GAME TITLE & NARRATIVE HOOK:\nA compelling, age-appropriate title and a 2-sentence classroom storyline that fits a "${resolvedStyle}" game and hooks students into the challenge.`);
+      specSections.push(`2. CORE "${resolvedStyle.toUpperCase()}" GAMEPLAY LOOP & PLAYER STRUCTURE:\nDesigned for 3 to 6 students. Detail the exact turn flow, player interactions, and core rules for this "${resolvedStyle}" format using ONLY the listed materials.`);
+
+      let stepNum = 3;
+
+      if (m.indexCards) {
+        specSections.push(`${stepNum}. INDEX CARD MECHANICS:\nExplain how blank index cards are used in this "${resolvedStyle}" game (e.g., player-authored challenge prompts, role/ability cards, or clue cards) with clear instructions and answer keys if prompts are used.`);
+        stepNum += 1;
+      }
+
+      if (m.dice) {
+        specSections.push(`${stepNum}. DICE MECHANICS (${diceCount} D6):\nA clear, intuitive roll table for the ${dicePhrase} that drives "${resolvedStyle}" actions (e.g., movement, combat/defense rolls, matching triggers, or resource generation).`);
+        stepNum += 1;
+      }
+
+      if (m.playingCards) {
+        specSections.push(`${stepNum}. PLAYING CARD MECHANICS:\nExplain how a standard deck of playing cards supports "${resolvedStyle}" gameplay (e.g., mapping suits to curriculum categories or player actions, and face/number values to points, defense, or matching pairs).`);
+        stepNum += 1;
+      }
+
+      if (m.postItNotes) {
+        specSections.push(`${stepNum}. POST-IT NOTE MECHANICS:\nExplain how Post-it notes are utilized in this "${resolvedStyle}" game (e.g., player tokens, health/shield counters, hidden match tiles, or a tabletop track).`);
+        stepNum += 1;
+      }
+
+      if (customItems.length > 0) {
+        specSections.push(`${stepNum}. CUSTOM MANIPULATIVE MECHANICS (${customItems.join(', ').toUpperCase()}):\nExplain specifically how ${customItems.join(', ')} are integrated into "${resolvedStyle}" turn resolution, scoring, or student interaction without requiring any unlisted materials.`);
+        stepNum += 1;
+      }
+
+      specSections.push(`${stepNum}. WIN CONDITION:\nA decisive, achievable "${resolvedStyle}" win condition reached within 8 to 12 minutes of active classroom play.`);
+
       return `Act as an expert instructional game designer and master curriculum developer.
-I need you to design a high-engagement, unplugged tabletop classroom game that requires ZERO digital devices for students to play.
+I need you to design a high-engagement, unplugged tabletop classroom game in the "${resolvedStyle}" style that requires ZERO digital devices for students to play.
+CRITICAL CONSTRAINT: Design the rules exclusively around the "${resolvedStyle}" gameplay style and the physical materials listed below—do NOT assume or require any unchosen items (such as dice, index cards, Post-it notes, or playing cards unless explicitly listed).
 
 ### PARAMETERS:
 - Target Grade Band: ${appState.gradeBand}
 - Content Subject: ${appState.subject}
 - Topic / Standard: ${topicText}
-- Core Game Vector: ${appState.gameVector}
-- Physical Materials Available: 2 six-sided dice (D6), blank index cards, sticky notes, markers.${strictLine}
+- Core Gameplay Style: ${resolvedStyle}
+- Physical Materials Available: ${materialsSummary}.${strictLine}
 
 ### REQUIRED GAME SPECIFICATIONS:
-1. GAME TITLE & NARRATIVE HOOK:
-A compelling, age-appropriate title and a 2-sentence classroom storyline that hooks students into the challenge.
-2. PLAYER STRUCTURE:
-Designed for small collaborative groups of 3 to 6 students with clear turn-taking protocols.
-3. THE 12 CHALLENGE CARDS:
-Provide exactly 12 specific challenge/question prompts that my team will handwrite onto 12 index cards:
-- Cards 1–4: Foundational recall / definition challenges (1 point / 1 space).
-- Cards 5–8: Application / problem-solving challenges (2 points / 2 spaces).
-- Cards 9–12: "Wildcard" scenario challenges (high risk/reward, team debate, or bonus rolls).
-Include the correct answer/criteria for each card right below it.
-4. DICE & MOVEMENT MECHANICS:
-A clear, intuitive roll table for the 2 D6 dice that dictates turns, movement, or resource gathering (e.g., sum totals, odd/even rules, doubles bonuses).
-5. STICKY NOTE MECHANICS:
-Explain how sticky notes are utilized as player tokens, status counters, or a mini tabletop track.
-6. WIN CONDITION:
-A decisive, achievable win condition reached within 8 to 12 minutes of active classroom play.
+${specSections.join('\n')}
 
-Format the output with clean markdown headings and bullet points so my team can immediately divide up and handwrite our 12 cards and rules.`;
+Format the output with clean headings and bullet points so my team can immediately compile our Teacher Game Document and playtest the game.`;
     }
 
     function renderIncantation() {
@@ -1934,7 +1874,7 @@ Format the output with clean markdown headings and bullet points so my team can 
       }
     }
 
-    function fallbackCopy(text, onSuccess) {
+    function fallbackCopy(text, onSuccess, feedbackId) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
@@ -1946,8 +1886,8 @@ Format the output with clean markdown headings and bullet points so my team can 
         document.execCommand('copy');
         if (onSuccess) onSuccess();
       } catch (err) {
-        const fb = byId('copy-feedback');
-        if (fb) fb.textContent = `Select text above and press Ctrl/Cmd+C`;
+        const fb = byId(feedbackId || 'copy-feedback');
+        if (fb) fb.textContent = `Select text and press Ctrl/Cmd+C`;
       }
       document.body.removeChild(ta);
     }
@@ -1975,8 +1915,7 @@ Format the output with clean markdown headings and bullet points so my team can 
 
     function downloadIncantation() {
       const content = buildIncantationText();
-      const slug = (appState.house || 'house').toLowerCase();
-      triggerDownload(content, `stage1_incantation_${slug}_table${appState.tableNum}.txt`);
+      triggerDownload(content, `stage1_incantation.txt`);
     }
 
     /* MARAUDER'S MAP CHECKLIST */
@@ -1995,10 +1934,21 @@ Format the output with clean markdown headings and bullet points so my team can 
     }
 
     function renderChecklistUI() {
+      if (!Array.isArray(appState.checklist) || appState.checklist.length !== CHECKLIST_TOTAL) {
+        const old = Array.isArray(appState.checklist) ? appState.checklist : [];
+        appState.checklist = [
+          Boolean(old[0]),
+          Boolean(old[1]),
+          Boolean(old[2]),
+          Boolean(old[3]),
+          Boolean(old[4]),
+          Boolean(old[5])
+        ];
+      }
       const completed = appState.checklist.filter(Boolean).length;
-      const pct = Math.round((completed / 6) * 100);
+      const pct = Math.round((completed / CHECKLIST_TOTAL) * 100);
 
-      for (let i = 0; i < 6; i += 1) {
+      for (let i = 0; i < CHECKLIST_TOTAL; i += 1) {
         const cb = byId(`quest-cb-${i}`);
         const tag = byId(`quest-tag-${i}`);
         const item = document.querySelector(`.quest-item[data-phase="${i}"]`);
@@ -2016,92 +1966,218 @@ Format the output with clean markdown headings and bullet points so my team can 
       const bar = byId('quest-progress-bar');
       const clBadge = byId('checklist-badge');
 
-      if (countReadout) countReadout.textContent = `${completed} of 6 Phases`;
+      if (countReadout) countReadout.textContent = `${completed} of ${CHECKLIST_TOTAL} Phases`;
       if (pctBadge) {
         pctBadge.textContent = `${pct}%`;
-        pctBadge.className = completed === 6 ? `badge badge-mint` : `badge badge-brass`;
+        pctBadge.className = completed === CHECKLIST_TOTAL ? `badge badge-mint` : `badge badge-brass`;
       }
       if (bar) {
         bar.style.width = `${pct}%`;
-        if (completed === 6) bar.classList.add('complete');
+        if (completed === CHECKLIST_TOTAL) bar.classList.add('complete');
         else bar.classList.remove('complete');
       }
       if (clBadge) {
-        clBadge.textContent = `${completed} / 6 Complete`;
-        clBadge.className = completed === 6 ? `badge badge-mint` : `badge`;
+        clBadge.textContent = `${completed} / ${CHECKLIST_TOTAL} Complete`;
+        clBadge.className = completed === CHECKLIST_TOTAL ? `badge badge-mint` : `badge`;
       }
     }
 
-    /* CHAMBER GATE 1 VERIFICATION LOCK */
-    function submitGateCipher(evt) {
-      if (evt) evt.preventDefault();
-      const input = byId('gate-cipher-input');
-      const fb = byId('gate-feedback');
-      if (!input || !fb) return;
+    /* TEACHER GAME DOCUMENT */
+    function isGameDocComplete() {
+      const titleOk = Boolean((appState.gameDocTitle || '').trim());
+      const setupOk = Boolean((appState.gameDocSetup || '').trim());
+      const rulesOk = Boolean((appState.gameDocRules || '').trim());
+      return titleOk && setupOk && rulesOk;
+    }
 
-      const code = (input.value || '').trim().toUpperCase();
-      if (!code) {
-        input.classList.add('input-error');
-        fb.className = `feedback-msg feedback-error`;
-        fb.textContent = `Enter the Chamber Gate 1 cipher before submitting.`;
+    function onGameDocInput() {
+      const t = byId('teacher-game-title');
+      const s = byId('teacher-game-setup');
+      const r = byId('teacher-game-rules');
+      if (t) appState.gameDocTitle = t.value;
+      if (s) appState.gameDocSetup = s.value;
+      if (r) appState.gameDocRules = r.value;
+      renderGameDocUI();
+      persistState();
+    }
+
+    function renderGameDocUI() {
+      const t = byId('teacher-game-title');
+      const s = byId('teacher-game-setup');
+      const r = byId('teacher-game-rules');
+      const badge = byId('game-doc-badge');
+      if (t && t.value !== appState.gameDocTitle) t.value = appState.gameDocTitle || ``;
+      if (s && s.value !== appState.gameDocSetup) s.value = appState.gameDocSetup || ``;
+      if (r && r.value !== appState.gameDocRules) r.value = appState.gameDocRules || ``;
+
+      if (badge) {
+        if (isGameDocComplete()) {
+          badge.className = `badge badge-mint`;
+          badge.textContent = `Document Ready`;
+        } else {
+          badge.className = `badge badge-brass`;
+          badge.textContent = `Drafting`;
+        }
+      }
+    }
+
+    function buildTeacherGameDocText() {
+      const m = appState.manipulatives || {};
+      const diceCount = Math.min(12, Math.max(1, parseInt(appState.diceCount, 10) || 2));
+      const mats = [];
+      if (m.indexCards) mats.push('Index Cards');
+      if (m.postItNotes) mats.push('Post-it Notes');
+      if (m.playingCards) mats.push('Playing Cards');
+      if (m.dice) mats.push(`Dice (${diceCount} D6)`);
+      if ((appState.customManipulative || '').trim()) mats.push(appState.customManipulative.trim());
+
+      return `TEACHER GAME DOCUMENT — CHAMBER STAGE 1
+====================================================
+Game Title: ${(appState.gameDocTitle || '').trim() || '(Untitled Game)'}
+Grade Band: ${appState.gradeBand}
+Subject: ${appState.subject}
+Topic / Standard: ${appState.topic}
+Gameplay Style: ${getResolvedGameStyle()}
+Classroom Manipulatives: ${mats.join(', ') || 'None specified'}
+
+SETUP & MANIPULATIVE RULES:
+----------------------------------------------------
+${(appState.gameDocSetup || '').trim() || '(Not yet entered)'}
+
+COMPLETE GAMEPLAY RULES, PROMPTS & WIN CONDITION:
+----------------------------------------------------
+${(appState.gameDocRules || '').trim() || '(Not yet entered)'}
+`;
+    }
+
+    function exportTeacherGameDoc() {
+      const content = buildTeacherGameDocText();
+      triggerDownload(content, `teacher_game_document_stage1.txt`);
+    }
+
+    function copyTeacherGameDoc() {
+      const text = buildTeacherGameDocText();
+      const fb = byId('doc-copy-feedback');
+      function showCopied() {
+        if (fb) {
+          fb.textContent = `Document Copied!`;
+          setTimeout(function () {
+            if (fb) fb.textContent = ``;
+          }, 3000);
+        }
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+          fallbackCopy(text, showCopied, 'doc-copy-feedback');
+        });
+      } else {
+        fallbackCopy(text, showCopied, 'doc-copy-feedback');
+      }
+    }
+
+    /* TEACHER SIGN-OFF & TIER VERIFICATION ACTIVATION */
+    function onTroubleCheckToggle(isChecked) {
+      appState.teacherTroubleChecked = Boolean(isChecked);
+      persistState();
+    }
+
+    function activateTierVerification() {
+      const fb = byId('signoff-feedback');
+      const allChecklistDone = appState.checklist.slice(0, CHECKLIST_TOTAL).every(Boolean);
+
+      if (!allChecklistDone) {
+        if (fb) {
+          fb.className = `feedback-msg feedback-error`;
+          fb.textContent = `Please check off all ${CHECKLIST_TOTAL} phases on the Marauder’s Map Quest Checklist before activating Tier Verification.`;
+        }
         return;
       }
 
-      if (VALID_GATE_CIPHERS.indexOf(code) === -1) {
-        input.classList.add('input-error');
-        fb.className = `feedback-msg feedback-error`;
-        fb.textContent = `Cipher "${code}" rejected. Hint: Combine your 12 Challenge Cards and D6 dice (e.g., 12D6) or ask for Felix Felicis.`;
+      if (!isGameDocComplete()) {
+        if (fb) {
+          fb.className = `feedback-msg feedback-error`;
+          fb.textContent = `Please complete all fields of your Teacher Game Document (Title, Setup & Manipulative Rules, and Complete Rules/Prompts) first.`;
+        }
         return;
       }
 
-      input.classList.remove('input-error');
-      fb.className = `feedback-msg feedback-success`;
-      fb.textContent = `Cipher accepted! Chamber Gate 1 unlocked.`;
+      if (!appState.teacherTroubleChecked) {
+        if (fb) {
+          fb.className = `feedback-msg feedback-error`;
+          fb.textContent = `Please check the confirmation box above to verify that you have created and trouble-checked your game.`;
+        }
+        return;
+      }
+
+      if (fb) {
+        fb.className = `feedback-msg feedback-success`;
+        fb.textContent = `All requirements verified! Your Tier Verification Incantation is revealed below.`;
+      }
 
       appState.gateConquered = true;
-      appState.unlockedCode = code;
-      appState.checklist[5] = true;
+      appState.unlockedCode = TIER_VERIFICATION_CODE;
       stopTimerInterval();
       appState.timerRunning = false;
       playChime(783.99, 0.6);
 
       renderGateUI();
-      renderChecklistUI();
       renderTimerUI();
       persistState();
+
+      const conqueredPanel = byId('gate-conquered-panel');
+      if (conqueredPanel && typeof conqueredPanel.scrollIntoView === 'function') {
+        conqueredPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function renderGateUI() {
-      const lockPanel = byId('gate-lock-panel');
       const conqueredPanel = byId('gate-conquered-panel');
       const statusBadge = byId('gate-status-badge');
+      const signoffBadge = byId('signoff-status-badge');
+      const troubleCb = byId('teacher-troublecheck-cb');
+      const activateBtn = byId('activate-verification-btn');
       const pointsReadout = byId('gate-points-readout');
       const summaryCopy = byId('gate-summary-copy');
       const codeLabel = byId('conquered-cipher-label');
 
+      if (troubleCb) troubleCb.checked = Boolean(appState.teacherTroubleChecked);
+
       if (appState.gateConquered) {
-        if (lockPanel) lockPanel.classList.add('hidden');
         if (conqueredPanel) conqueredPanel.classList.remove('hidden');
         if (statusBadge) {
           statusBadge.className = `badge badge-mint`;
-          statusBadge.textContent = `Conquered`;
+          statusBadge.textContent = `Tier Verified`;
+        }
+        if (signoffBadge) {
+          signoffBadge.className = `badge badge-mint`;
+          signoffBadge.textContent = `Verified · LEVIOSA`;
+        }
+        if (activateBtn) {
+          activateBtn.textContent = `Tier Verification Activated`;
         }
         const totalPts = 25 + (appState.keeperClaimed ? 15 : 0);
         if (pointsReadout) pointsReadout.textContent = `+${totalPts} House Pts`;
         if (summaryCopy) {
-          summaryCopy.textContent = `Order of Merlin, Third Class (White Ribbon) earned! ${appState.keeperClaimed ? `Keeper’s Bonus Trial #1 (+15 pts) recorded.` : `Complete Keeper’s Bonus Trial #1 for +15 more points.`}`;
+          summaryCopy.textContent = `Order of Merlin, Third Class (White Ribbon) earned! Incantation: ${TIER_VERIFICATION_CODE}. ${appState.keeperClaimed ? `Keeper’s Bonus Trial #1 (+15 pts) recorded.` : `Complete Keeper’s Bonus Trial #1 for +15 more points.`}`;
         }
-        if (codeLabel) codeLabel.textContent = appState.unlockedCode || `12D6`;
+        if (codeLabel) codeLabel.textContent = TIER_VERIFICATION_CODE;
       } else {
-        if (lockPanel) lockPanel.classList.remove('hidden');
         if (conqueredPanel) conqueredPanel.classList.add('hidden');
         if (statusBadge) {
           statusBadge.className = `badge`;
-          statusBadge.textContent = `Gate Sealed`;
+          statusBadge.textContent = `In Progress`;
+        }
+        if (signoffBadge) {
+          signoffBadge.className = `badge`;
+          signoffBadge.textContent = `Awaiting Completion`;
+        }
+        if (activateBtn) {
+          activateBtn.textContent = `Activate Tier Verification & Reveal Incantation`;
         }
         if (pointsReadout) pointsReadout.textContent = `+0 / +25 Pts`;
         if (summaryCopy) {
-          summaryCopy.textContent = `Crack Verification Lock to claim White Ribbon & unlock Keeper’s Bonus Trial #1 (+15 pts).`;
+          summaryCopy.textContent = `Complete all checklist phases, build your game document, and confirm trouble-checking to reveal your verification incantation.`;
         }
       }
 
@@ -2161,22 +2237,15 @@ Format the output with clean markdown headings and bullet points so my team can 
     }
 
     function exportStageSummary() {
-      const completedCount = appState.checklist.filter(Boolean).length;
+      const completedCount = appState.checklist.slice(0, CHECKLIST_TOTAL).filter(Boolean).length;
       const summary = `THE MERLIN TRIALS — CHAMBER STAGE 1: MUGGLE STUDIES
 Order of Merlin, Third Class (White Ribbon) Record
 ====================================================
-House: ${appState.house} (Table #${appState.tableNum})
-Designated Scribe: ${appState.scribe || 'Not specified'}
 Clock Remaining: ${formatTime(appState.timerRemaining)}
-Marauder's Map Phases Complete: ${completedCount} / 6
-Chamber Gate 1 Status: ${appState.gateConquered ? `CONQUERED (Cipher: ${appState.unlockedCode}) — +25 House Points` : 'SEALED'}
+Marauder's Map Phases Complete: ${completedCount} / ${CHECKLIST_TOTAL}
+Tier Verification Status: ${appState.gateConquered ? `VERIFIED (Incantation: ${TIER_VERIFICATION_CODE}) — +25 House Points` : 'IN PROGRESS'}
 
-GAME PARAMETERS:
-- Grade Band: ${appState.gradeBand}
-- Subject: ${appState.subject}
-- Topic / Standard: ${appState.topic}
-- Core Game Vector: ${appState.gameVector}
-
+${buildTeacherGameDocText()}
 KEEPER'S BONUS TRIAL #1 (+15 House Points):
 1. Curriculum / Standards Adaptation:
 ${appState.keeperAdapt1 || '(Not yet recorded)'}
@@ -2188,22 +2257,14 @@ GENERATED STAGE 1 INCANTATION:
 ----------------------------------------------------
 ${buildIncantationText()}
 `;
-      const slug = (appState.house || 'house').toLowerCase();
-      triggerDownload(summary, `merlin_stage1_record_${slug}_table${appState.tableNum}.txt`);
+      triggerDownload(summary, `merlin_stage1_record.txt`);
     }
 
     function syncAllUI() {
-      const rosterHouse = byId('roster-house');
-      const rosterTable = byId('roster-table');
-      const rosterScribe = byId('roster-scribe');
-      if (rosterHouse) rosterHouse.value = appState.house;
-      if (rosterTable) rosterTable.value = appState.tableNum;
-      if (rosterScribe) rosterScribe.value = appState.scribe;
-
-      updateHeaderBadge();
       syncGeneratorInputs();
       renderIncantation();
       renderChecklistUI();
+      renderGameDocUI();
       renderGateUI();
       renderTimerUI();
     }
@@ -2221,14 +2282,7 @@ ${buildIncantationText()}
         }
       }
 
-      selectEntryHouse(appState.house || 'Gryffindor');
-      const entryTable = byId('entry-table');
-      const entryScribe = byId('entry-scribe');
-      if (entryTable) entryTable.value = appState.tableNum || 1;
-      if (entryScribe) entryScribe.value = appState.scribe || '';
-
-      renderViewMode();
-      renderIncantation();
+      syncAllUI();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
