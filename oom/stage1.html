@@ -736,23 +736,6 @@
       align-items: center;
       justify-content: center;
     }
-    .points-callout {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-      gap: var(--space-sm);
-    }
-    .point-box {
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-    }
-    .point-val {
-      font-family: var(--font-label);
-      font-weight: 600;
-      font-size: 1.15rem;
-      color: var(--positive);
-    }
 
     /* Header Roster inline drawer */
     .footer-colophon {
@@ -1235,55 +1218,8 @@
             <div class="coord-label" style="margin-bottom: var(--space-xs);">Official Stage 1 Tier Verification Incantation</div>
             <div style="font-family: var(--font-label); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem); font-weight: 700; letter-spacing: 0.16em; color: var(--primary);" id="conquered-cipher-label">LEVIOSA</div>
             <div class="muted-copy" style="font-size: 0.85rem; margin: var(--space-xs) auto 0;">
-              Present this incantation and your Teacher Game Document to the Headmaster to prove Tier Verification and claim your <strong>White Ribbon</strong>!
+              Enter and verify this incantation on the Chamber Hub page and notify the Headmaster to claim your <strong>White Ribbon</strong> before time expires.
             </div>
-          </div>
-
-          <div class="points-callout">
-            <div class="point-box">
-              <div class="coord-label">Tier Verification</div>
-              <div class="point-val">+25 House Points</div>
-            </div>
-            <div class="point-box">
-              <div class="coord-label">Speed Honors</div>
-              <div class="point-val" style="color: var(--primary);">+10 / +5 / +3</div>
-            </div>
-            <div class="point-box">
-              <div class="coord-label">Keeper’s Bonus #1</div>
-              <div class="point-val" style="color: var(--tertiary);">+15 Pts Available</div>
-            </div>
-          </div>
-
-          <!-- Keeper's Bonus Trial #1 Prompt -->
-          <div class="panel-low" style="display: flex; flex-direction: column; gap: var(--space-md);">
-            <div>
-              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs);">
-                <span class="coord-label">Early Finisher Side Quest · +15 House Points</span>
-                <span id="keeper-status-badge" class="badge badge-brass">In Progress</span>
-              </div>
-              <h3 class="section-title" style="font-size: var(--subhead-size); margin-top: var(--space-xs);">
-                Keeper’s Bonus Trial #1: <em>Classroom Adaptation Card</em>
-              </h3>
-              <p class="muted-copy" style="font-size: 0.85rem; margin-top: var(--space-xs);">
-                While other Houses finish their game builds, record 2 concrete ways to adapt this game mechanic for your own classroom before the timer expires:
-              </p>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="keeper-adapt-1">1. Adaptation for My Curriculum / Standards</label>
-              <textarea id="keeper-adapt-1" class="textarea-control" placeholder="Describe how you will map these challenge prompts and rules to an upcoming unit..." oninput="onKeeperInput()"></textarea>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="keeper-adapt-2">2. Differentiation / Modification for Diverse Learners</label>
-              <textarea id="keeper-adapt-2" class="textarea-control" placeholder="Describe scaffolds, bilingual/visual cues, or modified rules for learners..." oninput="onKeeperInput()"></textarea>
-            </div>
-
-            <div class="inline-row">
-              <button type="button" class="btn btn-mint" onclick="completeKeeperBonus()">Claim +15 Bonus Readiness</button>
-              <button type="button" class="btn btn-secondary" onclick="exportStageSummary()">Export House Summary (.txt)</button>
-            </div>
-            <div id="keeper-feedback" class="feedback-msg feedback-success" aria-live="polite"></div>
           </div>
         </section>
       </div>
@@ -1349,10 +1285,7 @@
       gameDocRules: ``,
       teacherTroubleChecked: false,
       gateConquered: false,
-      unlockedCode: TIER_VERIFICATION_CODE,
-      keeperAdapt1: ``,
-      keeperAdapt2: ``,
-      keeperClaimed: false
+      unlockedCode: TIER_VERIFICATION_CODE
     };
 
     let timerIntervalId = null;
@@ -1419,19 +1352,10 @@
       appState.teacherTroubleChecked = false;
       appState.gateConquered = false;
       appState.unlockedCode = TIER_VERIFICATION_CODE;
-      appState.keeperAdapt1 = ``;
-      appState.keeperAdapt2 = ``;
-      appState.keeperClaimed = false;
       lastAlertMilestone = null;
 
       const signoffFb = byId('signoff-feedback');
       if (signoffFb) signoffFb.textContent = '';
-      const keeper1 = byId('keeper-adapt-1');
-      if (keeper1) keeper1.value = '';
-      const keeper2 = byId('keeper-adapt-2');
-      if (keeper2) keeper2.value = '';
-      const keeperFb = byId('keeper-feedback');
-      if (keeperFb) keeperFb.textContent = '';
 
       syncAllUI();
       persistState();
@@ -2156,10 +2080,9 @@ ${(appState.gameDocRules || '').trim() || '(Not yet entered)'}
         if (activateBtn) {
           activateBtn.textContent = `Tier Verification Activated`;
         }
-        const totalPts = 25 + (appState.keeperClaimed ? 15 : 0);
-        if (pointsReadout) pointsReadout.textContent = `+${totalPts} House Pts`;
+        if (pointsReadout) pointsReadout.textContent = `+25 House Pts`;
         if (summaryCopy) {
-          summaryCopy.textContent = `Order of Merlin, Third Class (White Ribbon) earned! Incantation: ${TIER_VERIFICATION_CODE}. ${appState.keeperClaimed ? `Keeper’s Bonus Trial #1 (+15 pts) recorded.` : `Complete Keeper’s Bonus Trial #1 for +15 more points.`}`;
+          summaryCopy.textContent = `Order of Merlin, Third Class (White Ribbon) earned! Incantation: ${TIER_VERIFICATION_CODE}.`;
         }
         if (codeLabel) codeLabel.textContent = TIER_VERIFICATION_CODE;
       } else {
@@ -2180,84 +2103,6 @@ ${(appState.gameDocRules || '').trim() || '(Not yet entered)'}
           summaryCopy.textContent = `Complete all checklist phases, build your game document, and confirm trouble-checking to reveal your verification incantation.`;
         }
       }
-
-      renderKeeperUI();
-    }
-
-    function onKeeperInput() {
-      const k1 = byId('keeper-adapt-1');
-      const k2 = byId('keeper-adapt-2');
-      if (k1) appState.keeperAdapt1 = k1.value;
-      if (k2) appState.keeperAdapt2 = k2.value;
-      persistState();
-    }
-
-    function completeKeeperBonus() {
-      const k1 = byId('keeper-adapt-1');
-      const k2 = byId('keeper-adapt-2');
-      const fb = byId('keeper-feedback');
-      const a1 = k1 ? k1.value.trim() : '';
-      const a2 = k2 ? k2.value.trim() : '';
-
-      if (!a1 || !a2) {
-        if (fb) {
-          fb.className = `feedback-msg feedback-error`;
-          fb.textContent = `Please fill in both classroom adaptation prompts before claiming +15 Bonus Readiness.`;
-        }
-        return;
-      }
-
-      appState.keeperAdapt1 = a1;
-      appState.keeperAdapt2 = a2;
-      appState.keeperClaimed = true;
-      playChime(880, 0.45);
-      renderGateUI();
-      if (fb) {
-        fb.className = `feedback-msg feedback-success`;
-        fb.textContent = `Keeper’s Bonus Trial #1 complete! Present your adaptations to the Headmaster for +15 House Points.`;
-      }
-      persistState();
-    }
-
-    function renderKeeperUI() {
-      const k1 = byId('keeper-adapt-1');
-      const k2 = byId('keeper-adapt-2');
-      const badge = byId('keeper-status-badge');
-      if (k1 && k1.value !== appState.keeperAdapt1) k1.value = appState.keeperAdapt1 || ``;
-      if (k2 && k2.value !== appState.keeperAdapt2) k2.value = appState.keeperAdapt2 || ``;
-      if (badge) {
-        if (appState.keeperClaimed) {
-          badge.className = `badge badge-mint`;
-          badge.textContent = `+15 Pts Claimed`;
-        } else {
-          badge.className = `badge badge-brass`;
-          badge.textContent = `In Progress`;
-        }
-      }
-    }
-
-    function exportStageSummary() {
-      const completedCount = appState.checklist.slice(0, CHECKLIST_TOTAL).filter(Boolean).length;
-      const summary = `THE MERLIN TRIALS — CHAMBER STAGE 1: MUGGLE STUDIES
-Order of Merlin, Third Class (White Ribbon) Record
-====================================================
-Clock Remaining: ${formatTime(appState.timerRemaining)}
-Marauder's Map Phases Complete: ${completedCount} / ${CHECKLIST_TOTAL}
-Tier Verification Status: ${appState.gateConquered ? `VERIFIED (Incantation: ${TIER_VERIFICATION_CODE}) — +25 House Points` : 'IN PROGRESS'}
-
-${buildTeacherGameDocText()}
-KEEPER'S BONUS TRIAL #1 (+15 House Points):
-1. Curriculum / Standards Adaptation:
-${appState.keeperAdapt1 || '(Not yet recorded)'}
-
-2. Diverse Learners Differentiation:
-${appState.keeperAdapt2 || '(Not yet recorded)'}
-
-GENERATED STAGE 1 INCANTATION:
-----------------------------------------------------
-${buildIncantationText()}
-`;
-      triggerDownload(summary, `merlin_stage1_record.txt`);
     }
 
     function syncAllUI() {
