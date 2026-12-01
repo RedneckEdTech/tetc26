@@ -600,8 +600,14 @@
     /* Stage Terminal Gate Cards */
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-lg);
+    }
+
+    @media (max-width: 1080px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .card-wrapper {
@@ -730,8 +736,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
+      gap: var(--space-xs);
+      flex-wrap: nowrap;
+    }
+
+    .stage-card-top .badge {
+      padding: var(--space-xs) 0.4rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
     }
 
     .stage-heading {
@@ -826,7 +838,6 @@
     .cipher-input {
       font-family: var(--font-label);
       letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
     .clue-input {
@@ -1309,9 +1320,9 @@
                   <label for="speed-select-3">Speed Bonus</label>
                   <select id="speed-select-3" onchange="setStageSpeed(3, this.value)">
                     <option value="0">None (+0)</option>
-                    <option value="15">1st (+15)</option>
-                    <option value="10">2nd (+10)</option>
-                    <option value="5">3rd (+5)</option>
+                    <option value="10">1st (+10)</option>
+                    <option value="5">2nd (+5)</option>
+                    <option value="3">3rd (+3)</option>
                   </select>
                 </div>
               </div>
@@ -1407,7 +1418,7 @@
         file: `stage1.html`,
         basePts: 25,
         clues: [`PRIVATE`, `Hogwarts`],
-        ciphers: [`12D6`, `1206`, `MUGGLE`, `MERLIN`]
+        ciphers: [`DURSLEY`, `Cedric`]
       },
       2: {
         name: `Stage 2 • Purple Ribbon`,
@@ -1415,7 +1426,7 @@
         file: `stage2.html`,
         basePts: 25,
         clues: [`MINERVA`, `Beauxbatons`],
-        ciphers: [`2D6HTML`, `2062`, `TRANSFIGURE`, `MERLIN`]
+        ciphers: [`TABBY`, `Fleur`]
       },
       3: {
         name: `Stage 3 • Green Ribbon`,
@@ -1423,7 +1434,7 @@
         file: `stage3.html`,
         basePts: 25,
         clues: [`FEATHER`, `Durmstrang`],
-        ciphers: [`CHARMS`, `GITHUB`, `PAGES`, `GREEN`, `12D6HTMLGIT`, `3063`, `MERLIN`, `ALOHOMORA`]
+        ciphers: [`LEVIOSA`, `Viktor`]
       }
     };
 
@@ -1594,7 +1605,7 @@
       }
 
       if (validClues.indexOf(entered) !== -1) {
-        feedback.textContent = `Clue accepted — opening ${STAGE_META[stageNum].file} in a new tab.`;
+        feedback.textContent = `Clue accepted - Opening Stage ${stageNum} in a new tab.`;
         feedback.className = `gate-feedback is-success`;
         playBrassChime();
         window.open(STAGE_META[stageNum].file, `_blank`, `noopener,noreferrer`);
@@ -1610,7 +1621,7 @@
       const feedback = document.getElementById(`feedback-` + stageNum);
       if (!input || !feedback) return;
 
-      const entered = input.value.trim().toUpperCase().replace(/\s+/g, ``);
+      const entered = input.value.trim();
       const validList = STAGE_META[stageNum].ciphers;
 
       if (!entered) {
@@ -1628,7 +1639,7 @@
         renderHouseAndSummary();
         persistState();
       } else {
-        feedback.textContent = `Incantation “${entered}” did not match Chamber ${stageNum}.`;
+        feedback.textContent = `Incantation “${entered}” did not match Chamber ${stageNum}. Check exact capitalization.`;
         feedback.className = `gate-feedback is-error`;
       }
     }
