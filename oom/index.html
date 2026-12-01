@@ -563,6 +563,10 @@
       white-space: nowrap;
     }
 
+    .check-pts.is-penalty {
+      color: var(--error);
+    }
+
     /* Section Headings */
     .section-head {
       display: flex;
@@ -625,51 +629,68 @@
       border-color: var(--primary);
     }
 
-    /* Stage 1 Unlocked: White Ribbon Theme */
+    /* Stage 1 Unlocked: Pure White Panel & Black Text */
     .stage-card.is-unlocked-1 {
-      background: #f2ece1;
-      border-color: #d6cbb8;
-      color: #0a101d;
+      background: #ffffff;
+      border-color: #d1d5db;
+      color: #000000;
     }
     .stage-card.is-unlocked-1 .stage-heading,
+    .stage-card.is-unlocked-1 .stage-discipline,
+    .stage-card.is-unlocked-1 .stage-desc,
     .stage-card.is-unlocked-1 .meta-cell-val,
+    .stage-card.is-unlocked-1 .meta-cell-label,
+    .stage-card.is-unlocked-1 .filename-note,
     .stage-card.is-unlocked-1 .check-row-text,
     .stage-card.is-unlocked-1 .field-label,
-    .stage-card.is-unlocked-1 label {
-      color: #0a101d;
+    .stage-card.is-unlocked-1 label,
+    .stage-card.is-unlocked-1 input[type="text"],
+    .stage-card.is-unlocked-1 .btn-secondary {
+      color: #000000;
     }
-    .stage-card.is-unlocked-1 .stage-discipline,
     .stage-card.is-unlocked-1 .check-pts {
-      color: #8a5a10;
+      color: #7c4d0b;
+      font-weight: 600;
     }
-    .stage-card.is-unlocked-1 .stage-desc,
-    .stage-card.is-unlocked-1 .meta-cell-label,
-    .stage-card.is-unlocked-1 .filename-note {
-      color: #38465e;
+    .stage-card.is-unlocked-1 .check-pts.is-penalty {
+      color: #b91c1c;
     }
     .stage-card.is-unlocked-1 .stage-meta-grid,
     .stage-card.is-unlocked-1 .check-row,
-    .stage-card.is-unlocked-1 select {
-      background: rgba(10, 16, 29, 0.06);
-      border-color: rgba(10, 16, 29, 0.18);
-      color: #0a101d;
+    .stage-card.is-unlocked-1 select,
+    .stage-card.is-unlocked-1 input[type="text"] {
+      background: #f3f4f6;
+      border-color: #cbd5e1;
+      color: #000000;
+    }
+    .stage-card.is-unlocked-1 .check-row:hover {
+      background: #e5e7eb;
+    }
+    .stage-card.is-unlocked-1 .btn-secondary {
+      background: #ffffff;
+      border-color: #9ca3af;
+    }
+    .stage-card.is-unlocked-1 .btn-secondary:hover {
+      background: #e5e7eb;
+      border-color: #000000;
     }
     .stage-card.is-unlocked-1 .clue-stage-link {
-      color: #0a101d;
-      border-bottom-color: #8a5a10;
+      color: #000000;
+      border-bottom-color: #000000;
     }
     .stage-card.is-unlocked-1 .unlocked-panel {
-      background: rgba(10, 16, 29, 0.05);
-      border-color: rgba(10, 16, 29, 0.22);
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #000000;
     }
     .stage-card.is-unlocked-1 .badge-white {
-      background: #0a101d;
-      color: #f2ece1;
-      border-color: #0a101d;
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
     }
     .stage-card.is-unlocked-1 .badge-mint {
       background: #14532d;
-      color: #dcfce7;
+      color: #ffffff;
       border-color: #14532d;
     }
 
@@ -828,6 +849,14 @@
       color: var(--positive);
     }
 
+    .stage-card.is-unlocked-1 .gate-feedback.is-error {
+      color: #b91c1c;
+    }
+
+    .stage-card.is-unlocked-1 .gate-feedback.is-success {
+      color: #14532d;
+    }
+
     .unlocked-panel {
       background: var(--mint-tint);
       border: 1px solid color-mix(in srgb, var(--positive) 40%, transparent);
@@ -874,6 +903,13 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
       gap: var(--space-sm);
       align-items: end;
+      padding-top: var(--space-xs);
+    }
+
+    .stage-extras-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
       padding-top: var(--space-xs);
     }
 
@@ -1123,20 +1159,22 @@
             </div>
 
             <div class="unlocked-panel is-hidden" id="unlocked-panel-1">
-              <a href="stage1.html" target="_blank" rel="noopener noreferrer" class="launch-link">
-                Launch Stage 1 Terminal &rarr;
-              </a>
               <p class="filename-note">
-                Destination: stage1.html &bull; Display White Ribbon on table tent.
+                Display White Ribbon on table tent.
               </p>
-              <div class="stage-extras-row">
+              <div class="stage-extras-stack">
                 <label class="check-row">
                   <input type="checkbox" id="chk-bonus-1" onchange="toggleStageBonus(1, this.checked)">
-                  <span class="check-row-text">Keeper&rsquo;s Bonus #1</span>
+                  <span class="check-row-text">Keeper&rsquo;s Bonus</span>
                   <span class="check-pts">+15</span>
                 </label>
+                <label class="check-row">
+                  <input type="checkbox" id="chk-felix-1" onchange="toggleStageFelix(1, this.checked)">
+                  <span class="check-row-text">Felix Felicis</span>
+                  <span class="check-pts is-penalty">-5</span>
+                </label>
                 <div class="field-group">
-                  <label for="speed-select-1">Speed Honor</label>
+                  <label for="speed-select-1">Speed Bonus</label>
                   <select id="speed-select-1" onchange="setStageSpeed(1, this.value)">
                     <option value="0">None (+0)</option>
                     <option value="10">1st (+10)</option>
@@ -1187,20 +1225,22 @@
             </div>
 
             <div class="unlocked-panel is-hidden" id="unlocked-panel-2">
-              <a href="stage2.html" target="_blank" rel="noopener noreferrer" class="launch-link">
-                Launch Stage 2 Terminal &rarr;
-              </a>
               <p class="filename-note">
-                Destination: stage2.html &bull; Display Purple Ribbon on table tent.
+                Display Purple Ribbon on table tent.
               </p>
-              <div class="stage-extras-row">
+              <div class="stage-extras-stack">
                 <label class="check-row">
                   <input type="checkbox" id="chk-bonus-2" onchange="toggleStageBonus(2, this.checked)">
-                  <span class="check-row-text">Keeper&rsquo;s Bonus #2</span>
+                  <span class="check-row-text">Keeper&rsquo;s Bonus</span>
                   <span class="check-pts">+15</span>
                 </label>
+                <label class="check-row">
+                  <input type="checkbox" id="chk-felix-2" onchange="toggleStageFelix(2, this.checked)">
+                  <span class="check-row-text">Felix Felicis</span>
+                  <span class="check-pts is-penalty">-5</span>
+                </label>
                 <div class="field-group">
-                  <label for="speed-select-2">Speed Honor</label>
+                  <label for="speed-select-2">Speed Bonus</label>
                   <select id="speed-select-2" onchange="setStageSpeed(2, this.value)">
                     <option value="0">None (+0)</option>
                     <option value="10">1st (+10)</option>
@@ -1251,20 +1291,22 @@
             </div>
 
             <div class="unlocked-panel is-hidden" id="unlocked-panel-3">
-              <a href="stage3.html" target="_blank" rel="noopener noreferrer" class="launch-link">
-                Launch Stage 3 Terminal &rarr;
-              </a>
               <p class="filename-note">
-                Destination: stage3.html &bull; Claim your Green Ribbon &amp; First Class induction!
+                Claim your Green Ribbon &amp; First Class induction!
               </p>
-              <div class="stage-extras-row">
+              <div class="stage-extras-stack">
                 <label class="check-row">
                   <input type="checkbox" id="chk-bonus-3" onchange="toggleStageBonus(3, this.checked)">
-                  <span class="check-row-text">Keeper&rsquo;s Bonus #3</span>
+                  <span class="check-row-text">Keeper&rsquo;s Bonus</span>
                   <span class="check-pts">+15</span>
                 </label>
+                <label class="check-row">
+                  <input type="checkbox" id="chk-felix-3" onchange="toggleStageFelix(3, this.checked)">
+                  <span class="check-row-text">Felix Felicis</span>
+                  <span class="check-pts is-penalty">-5</span>
+                </label>
                 <div class="field-group">
-                  <label for="speed-select-3">Finale Speed</label>
+                  <label for="speed-select-3">Speed Bonus</label>
                   <select id="speed-select-3" onchange="setStageSpeed(3, this.value)">
                     <option value="0">None (+0)</option>
                     <option value="15">1st (+15)</option>
@@ -1389,6 +1431,7 @@
       house: ``,
       unlocked: { 1: false, 2: false, 3: false },
       bonuses: { 1: false, 2: false, 3: false },
+      felix: { 1: false, 2: false, 3: false },
       speeds: { 1: 0, 2: 0, 3: 0 }
     };
 
@@ -1433,6 +1476,7 @@
         if (appState.unlocked[stageNum]) {
           total += STAGE_META[stageNum].basePts;
           if (appState.bonuses[stageNum]) total += 15;
+          if (appState.felix && appState.felix[stageNum]) total -= 5;
           total += Number(appState.speeds[stageNum] || 0);
         }
       });
@@ -1491,6 +1535,7 @@
         const gateBox = document.getElementById(`gate-box-` + stageNum);
         const unlockedPanel = document.getElementById(`unlocked-panel-` + stageNum);
         const bonusChk = document.getElementById(`chk-bonus-` + stageNum);
+        const felixChk = document.getElementById(`chk-felix-` + stageNum);
         const speedSel = document.getElementById(`speed-select-` + stageNum);
 
         if (card) {
@@ -1517,6 +1562,7 @@
         }
 
         if (bonusChk) bonusChk.checked = Boolean(appState.bonuses[stageNum]);
+        if (felixChk) felixChk.checked = Boolean(appState.felix && appState.felix[stageNum]);
         if (speedSel) speedSel.value = String(appState.speeds[stageNum] || 0);
       });
     }
@@ -1593,6 +1639,13 @@
       persistState();
     }
 
+    function toggleStageFelix(stageNum, checked) {
+      if (!appState.felix) appState.felix = { 1: false, 2: false, 3: false };
+      appState.felix[stageNum] = Boolean(checked);
+      renderHouseAndSummary();
+      persistState();
+    }
+
     function setStageSpeed(stageNum, val) {
       appState.speeds[stageNum] = Number(val) || 0;
       renderHouseAndSummary();
@@ -1600,15 +1653,18 @@
     }
 
     function exportTableSummary() {
+      const felix1 = appState.felix && appState.felix[1] ? `-5` : `0`;
+      const felix2 = appState.felix && appState.felix[2] ? `-5` : `0`;
+      const felix3 = appState.felix && appState.felix[3] ? `-5` : `0`;
       const lines = [
         `THE ORDER OF MERLIN TRIALS — TABLE LEDGER`,
         `=========================================`,
         `House: ${appState.house || `Unassigned`}`,
         ``,
         `CHAMBER PROGRESSION`,
-        `Stage 1 (Muggle Studies / White Ribbon): ${appState.unlocked[1] ? `Unlocked (+25)` : `Locked`} | Bonus #1: ${appState.bonuses[1] ? `+15` : `0`} | Speed: +${appState.speeds[1]}`,
-        `Stage 2 (Transfiguration / Purple Ribbon): ${appState.unlocked[2] ? `Unlocked (+25)` : `Locked`} | Bonus #2: ${appState.bonuses[2] ? `+15` : `0`} | Speed: +${appState.speeds[2]}`,
-        `Stage 3 (Charms / Green Ribbon): ${appState.unlocked[3] ? `Unlocked (+25)` : `Locked`} | Bonus #3: ${appState.bonuses[3] ? `+15` : `0`} | Speed: +${appState.speeds[3]}`,
+        `Stage 1 (Muggle Studies / White Ribbon): ${appState.unlocked[1] ? `Unlocked (+25)` : `Locked`} | Bonus: ${appState.bonuses[1] ? `+15` : `0`} | Felix Felicis: ${felix1} | Speed: +${appState.speeds[1]}`,
+        `Stage 2 (Transfiguration / Purple Ribbon): ${appState.unlocked[2] ? `Unlocked (+25)` : `Locked`} | Bonus: ${appState.bonuses[2] ? `+15` : `0`} | Felix Felicis: ${felix2} | Speed: +${appState.speeds[2]}`,
+        `Stage 3 (Charms / Green Ribbon): ${appState.unlocked[3] ? `Unlocked (+25)` : `Locked`} | Bonus: ${appState.bonuses[3] ? `+15` : `0`} | Felix Felicis: ${felix3} | Speed: +${appState.speeds[3]}`,
         ``,
         `TOTAL ESTIMATED HOUSE POINTS: ${calculatePoints()} pts`
       ];
@@ -1660,6 +1716,7 @@
         house: ``,
         unlocked: { 1: false, 2: false, 3: false },
         bonuses: { 1: false, 2: false, 3: false },
+        felix: { 1: false, 2: false, 3: false },
         speeds: { 1: 0, 2: 0, 3: 0 }
       };
 
@@ -1694,6 +1751,7 @@
               ...saved,
               unlocked: { ...appState.unlocked, ...(saved.unlocked || {}) },
               bonuses: { ...appState.bonuses, ...(saved.bonuses || {}) },
+              felix: { ...appState.felix, ...(saved.felix || {}) },
               speeds: { ...appState.speeds, ...(saved.speeds || {}) }
             };
           }
