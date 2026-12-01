@@ -8,6 +8,6 @@ Stage 2 (Transfiguration): MINERVA or Beauxbatons
 Stage 3 (Charms): FEATHER or Durmstrang
   
 2. Stage Incantations (unlocks the stage panel & ribbon color)  
-Stage 1 (Muggle Studies): DURSLEY or Cedric
-Stage 2 (Transfiguration): TABBY or Fleur
+Stage 1 (Muggle Studies): DURSLEY or Cedric  
+Stage 2 (Transfiguration): TABBY or Fleur  
 Stage 3 (Charms): LEVIOSA or Viktor
