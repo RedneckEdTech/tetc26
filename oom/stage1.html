@@ -1216,7 +1216,7 @@
 
           <div class="panel-low" style="text-align: center; border-color: color-mix(in srgb, var(--primary) 55%, transparent);">
             <div class="coord-label" style="margin-bottom: var(--space-xs);">Official Stage 1 Tier Verification Incantation</div>
-            <div style="font-family: var(--font-label); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem); font-weight: 700; letter-spacing: 0.16em; color: var(--primary);" id="conquered-cipher-label">LEVIOSA</div>
+            <div style="font-family: var(--font-label); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem); font-weight: 700; letter-spacing: 0.16em; color: var(--primary);" id="conquered-cipher-label">DURSLEY</div>
             <div class="muted-copy" style="font-size: 0.85rem; margin: var(--space-xs) auto 0;">
               Enter and verify this incantation on the Chamber Hub page and notify the Headmaster to claim your <strong>White Ribbon</strong> before time expires.
             </div>
@@ -1232,7 +1232,7 @@
   </footer>
 
   <script>
-    const TIER_VERIFICATION_CODE = 'LEVIOSA';
+    const TIER_VERIFICATION_CODE = 'DURSLEY';
     const DEFAULT_SECONDS = 600;
     const CHECKLIST_TOTAL = 6;
 
@@ -2075,7 +2075,7 @@ ${(appState.gameDocRules || '').trim() || '(Not yet entered)'}
         }
         if (signoffBadge) {
           signoffBadge.className = `badge badge-mint`;
-          signoffBadge.textContent = `Verified · LEVIOSA`;
+          signoffBadge.textContent = `Verified · ${TIER_VERIFICATION_CODE}`;
         }
         if (activateBtn) {
           activateBtn.textContent = `Tier Verification Activated`;

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Order of Merlin Trials — Stage 03: Charms Cipher</title>
+    <!-- Tailwind CSS for structural layout and responsive utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cinzel, Cormorant Garamond, and Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Wizarding World & Charms Luminescent Sapphire/Gold Aesthetic */
+        :root {
+            --bg-obsidian: #08090e;
+            --bg-parchment: #111521;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #8a6d1c;
+            --emerald-magic: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.35);
+            --sapphire-charm: #38bdf8;
+            --sapphire-glow: rgba(56, 189, 248, 0.3);
+            --crimson-error: #e11d48;
+            --text-cream: #ece6d6;
+            --text-muted: #9c927d;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-cream);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background-image: 
+                radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 82% 82%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 60%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 2px, transparent 2px, transparent 8px);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-decorative {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-terminal {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Ornate Scroll / Brass Frame */
+        .arcane-frame {
+            background: linear-gradient(165deg, rgba(20, 24, 36, 0.95) 0%, rgba(11, 13, 20, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.85),
+                inset 0 0 30px rgba(56, 189, 248, 0.05);
+            position: relative;
+        }
+
+        .arcane-frame::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.16);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Gold Shimmer Text */
+        .gold-gradient-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Clue Card Styling */
+        .clue-row {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .clue-row:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(56, 189, 248, 0.035);
+        }
+
+        .clue-row.solved {
+            border-color: rgba(16, 185, 129, 0.5);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.07) 0%, rgba(17, 21, 33, 0.4) 100%);
+        }
+
+        /* Custom Inputs */
+        .wizard-input {
+            background: rgba(8, 9, 14, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.05em;
+            transition: all 0.25s ease;
+        }
+
+        .wizard-input:focus {
+            outline: none;
+            border-color: var(--sapphire-charm);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .wizard-input.solved-input {
+            border-color: var(--emerald-magic);
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        /* Cipher Rune Tile */
+        .cipher-tile {
+            background: radial-gradient(circle at center, #1a2133 0%, #0b0e17 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cipher-tile.revealed {
+            border-color: var(--emerald-magic);
+            color: #34d399;
+            text-shadow: 0 0 12px var(--emerald-glow);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.25), inset 0 0 8px rgba(16, 185, 129, 0.2);
+            transform: scale(1.04);
+        }
+
+        /* Lock Slot Inputs */
+        .lock-slot {
+            background: rgba(7, 8, 13, 0.92);
+            border: 2px solid rgba(212, 175, 55, 0.45);
+            color: var(--gold-light);
+            font-family: 'Cinzel Decorative', serif;
+            text-transform: uppercase;
+            text-align: center;
+            caret-color: var(--gold-primary);
+            transition: all 0.25s ease;
+        }
+
+        .lock-slot:focus {
+            outline: none;
+            border-color: #7dd3fc;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .lock-slot.unlocked-slot {
+            border-color: var(--emerald-magic);
+            color: #6ee7b7;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Interactive Rune Button */
+        .rune-btn {
+            background: linear-gradient(135deg, #241f14 0%, #14110b 100%);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rune-btn:hover {
+            background: linear-gradient(135deg, #382f1d 0%, #1f1a10 100%);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .rune-btn:active {
+            transform: translateY(1px);
+        }
+
+        .rune-btn-emerald {
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+            border: 1px solid var(--emerald-magic);
+            color: #d1fae5;
+        }
+
+        .rune-btn-emerald:hover {
+            background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Floating Dust Motes Canvas */
+        #magic-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Ambient Magical Motes Canvas -->
+    <canvas id="magic-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 py-8 sm:py-12">
+        
+        <!-- Header Crest & Title -->
+        <header class="text-center mb-8 sm:mb-10">
+            <!-- Charms / Order of Merlin SVG Emblem -->
+            <div class="inline-flex items-center justify-center mb-3 animate-float">
+                <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_16px_rgba(56,189,248,0.45)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="44" stroke="#D4AF37" stroke-width="2" stroke-dasharray="5 3"/>
+                    <circle cx="50" cy="50" r="36" stroke="#38BDF8" stroke-width="1.2"/>
+                    <!-- Charms Swish-and-Flick Wand Arc & Radiant Star -->
+                    <path d="M25 68 Q 42 28, 75 24" stroke="#F3E5AB" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <polygon points="75,14 78,22 86,25 78,28 75,36 72,28 64,25 72,22" fill="#38BDF8" stroke="#F3E5AB" stroke-width="1"/>
+                    <circle cx="50" cy="54" r="9" fill="#10B981" stroke="#F3E5AB" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <div class="font-terminal text-xs sm:text-sm tracking-[0.25em] uppercase text-sky-300/90 mb-2">
+                Department of Magical Education • Ministry Trial Archive
+            </div>
+            <h1 class="font-decorative text-2xl sm:text-4xl md:text-5xl font-black gold-gradient-text tracking-wide leading-tight">
+                THE ORDER OF MERLIN TRIALS
+            </h1>
+            <h2 class="font-cinzel text-base sm:text-xl text-amber-200/90 mt-2 tracking-widest uppercase">
+                Stage 03: Charms — Chamber Terminal Cipher
+            </h2>
+        </header>
+
+        <!-- Cipher Instructions Banner -->
+        <section class="arcane-frame rounded-2xl p-5 sm:p-7 mb-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 font-cinzel font-bold">
+                        ✦
+                    </span>
+                    <h3 class="font-cinzel text-lg sm:text-xl font-bold text-amber-300 tracking-wider uppercase">
+                        Cipher Instructions
+                    </h3>
+                </div>
+                <div id="progress-badge" class="font-terminal text-xs sm:text-sm px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-amber-200">
+                    RUNES DECIPHERED: <span id="solved-count" class="text-emerald-400 font-bold">0</span> / 7
+                </div>
+            </div>
+            <p class="text-lg sm:text-xl text-stone-200 leading-relaxed">
+                Answer each of the seven advanced Wizarding World clues below. Upon verifying an answer, the <strong class="text-amber-300 font-semibold">FIRST LETTER</strong> of your answer will automatically materialize in the Cipher Rune column. Beware—the clues have been scrambled! Unscramble your seven collected letters in the <strong class="text-emerald-400 font-semibold">Chamber Lock</strong> below to reveal the 7-letter Incantation Lock Word.
+            </p>
+        </section>
+
+        <!-- Trivia Clues Table / List -->
+        <main class="arcane-frame rounded-2xl p-4 sm:p-7 mb-8">
+            <!-- Desktop Header Row -->
+            <div class="hidden md:grid md:grid-cols-12 gap-4 pb-3 mb-4 border-b border-amber-500/25 font-cinzel text-xs uppercase tracking-widest text-amber-400/80 px-3">
+                <div class="col-span-1 text-center">#</div>
+                <div class="col-span-6">Advanced Trivia Clue</div>
+                <div class="col-span-4">Your Answer</div>
+                <div class="col-span-1 text-center">1st Letter</div>
+            </div>
+
+            <!-- Clues Container (Populated by JS) -->
+            <div id="clues-container" class="space-y-4"></div>
+        </main>
+
+        <!-- Chamber Lock Section -->
+        <section id="chamber-lock-section" class="arcane-frame rounded-2xl p-6 sm:p-8 text-center">
+            <div class="max-w-2xl mx-auto">
+                <div class="inline-block px-3 py-1 rounded-full bg-sky-950/70 border border-sky-500/35 font-terminal text-xs text-sky-300 tracking-widest uppercase mb-3">
+                    Charms Terminal Seal III
+                </div>
+                <h3 class="font-decorative text-xl sm:text-3xl font-bold gold-gradient-text mb-2">
+                    UNSCRAMBLE YOUR 7 LETTERS TO UNLOCK THE CHAMBER
+                </h3>
+                <p class="text-base sm:text-lg text-stone-300 mb-6">
+                    Click any collected rune below or type directly into the seven golden lock slots to charm them into the 7-letter password.
+                </p>
+
+                <!-- Collected Runes Pool -->
+                <div class="mb-6">
+                    <div class="font-cinzel text-xs uppercase tracking-widest text-amber-400/80 mb-2.5">
+                        Collected Cipher Runes (Scrambled)
+                    </div>
+                    <div id="collected-pool" class="flex flex-wrap justify-center gap-2 sm:gap-3 min-h-[3.25rem]">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- 7-Letter Unscramble Slots -->
+                <div id="lock-slots-container" class="flex justify-center gap-2 sm:gap-3.5 mb-6">
+                    <input type="text" maxlength="1" data-slot="0" aria-label="Password letter 1" class="lock-slot w-11 h-14 sm:w-14 sm:h-16 rounded-xl text-2xl sm:text-3xl font-bold" />
+                    <input type="text" maxlength="1" data-slot="1" aria-label="Password letter 2" class="lock-slot w-11 h-14 sm:w-14 sm:h-16 rounded-xl text-2xl sm:text-3xl font-bold" />
+                    <input type="text" maxlength="1" data-slot="2" aria-label="Password letter 3" class="lock-slot w-11 h-14 sm:w-14 sm:h-16 rounded-xl text-2xl sm:text-3xl font-bold" />
+                    <input type="text" maxlength="1" data-slot="3" aria-label="Password letter 4" class="lock-slot w-11 h-14 sm:w-14 sm:h-16 rounded-xl text-2xl sm:text-3xl font-bold" />
+                    <input type="text" maxlength="1" data-slot="4" aria-label="Password letter 5" class="lock-slot w-11 h-14 sm:w-14 sm:h-16 rounded-xl text-2xl sm:text-3xl font-bold" />
+                    <input type="text" maxlength="1" data-slot="5" aria-label="Password letter 6" class="lock-slot w-11 h-14 sm:w-14 sm:h-16 rounded-xl text-2xl sm:text-3xl font-bold" />
+                    <input type="text" maxlength="1" data-slot="6" aria-label="Password letter 7" class="lock-slot w-11 h-14 sm:w-14 sm:h-16 rounded-xl text-2xl sm:text-3xl font-bold" />
+                </div>
+
+                <!-- Inline Status Message Box -->
+                <div id="lock-feedback" class="min-h-[2rem] mb-5 font-cinzel text-sm sm:text-base tracking-wide transition-all duration-300"></div>
+
+                <!-- Action Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <button id="clear-lock-btn" type="button" class="rune-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+                        Clear Slots
+                    </button>
+                    <button id="unlock-chamber-btn" type="button" class="rune-btn rune-btn-emerald px-7 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer shadow-lg">
+                        Cast Incantation & Unlock
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Victory Modal / Next Stage Portal (Hidden until unlocked) -->
+        <div id="victory-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+            <div class="arcane-frame max-w-xl w-full rounded-2xl p-6 sm:p-10 text-center border-2 border-emerald-400/70 shadow-[0_0_60px_rgba(16,185,129,0.35)] transform transition-all">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-300 text-3xl shadow-[0_0_20px_rgba(16,185,129,0.5)]">
+                    ✧
+                </div>
+                <div class="font-terminal text-xs tracking-[0.25em] text-emerald-400 uppercase mb-2">
+                    Chamber Terminal III Unsealed • Stage 03 Complete
+                </div>
+                <h2 class="font-decorative text-2xl sm:text-4xl font-black gold-gradient-text mb-3">
+                    INCANTATION ACCEPTED
+                </h2>
+                <p class="text-lg sm:text-xl text-stone-200 mb-6 leading-relaxed">
+                    Masterful charmwork, scholar! You have deciphered the seven runes (<span class="text-emerald-300 font-bold">T, R, E, H, F, A, E</span>) and woven the secret 7-letter password:
+                </p>
+
+                <!-- Revealed Password Box -->
+                <div class="bg-slate-950/90 border border-emerald-500/50 rounded-xl p-4 mb-6">
+                    <div class="font-terminal text-xs text-stone-400 uppercase tracking-widest mb-1">
+                        Stage 04 Access Key
+                    </div>
+                    <div id="final-password-display" class="font-decorative text-3xl sm:text-4xl font-black tracking-[0.35em] text-emerald-400 pl-3">
+                        FEATHER
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="copy-key-btn" type="button" class="rune-btn rune-btn-emerald w-full sm:w-auto px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+                        Copy Stage Key
+                    </button>
+                    <button id="close-modal-btn" type="button" class="rune-btn w-full sm:w-auto px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+                        Inspect Cipher Scroll
+                    </button>
+                </div>
+                <div id="copy-status" class="font-terminal text-xs text-emerald-300 mt-3 h-4"></div>
+            </div>
+        </div>
+
+        <!-- Subtle Footer -->
+        <footer class="text-center mt-10 text-stone-500 font-cinzel text-xs tracking-widest">
+            ORDER OF MERLIN TRIALS • ARCHIVE TERMINAL III • CHARMS DIVISION
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * THE ORDER OF MERLIN TRIALS — STAGE 03: CHARMS
+         * Answers yield first letters: T, R, E, H, F, A, E -> Unscrambles to "FEATHER"
+         */
+        const CLUES_DATA = [
+            {
+                id: 1,
+                question: "Which dark, shadowy creatures, often pulling Hogwarts carriages, can only be seen by people who have witnessed death?",
+                acceptedAnswers: ["thestrals", "thestral"],
+                canonicalAnswer: "Thestrals",
+                letter: "T",
+                hint: "Starts with T — winged, skeletal horses gentle by nature."
+            },
+            {
+                id: 2,
+                question: "What is the Muggle last name that Tom Marvolo Riddle inherited from his father and despised?",
+                acceptedAnswers: ["riddle", "tom riddle", "tom marvolo riddle"],
+                canonicalAnswer: "Riddle",
+                letter: "R",
+                hint: "Starts with R — engraved on a gravestone in Little Hangleton."
+            },
+            {
+                id: 3,
+                question: "What was the name of Severus Snape’s mother, a witch from a pure-blood family who married a Muggle named Tobias Snape?",
+                acceptedAnswers: ["eileen", "eileen prince", "eileen snape"],
+                canonicalAnswer: "Eileen Prince",
+                letter: "E",
+                hint: "Starts with E — her maiden surname inspired the 'Half-Blood Prince'."
+            },
+            {
+                id: 4,
+                question: "What dark objects—seven of which Voldemort created—store fragments of a wizard’s soul to prevent death?",
+                acceptedAnswers: ["horcruxes", "horcrux"],
+                canonicalAnswer: "Horcruxes",
+                letter: "H",
+                hint: "Starts with H — created through the darkest of magic and murder."
+            },
+            {
+                id: 5,
+                question: "Which legendary, powerful broomstick, built for speed and precision, does Harry receive in Prisoner of Azkaban after his Nimbus 2000 is destroyed?",
+                acceptedAnswers: ["firebolt", "the firebolt", "a firebolt"],
+                canonicalAnswer: "Firebolt",
+                letter: "F",
+                hint: "Starts with F — gifted anonymously by Sirius Black."
+            },
+            {
+                id: 6,
+                question: "Which terrifying, dark fortress prison in the North Sea is guarded by soul-sucking Dementors?",
+                acceptedAnswers: ["azkaban", "azkaban prison", "azkaban fortress"],
+                canonicalAnswer: "Azkaban",
+                letter: "A",
+                hint: "Starts with A — Sirius Black was the first known prisoner to escape it."
+            },
+            {
+                id: 7,
+                question: "Which charm summons the Patronus, a silver guardian spirit that drives away Dementors?",
+                acceptedAnswers: ["expecto patronum", "expectopatronum"],
+                canonicalAnswer: "Expecto Patronum",
+                letter: "E",
+                hint: "Starts with E — requires concentrating on your happiest memory."
+            }
+        ];
+
+        // Target 7-letter unscrambled password formed from T, R, E, H, F, A, E
+        const TARGET_PASSWORD = "FEATHER";
+
+        // Track solved state of each clue
+        const solvedState = new Array(CLUES_DATA.length).fill(false);
+
+        // DOM Elements
+        const cluesContainer = document.getElementById("clues-container");
+        const solvedCountEl = document.getElementById("solved-count");
+        const collectedPoolEl = document.getElementById("collected-pool");
+        const lockSlots = Array.from(document.querySelectorAll(".lock-slot"));
+        const lockFeedbackEl = document.getElementById("lock-feedback");
+        const unlockBtn = document.getElementById("unlock-chamber-btn");
+        const clearLockBtn = document.getElementById("clear-lock-btn");
+        const victoryOverlay = document.getElementById("victory-overlay");
+        const copyKeyBtn = document.getElementById("copy-key-btn");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const copyStatusEl = document.getElementById("copy-status");
+
+        /**
+         * Initialize the trivia rows and collected rune pool
+         */
+        function initTrial() {
+            cluesContainer.innerHTML = "";
+
+            CLUES_DATA.forEach((clue, index) => {
+                const row = document.createElement("div");
+                row.id = `clue-row-${index}`;
+                row.className = "clue-row rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center";
+
+                row.innerHTML = `
+                    <!-- Clue Number -->
+                    <div class="md:col-span-1 flex items-center justify-between md:justify-center">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-amber-500/10 border border-amber-500/40 font-cinzel font-bold text-amber-300 text-base">
+                            ${clue.id}
+                        </span>
+                        <!-- Mobile-only First Letter Badge -->
+                        <div class="md:hidden flex items-center gap-2">
+                            <span class="font-cinzel text-xs uppercase tracking-wider text-stone-400">1st Letter:</span>
+                            <div id="mobile-letter-${index}" class="cipher-tile w-10 h-10 rounded-lg flex items-center justify-center font-decorative text-xl font-bold text-stone-500">
+                                ?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clue Prompt -->
+                    <div class="md:col-span-6">
+                        <p class="text-lg sm:text-xl text-stone-100 leading-snug">
+                            ${clue.question}
+                        </p>
+                        <div id="clue-msg-${index}" class="font-terminal text-xs mt-1.5 min-h-[1rem] text-amber-400/80"></div>
+                    </div>
+
+                    <!-- Answer Input & Verify Controls -->
+                    <div class="md:col-span-4 flex items-center gap-2">
+                        <input 
+                            type="text" 
+                            id="answer-input-${index}" 
+                            placeholder="Inscribe answer..." 
+                            autocomplete="off"
+                            spellcheck="false"
+                            class="wizard-input w-full px-3.5 py-2.5 rounded-lg text-sm sm:text-base"
+                        />
+                        <button 
+                            type="button" 
+                            id="verify-btn-${index}"
+                            title="Verify Answer"
+                            class="rune-btn px-3.5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider shrink-0 cursor-pointer"
+                        >
+                            Cast
+                        </button>
+                        <button 
+                            type="button" 
+                            id="hint-btn-${index}"
+                            title="Request Oracle Hint"
+                            class="px-2.5 py-2.5 rounded-lg border border-slate-700 bg-slate-900/70 text-stone-400 hover:text-sky-300 hover:border-sky-500/40 text-xs font-terminal transition cursor-pointer"
+                        >
+                            ?
+                        </button>
+                    </div>
+
+                    <!-- Desktop 1st Letter Tile -->
+                    <div class="hidden md:flex md:col-span-1 justify-center">
+                        <div id="desktop-letter-${index}" class="cipher-tile w-12 h-12 rounded-xl flex items-center justify-center font-decorative text-2xl font-bold text-stone-500">
+                            ?
+                        </div>
+                    </div>
+                `;
+
+                cluesContainer.appendChild(row);
+
+                // Attach event listeners
+                const inputEl = document.getElementById(`answer-input-${index}`);
+                const verifyBtn = document.getElementById(`verify-btn-${index}`);
+                const hintBtn = document.getElementById(`hint-btn-${index}`);
+
+                verifyBtn.addEventListener("click", () => checkClueAnswer(index));
+                inputEl.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        checkClueAnswer(index);
+                    }
+                });
+
+                hintBtn.addEventListener("click", () => {
+                    const msgEl = document.getElementById(`clue-msg-${index}`);
+                    msgEl.textContent = `✦ Oracle Whisper: ${clue.hint}`;
+                    msgEl.className = "font-terminal text-xs mt-1.5 min-h-[1rem] text-sky-300";
+                });
+            });
+
+            renderCollectedPool();
+            setupLockSlots();
+        }
+
+        /**
+         * Normalize user input for resilient comparison
+         */
+        function normalizeText(str) {
+            return str
+                .toLowerCase()
+                .trim()
+                .replace(/['’".,-]/g, "")
+                .replace(/\s+/g, " ");
+        }
+
+        /**
+         * Verify an individual clue's answer
+         */
+        function checkClueAnswer(index) {
+            if (solvedState[index]) return;
+
+            const clue = CLUES_DATA[index];
+            const inputEl = document.getElementById(`answer-input-${index}`);
+            const msgEl = document.getElementById(`clue-msg-${index}`);
+            const rowEl = document.getElementById(`clue-row-${index}`);
+            const desktopTile = document.getElementById(`desktop-letter-${index}`);
+            const mobileTile = document.getElementById(`mobile-letter-${index}`);
+            const verifyBtn = document.getElementById(`verify-btn-${index}`);
+
+            const userVal = normalizeText(inputEl.value);
+
+            if (!userVal) {
+                msgEl.textContent = "Inscribe an answer before casting.";
+                msgEl.className = "font-terminal text-xs mt-1.5 min-h-[1rem] text-rose-400";
+                inputEl.classList.add("animate-shake");
+                setTimeout(() => inputEl.classList.remove("animate-shake"), 400);
+                return;
+            }
+
+            const isCorrect = clue.acceptedAnswers.some(ans => normalizeText(ans) === userVal);
+
+            if (isCorrect) {
+                solvedState[index] = true;
+                inputEl.value = clue.canonicalAnswer;
+                inputEl.disabled = true;
+                inputEl.classList.add("solved-input");
+
+                verifyBtn.textContent = "✓";
+                verifyBtn.disabled = true;
+                verifyBtn.classList.add("rune-btn-emerald", "opacity-90");
+
+                rowEl.classList.add("solved");
+
+                // Reveal 1st letter on both desktop and mobile tiles
+                [desktopTile, mobileTile].forEach(tile => {
+                    if (tile) {
+                        tile.textContent = clue.letter;
+                        tile.classList.add("revealed");
+                    }
+                });
+
+                msgEl.textContent = `✧ Rune "${clue.letter}" extracted from ${clue.canonicalAnswer}!`;
+                msgEl.className = "font-terminal text-xs mt-1.5 min-h-[1rem] text-emerald-400";
+
+                updateProgress();
+            } else {
+                msgEl.textContent = "✗ The parchment rejects that answer. Try again or consult the '?' oracle.";
+                msgEl.className = "font-terminal text-xs mt-1.5 min-h-[1rem] text-rose-400";
+                inputEl.classList.add("animate-shake");
+                setTimeout(() => inputEl.classList.remove("animate-shake"), 400);
+            }
+        }
+
+        /**
+         * Update solved count and render the scrambled pool of collected letters
+         */
+        function updateProgress() {
+            const totalSolved = solvedState.filter(Boolean).length;
+            solvedCountEl.textContent = totalSolved;
+            renderCollectedPool();
+
+            if (totalSolved === CLUES_DATA.length) {
+                lockFeedbackEl.textContent = "All 7 runes gathered! Swish, flick, and arrange them into the 7-letter password.";
+                lockFeedbackEl.className = "min-h-[2rem] mb-5 font-cinzel text-sm sm:text-base tracking-wide text-emerald-300";
+            }
+        }
+
+        /**
+         * Render the scrambled rune tokens at the bottom for easy clicking
+         */
+        function renderCollectedPool() {
+            collectedPoolEl.innerHTML = "";
+
+            CLUES_DATA.forEach((clue, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                if (solvedState[idx]) {
+                    btn.textContent = clue.letter;
+                    btn.className = "cipher-tile revealed w-11 h-11 sm:w-12 sm:h-12 rounded-xl font-decorative text-xl sm:text-2xl font-bold cursor-pointer hover:scale-110 active:scale-95";
+                    btn.title = `Click to insert '${clue.letter}' into the next open slot`;
+                    btn.addEventListener("click", () => insertLetterIntoNextSlot(clue.letter));
+                } else {
+                    btn.textContent = "?";
+                    btn.disabled = true;
+                    btn.className = "cipher-tile w-11 h-11 sm:w-12 sm:h-12 rounded-xl font-decorative text-xl sm:text-2xl font-bold text-stone-600 opacity-60 cursor-not-allowed";
+                    btn.title = `Solve Clue #${clue.id} to reveal this rune`;
+                }
+                collectedPoolEl.appendChild(btn);
+            });
+        }
+
+        /**
+         * Place a clicked rune into the first empty lock slot
+         */
+        function insertLetterIntoNextSlot(letter) {
+            const emptySlot = lockSlots.find(slot => !slot.value.trim());
+            if (emptySlot) {
+                emptySlot.value = letter;
+                const nextIdx = Math.min(Number(emptySlot.dataset.slot) + 1, lockSlots.length - 1);
+                lockSlots[nextIdx].focus();
+            } else {
+                lockSlots[lockSlots.length - 1].value = letter;
+            }
+            checkChamberPassword(true);
+        }
+
+        /**
+         * Configure keyboard navigation & auto-advance for the 7 lock slots
+         */
+        function setupLockSlots() {
+            lockSlots.forEach((slot, idx) => {
+                slot.addEventListener("input", (e) => {
+                    const cleaned = e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase();
+                    e.target.value = cleaned.slice(-1);
+
+                    if (e.target.value && idx < lockSlots.length - 1) {
+                        lockSlots[idx + 1].focus();
+                    }
+                    checkChamberPassword(true);
+                });
+
+                slot.addEventListener("keydown", (e) => {
+                    if (e.key === "Backspace" && !slot.value && idx > 0) {
+                        lockSlots[idx - 1].focus();
+                    } else if (e.key === "ArrowLeft" && idx > 0) {
+                        lockSlots[idx - 1].focus();
+                    } else if (e.key === "ArrowRight" && idx < lockSlots.length - 1) {
+                        lockSlots[idx + 1].focus();
+                    } else if (e.key === "Enter") {
+                        e.preventDefault();
+                        checkChamberPassword(false);
+                    }
+                });
+            });
+        }
+
+        /**
+         * Evaluate the 7-letter password entered in the lock slots
+         */
+        function checkChamberPassword(silentIfIncomplete = false) {
+            const attempt = lockSlots.map(s => s.value.toUpperCase().trim()).join("");
+
+            if (attempt.length < 7) {
+                if (!silentIfIncomplete) {
+                    lockFeedbackEl.textContent = "All seven lock slots must contain a rune before casting.";
+                    lockFeedbackEl.className = "min-h-[2rem] mb-5 font-cinzel text-sm sm:text-base tracking-wide text-amber-400";
+                }
+                return;
+            }
+
+            if (attempt === TARGET_PASSWORD) {
+                lockSlots.forEach(s => s.classList.add("unlocked-slot"));
+                lockFeedbackEl.textContent = "✧ THE CHAMBER SEAL YIELDS! PASSWORD VERIFIED: FEATHER ✧";
+                lockFeedbackEl.className = "min-h-[2rem] mb-5 font-cinzel text-sm sm:text-base font-bold tracking-wider text-emerald-400";
+
+                setTimeout(() => {
+                    victoryOverlay.classList.remove("hidden");
+                    victoryOverlay.classList.add("flex");
+                }, 450);
+            } else if (!silentIfIncomplete) {
+                lockFeedbackEl.textContent = `✗ "${attempt}" fails to stir the ancient lock. Reorder your 7 letters and try again.`;
+                lockFeedbackEl.className = "min-h-[2rem] mb-5 font-cinzel text-sm sm:text-base tracking-wide text-rose-400";
+                const container = document.getElementById("lock-slots-container");
+                container.classList.add("animate-shake");
+                setTimeout(() => container.classList.remove("animate-shake"), 400);
+            }
+        }
+
+        // Button Controls
+        unlockBtn.addEventListener("click", () => checkChamberPassword(false));
+
+        clearLockBtn.addEventListener("click", () => {
+            lockSlots.forEach(slot => {
+                slot.value = "";
+                slot.classList.remove("unlocked-slot");
+            });
+            lockFeedbackEl.textContent = "";
+            lockSlots[0].focus();
+        });
+
+        closeModalBtn.addEventListener("click", () => {
+            victoryOverlay.classList.add("hidden");
+            victoryOverlay.classList.remove("flex");
+        });
+
+        copyKeyBtn.addEventListener("click", () => {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = TARGET_PASSWORD;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                copyStatusEl.textContent = "Copied 'FEATHER' to your enchanted clipboard!";
+            } catch (err) {
+                copyStatusEl.textContent = "Key ready: FEATHER";
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        /**
+         * Ambient Floating Golden & Lumos Sapphire Motes Particle Effect
+         */
+        function initMagicParticles() {
+            const canvas = document.getElementById("magic-canvas");
+            const ctx = canvas.getContext("2d");
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            window.addEventListener("resize", () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particles = Array.from({ length: 44 }, () => {
+                const roll = Math.random();
+                let color = "212, 175, 55"; // Gold
+                if (roll > 0.78) color = "56, 189, 248"; // Lumos Sapphire
+                else if (roll > 0.65) color = "16, 185, 129"; // Emerald
+
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.8 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -Math.random() * 0.35 - 0.1,
+                    alpha: Math.random() * 0.5 + 0.15,
+                    color
+                };
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Launch Application on Window Load
+        window.addEventListener("DOMContentLoaded", () => {
+            initTrial();
+            initMagicParticles();
+        });
+    </script>
+</body>
+</html>
