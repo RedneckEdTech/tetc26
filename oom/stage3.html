@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="nocturne">
-  <title>Stage 3 Chamber Terminal — Charms | Order of Merlin: First Class</title>
+  <title>Chamber Stage 3: Charms — Order of Merlin Terminal</title>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
 
-      /* 1. Nocturne style tokens */
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
       --background: #0a101d;
       --surface-container-low: #0e1626;
       --surface-container: #111b2e;
       --surface-container-high: #17243c;
 
+      /* Text */
       --on-surface: #f2ece1;
       --on-surface-variant: #9ba8bf;
 
+      /* Borders */
       --outline: #384d73;
       --outline-variant: #21304d;
 
+      /* Accents */
       --primary: #dfaa5b;
       --on-primary: #0a101d;
       --primary-container: #2b261c;
@@ -32,55 +33,49 @@
       --error: #f27474;
       --on-error: #1a0606;
 
-      --data-1: #dfaa5b;
-      --data-2: #7cc4e8;
-      --data-3: #52d19c;
-      --data-4: #e07a5f;
-      --data-context: #4a5d80;
+      /* Semantic tokens */
+      --positive: #52d19c;
+      --on-positive: #071912;
+      --warning: #dfaa5b;
+      --focus: var(--primary);
 
+      /* First Class Green Ribbon tokens */
+      --ribbon-green: #52d19c;
+      --ribbon-green-bg: #102b22;
+      --ribbon-green-border: #2f8564;
+      --ribbon-green-text: #d7f9ea;
+
+      /* Fonts */
       --font-headline: 'EB Garamond', Georgia, serif;
       --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-label: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-label: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
+      /* Shape */
       --rounded: 0.25rem;
       --rounded-lg: 0.375rem;
       --rounded-full: 9999px;
 
+      /* Style effects */
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
       --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
       --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --positive-glow: radial-gradient(circle at 50% 0%, rgba(82, 209, 156, 0.14), transparent 70%);
       --heading-tracking: -0.015em;
       --label-tracking: 0.06em;
       --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
       --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
 
-      /* 2. Stage 3 Green Ribbon (Order of Merlin: First Class) harmonized tokens */
-      --green-ribbon: #52d19c;
-      --green-ribbon-deep: #102b22;
-      --green-ribbon-mid: #1a4737;
-      --green-ribbon-border: color-mix(in srgb, var(--green-ribbon) 42%, transparent);
-      --green-ribbon-tint: color-mix(in srgb, var(--green-ribbon) 13%, transparent);
-      --green-glow: radial-gradient(circle at 50% 0%, rgba(82, 209, 156, 0.14), transparent 62%);
-      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
-      --error-border: color-mix(in srgb, var(--error) 45%, transparent);
-      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
-      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
-      --primary-hover: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
-      --surface-hover: color-mix(in srgb, var(--surface-container-high) 85%, var(--primary) 15%);
-      --shadow-subtle: 0 8px 24px rgba(4, 8, 16, 0.35);
-
-      /* 3. Shared tokens (Tool scale & 4pt spacing) */
-      --positive: #52d19c;
-      --warning: #dfaa5b;
-      --focus: #dfaa5b;
-
-      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
+      /* Spacing scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -88,14 +83,13 @@
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
 
+      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
     }
 
-    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -110,79 +104,48 @@
     }
     header { position: static !important; }
 
-    .hidden { display: none !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
 
-    /* Focus rings */
     :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
-    /* Layout container */
-    .page-shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: var(--space-lg);
+    .hidden { display: none !important; }
+
+    /* Shared layout shell */
+    .page-grid {
       display: grid;
       gap: var(--space-lg);
-    }
-    .page-shell * { min-width: 0; }
-
-    /* Entry Gate View */
-    .entry-gate-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
       padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .hero-header {
       background-color: var(--background);
       background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
     }
-
-    .entry-gate-card {
-      width: 100%;
-      max-width: 560px;
-      background: var(--surface-container);
-      border: var(--hairline-strong);
-      box-shadow: var(--panel-highlight), var(--shadow-subtle);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xl);
-      display: grid;
-      gap: var(--space-lg);
-    }
-
-    .crest-row {
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
       gap: var(--space-md);
     }
 
-    .crest-svg {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-    }
-
-    .coord-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      color: var(--tertiary);
-      margin: 0;
-    }
-
-    .deck-brass {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      color: var(--primary);
-      margin: 0;
-    }
-
-    .title-serif {
+    .title {
       font-family: var(--font-headline);
       font-weight: 500;
       font-size: var(--display-size);
@@ -191,227 +154,50 @@
       color: var(--on-surface);
       margin: 0;
     }
-
-    .title-serif em {
+    .title em {
       font-style: italic;
       font-weight: 400;
       color: var(--primary);
     }
 
-    .section-serif {
+    .section-title {
       font-family: var(--font-headline);
       font-weight: 500;
       font-size: var(--headline-size);
       letter-spacing: var(--heading-tracking);
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--on-surface);
       margin: 0;
     }
-
-    .epigraph {
-      margin: 0;
-      padding: var(--space-sm) var(--space-md);
-      border-left: 2px solid var(--green-ribbon);
-      background: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      font-family: var(--font-headline);
+    .section-title em {
       font-style: italic;
-      font-size: var(--subhead-size);
-      line-height: 1.45;
-    }
-
-    /* Forms & Controls */
-    .field-group {
-      display: grid;
-      gap: var(--space-xs);
-    }
-
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      color: var(--on-surface-variant);
-      display: block;
-    }
-
-    .input-row {
-      display: flex;
-      gap: var(--space-sm);
-      align-items: end;
-      flex-wrap: wrap;
-    }
-
-    .input-row .field-group {
-      flex: 1 1 220px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    textarea,
-    select {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--background);
-      color: var(--on-surface);
-      border: var(--hairline-strong);
-      border-radius: var(--rounded);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-    }
-
-    input.mono-input {
-      font-family: var(--font-label);
-      letter-spacing: 0.04em;
-    }
-
-    textarea {
-      min-height: 84px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: var(--secondary);
-    }
-
-    /* Buttons */
-    button {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-
-    button:active {
-      transform: translateY(1px);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      border: 1px solid var(--primary);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-hover);
-      border-color: var(--primary-hover);
-    }
-
-    .btn-emerald {
-      background-color: var(--green-ribbon);
-      color: var(--on-primary);
-      border: 1px solid var(--green-ribbon);
-    }
-    .btn-emerald:hover:not(:disabled) {
-      background-color: color-mix(in srgb, var(--green-ribbon) 86%, var(--on-surface));
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--on-surface);
-      border: var(--hairline-strong);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--surface-container-high);
-      border-color: var(--primary);
-    }
-
-    .btn-ghost {
-      background-color: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      border: var(--hairline);
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-sm);
-    }
-    .btn-ghost:hover:not(:disabled) {
-      color: var(--on-surface);
-      border-color: var(--outline);
-    }
-
-    /* Badges & Status Pills */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .badge-sky {
-      background: var(--sky-tint);
-      color: var(--tertiary);
-      border: 1px solid var(--sky-border);
-    }
-
-    .badge-brass {
-      background: var(--brass-tint);
+      font-weight: 400;
       color: var(--primary);
-      border: 1px solid var(--brass-border);
     }
 
-    .badge-green {
-      background: var(--green-ribbon-tint);
-      color: var(--green-ribbon);
-      border: 1px solid var(--green-ribbon-border);
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-xs) 0 0 0;
     }
 
-    .badge-error {
-      background: var(--error-tint);
-      color: var(--error);
-      border: 1px solid var(--error-border);
-    }
-
-    /* Inline Message Box */
-    .inline-msg {
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-size: var(--body-size);
-      line-height: 1.45;
-      border: var(--hairline);
-    }
-    .inline-msg.is-error {
-      background: var(--error-tint);
-      border-color: var(--error-border);
-      color: var(--error);
-    }
-    .inline-msg.is-success {
-      background: var(--green-ribbon-tint);
-      border-color: var(--green-ribbon-border);
-      color: var(--green-ribbon);
-    }
-    .inline-msg.is-info {
-      background: var(--sky-tint);
-      border-color: var(--sky-border);
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
       color: var(--tertiary);
     }
 
-    /* Panels */
+    .muted-copy {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
     .panel {
       background: var(--surface-container);
       border: var(--hairline);
@@ -420,13 +206,11 @@
       padding: var(--space-lg);
     }
 
-    .panel-conquered {
-      background: var(--green-ribbon-deep);
-      background-image: var(--green-glow);
-      border: 1px solid var(--green-ribbon-border);
-      box-shadow: var(--panel-highlight), var(--shadow-subtle);
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
       border-radius: var(--rounded-lg);
-      padding: var(--space-xl);
+      padding: var(--space-md);
     }
 
     .observation-well {
@@ -435,282 +219,10 @@
       border-radius: var(--rounded);
       padding: var(--space-md);
       font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.55;
       color: var(--on-surface);
-    }
-
-    /* Hero Header */
-    .hero-header {
-      background-color: var(--surface-container-low);
-      background-image: var(--brass-glow);
-      border: var(--hairline);
-      box-shadow: var(--panel-highlight);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-lg);
-      flex-wrap: wrap;
-    }
-
-    .hero-title-block {
-      display: grid;
-      gap: var(--space-xs);
-      max-width: 65ch;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-      margin-bottom: var(--space-xs);
-    }
-
-    .hero-lede {
-      margin: var(--space-xs) 0 0;
-      color: var(--on-surface-variant);
-      max-width: 62ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-
-    /* Telemetry Strip */
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-md);
-    }
-
-    .telemetry-card {
-      background: var(--surface-container);
-      border: var(--hairline);
-      box-shadow: var(--panel-highlight);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      display: grid;
-      gap: var(--space-sm);
-      align-content: start;
-    }
-
-    .telemetry-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .timer-readout {
-      font-family: var(--font-label);
-      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.05;
-      color: var(--on-surface);
-      letter-spacing: 0.02em;
-    }
-
-    .timer-readout.is-warning { color: var(--primary); }
-    .timer-readout.is-urgent { color: var(--error); }
-    .timer-readout.is-done { color: var(--green-ribbon); }
-
-    .timer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .pacing-cue-box {
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--background);
-      border-left: 2px solid var(--primary);
-      border-radius: var(--rounded);
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-    }
-
-    .pacing-cue-box strong {
-      color: var(--primary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .metric-big {
-      font-family: var(--font-headline);
-      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      color: var(--on-surface);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded-full);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--green-ribbon);
-      transition: width var(--dur-short) var(--ease-out);
-    }
-
-    /* House & Roster Panel */
-    .roster-panel {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    .house-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .house-pill {
-      background: var(--background);
-      color: var(--on-surface-variant);
-      border: var(--hairline-strong);
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-    }
-
-    .house-pill[aria-pressed="true"] {
-      background: var(--brass-tint);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .roster-fields {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap: var(--space-md);
-      align-items: end;
-    }
-
-    .url-preview-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-    }
-
-    .url-code {
-      font-family: var(--font-label);
-      font-size: 0.9rem;
-      color: var(--tertiary);
-      word-break: break-all;
-    }
-
-    /* Main Asymmetric Two-Column Grid */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .stack-col {
-      display: grid;
-      gap: var(--space-lg);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-md);
-      border-bottom: var(--hairline);
-      padding-bottom: var(--space-sm);
-      margin-bottom: var(--space-md);
-      flex-wrap: wrap;
-    }
-
-    /* Step-by-Step Binding Charm Guide */
-    .steps-list {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    .step-card {
-      background: var(--surface-container-low);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-sm);
-      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .step-card.is-complete {
-      border-color: var(--green-ribbon-border);
-      background: color-mix(in srgb, var(--surface-container-low) 85%, var(--green-ribbon-deep));
-    }
-
-    .step-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    .step-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .step-num {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      background: var(--brass-tint);
-      color: var(--primary);
-      border: 1px solid var(--brass-border);
-    }
-
-    .step-card.is-complete .step-num {
-      background: var(--green-ribbon-tint);
-      color: var(--green-ribbon);
-      border-color: var(--green-ribbon-border);
-    }
-
-    .step-heading {
-      font-family: var(--font-body);
-      font-size: var(--subhead-size);
-      font-weight: 600;
-      color: var(--on-surface);
-      margin: 0;
-    }
-
-    .step-bullets {
-      margin: 0;
-      padding-left: 1.25rem;
-      color: var(--on-surface-variant);
-      display: grid;
-      gap: var(--space-xs);
-      max-width: 65ch;
-    }
-
-    .step-bullets strong {
-      color: var(--on-surface);
-      font-weight: 600;
+      word-break: break-word;
     }
 
     .code-chip {
@@ -723,226 +235,510 @@
       border-radius: var(--rounded);
     }
 
-    .step-actions {
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 38%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 38%, transparent);
+    }
+    .badge-green {
+      background: var(--ribbon-green-bg);
+      color: var(--ribbon-green-text);
+      border-color: var(--ribbon-green-border);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn-green {
+      background-color: var(--ribbon-green-bg);
+      color: var(--ribbon-green-text);
+      border-color: var(--ribbon-green-border);
+    }
+    .btn-green:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--ribbon-green-bg) 75%, var(--ribbon-green));
+    }
+    .btn-compact {
+      min-height: 2.25rem;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background-color: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: 0.625rem 0.75rem;
+      min-height: 2.75rem;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .textarea-control {
+      min-height: 5.25rem;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .input-control:hover, .select-control:hover, .textarea-control:hover {
+      border-color: var(--tertiary);
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+    .mono-input {
+      font-family: var(--font-label);
+      letter-spacing: 0.04em;
+    }
+
+    .inline-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: flex-end;
       gap: var(--space-sm);
-      align-items: center;
-      padding-top: var(--space-xs);
+    }
+    .inline-row > .field-grow {
+      flex: 1 1 12rem;
     }
 
-    /* Marauder's Map Quest Checklist */
-    .quest-list {
+    .feedback-msg {
+      font-size: 0.875rem;
+      margin-top: var(--space-xs);
+      min-height: 1.25rem;
+    }
+    .feedback-error { color: var(--error); }
+    .feedback-success { color: var(--positive); }
+    .feedback-info { color: var(--tertiary); }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: var(--space-sm);
     }
-
-    .quest-item {
+    .metric-top {
       display: flex;
-      align-items: flex-start;
-      gap: var(--space-md);
-      padding: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.65rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+    .timer-readout.timer-warn { color: var(--primary); }
+    .timer-readout.timer-urgent { color: var(--error); }
+    .timer-readout.timer-done { color: var(--positive); }
+
+    .hero-stat {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.65rem, 1.35rem + 0.9vw, 2.15rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.45rem;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--ribbon-green);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.complete {
+      background: var(--positive);
+    }
+
+    /* Pacing Ladder */
+    .pacing-ladder {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pacing-step {
       background: var(--surface-container-low);
       border: var(--hairline);
       border-radius: var(--rounded);
-      cursor: pointer;
-      min-height: 44px;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .pacing-step.active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .pacing-step.passed {
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+    .pacing-time {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .pacing-step.active .pacing-time {
+      color: var(--primary);
+    }
+    .pacing-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .pacing-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.38;
     }
 
+    /* Main Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Container queries for internal panels */
+    .card-wrapper { container-type: inline-size; }
+    .form-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 480px) {
+      .form-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Step-by-Step Binding Charm Guide */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-card.is-complete {
+      background: color-mix(in srgb, var(--ribbon-green-bg) 55%, var(--background));
+      border-color: var(--ribbon-green-border);
+    }
+    .step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .step-card.is-complete .step-num {
+      background: var(--ribbon-green-bg);
+      color: var(--ribbon-green-text);
+      border-color: var(--ribbon-green-border);
+    }
+    .step-heading {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .step-bullets {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.48;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-bullets strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Checklist (Marauder's Map) */
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .quest-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
     .quest-item:hover {
-      background: var(--surface-container-high);
       border-color: var(--outline);
     }
-
-    .quest-item.is-checked {
-      border-color: var(--green-ribbon-border);
-      background: color-mix(in srgb, var(--surface-container-low) 82%, var(--green-ribbon-deep));
+    .quest-item.done {
+      background: color-mix(in srgb, var(--ribbon-green-bg) 55%, var(--background));
+      border-color: var(--ribbon-green-border);
     }
-
     .quest-checkbox {
-      width: 22px;
-      height: 22px;
-      margin-top: 2px;
-      accent-color: var(--green-ribbon);
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.15rem;
+      accent-color: var(--ribbon-green);
       flex-shrink: 0;
       cursor: pointer;
     }
-
     .quest-body {
-      display: grid;
-      gap: var(--space-xs);
-      flex: 1;
-    }
-
-    .quest-top {
+      flex: 1 1 auto;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 0.15rem;
     }
-
+    .quest-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
     .quest-title {
       font-weight: 600;
+      font-size: 0.9375rem;
       color: var(--on-surface);
     }
-
+    .quest-item.done .quest-title {
+      color: var(--ribbon-green-text);
+    }
+    .quest-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .quest-item.done .quest-tag {
+      color: var(--ribbon-green);
+    }
     .quest-desc {
-      margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.8375rem;
       color: var(--on-surface-variant);
-      max-width: 60ch;
+      line-height: 1.42;
     }
 
-    /* Verification Lock Panel */
-    .lock-panel {
-      border: 1px solid var(--brass-border);
-      background: var(--surface-container);
-      background-image: var(--brass-glow);
-    }
-
-    .lock-panel.is-unlocked {
-      border-color: var(--green-ribbon-border);
-      background: var(--green-ribbon-deep);
-      background-image: var(--green-glow);
-    }
-
-    .cipher-clues {
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      margin: 0;
-    }
-
-    /* Scoring Table */
-    .score-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    .score-table th,
-    .score-table td {
-      padding: var(--space-sm);
-      text-align: left;
-      border-bottom: var(--hairline);
-    }
-
-    .score-table th {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-      color: var(--on-surface-variant);
-      font-weight: 500;
-    }
-
-    .score-table td.num {
-      font-family: var(--font-label);
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    /* Gate Conquered Certificate & Bonus Trial */
-    .celebration-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
-      margin-top: var(--space-md);
-    }
-
-    .certificate-box {
-      background: var(--background);
-      border: 1px solid var(--green-ribbon-border);
-      border-radius: var(--rounded);
+    /* Celebration Banner */
+    .celebration-panel {
+      background-color: var(--surface-container);
+      background-image: var(--positive-glow);
+      border: 1px solid var(--ribbon-green-border);
+      border-radius: var(--rounded-lg);
       padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeLift var(--dur-long) var(--ease-out) both;
     }
-
-    .cert-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
-      gap: var(--space-sm);
-      border-top: var(--hairline);
+    .ribbon-award-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
       border-bottom: var(--hairline);
-      padding-block: var(--space-sm);
-      margin-block: var(--space-xs);
+    }
+    .green-ribbon-seal {
+      width: 3.5rem;
+      height: 3.5rem;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--ribbon-green-bg);
+      color: var(--ribbon-green-text);
+      border: 2px solid var(--ribbon-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .cert-item-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
+    .footer-colophon {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
       color: var(--on-surface-variant);
+      font-size: 0.8125rem;
     }
 
-    .cert-item-val {
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-
-    /* Felix Felicis Drawer */
-    .nudge-drawer {
-      margin-top: var(--space-sm);
-      padding: var(--space-md);
-      background: var(--background);
-      border: 1px solid var(--brass-border);
-      border-radius: var(--rounded);
-      display: grid;
-      gap: var(--space-xs);
-    }
-
-    /* Container Queries */
-    .card-wrapper { container-type: inline-size; }
-    @container (max-width: 440px) {
-      .celebration-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Animations */
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeLift {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .reveal-anim {
-      animation: fadeSlideIn var(--dur-long) var(--ease-out) both;
-    }
-
-    /* Responsive Breakpoints */
     @media (max-width: 920px) {
-      .telemetry-grid {
-        grid-template-columns: 1fr;
-      }
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-      .celebration-grid {
-        grid-template-columns: 1fr;
-      }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .pacing-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
-      .page-shell {
-        padding: var(--space-sm);
-        gap: var(--space-md);
-      }
-      .entry-gate-wrap {
-        padding: var(--space-sm);
-      }
-      .entry-gate-card,
-      .panel,
-      .panel-conquered,
-      .hero-header {
-        padding: var(--space-md);
-      }
-      .hero-actions {
-        width: 100%;
-      }
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-md); }
+      .hero-header { padding: var(--space-md); }
+      .pacing-ladder { grid-template-columns: 1fr; }
+      .panel { padding: var(--space-md); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -955,212 +751,119 @@
   </style>
 </head>
 <body>
-
-  <!-- VIEW 1: PASSWORD PROTECTION / CHAMBER ENTRY GATE -->
-  <main id="entry-gate-view" class="entry-gate-wrap">
-    <section class="entry-gate-card" aria-labelledby="entry-title">
-      <div class="crest-row">
-        <svg class="crest-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="var(--green-ribbon)" stroke-width="2" />
-          <circle cx="32" cy="32" r="23" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3 3" />
-          <path d="M32 13L37 25L50 26L40 35L43 48L32 41L21 48L24 35L14 26L27 25L32 13Z" stroke="var(--green-ribbon)" stroke-width="1.8" fill="var(--green-ribbon-deep)" />
-          <circle cx="32" cy="32" r="5" fill="var(--primary)" />
-        </svg>
-        <div>
-          <p class="coord-label">Chamber Stage 03 • Charms</p>
-          <p class="deck-brass">Order of Merlin • First Class (Green Ribbon)</p>
-        </div>
-      </div>
-
+  <header class="hero-header">
+    <div class="hero-inner">
       <div>
-        <h1 id="entry-title" class="title-serif">Chamber of <em>Charms</em> Terminal</h1>
-        <p class="hero-lede">
-          Before casting the Binding Charm to deploy your standalone game via GitHub Pages, unseal this terminal with your Stage 2 completion cipher or the Headmaster’s entry pass.
-        </p>
+        <div class="coord-label">Chamber Stage 3 · Order of Merlin, First Class</div>
+        <h1 class="title">Charms <em>Chamber Terminal</em></h1>
+        <p class="deck-brass">Green Ribbon Trial</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CHAMBER WORKSPACE -->
+  <main id="chamber-workspace" class="page-grid">
+    <!-- TELEMETRY STRIP -->
+    <section class="telemetry-strip" aria-label="Chamber Telemetry">
+      <!-- Timer Tile -->
+      <div class="metric-card">
+        <div class="metric-top">
+          <span id="timer-cap-label" class="coord-label">Chamber Clock · 10:00 Cap</span>
+          <span id="timer-status-badge" class="badge">Standby</span>
+        </div>
+        <div id="timer-display" class="timer-readout" aria-live="polite">10:00</div>
+        <div class="inline-row">
+          <button type="button" id="timer-toggle-btn" class="btn btn-primary btn-compact" onclick="toggleTimer()">Start 10:00</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="resetTimer()">Reset</button>
+          <button type="button" id="sound-toggle-btn" class="btn btn-secondary btn-compact" onclick="toggleSound()">Chime: Off</button>
+        </div>
+        <div class="inline-row" style="align-items: center; padding-top: var(--space-xs); border-top: var(--hairline);">
+          <label class="field-label" for="timer-custom-mins" style="margin: 0; white-space: nowrap;">Custom Mins:</label>
+          <input id="timer-custom-mins" class="input-control" type="number" min="1" max="120" value="10" style="width: 4.5rem; min-height: 2.1rem; padding: 0.25rem 0.5rem; font-family: var(--font-label); font-size: 0.85rem;">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyCustomTimer()">Set</button>
+        </div>
       </div>
 
-      <blockquote class="epigraph">
-        “Words are, in my not-so-humble opinion, our most inexhaustible source of magic.” — Albus Dumbledore
-      </blockquote>
-
-      <form id="entry-form" onsubmit="return handleEntryUnlock(event)" novalidate>
-        <div class="input-row">
-          <div class="field-group">
-            <label class="field-label" for="entry-password-input">Chamber Entry Password</label>
-            <input
-              id="entry-password-input"
-              class="mono-input"
-              type="password"
-              autocomplete="off"
-              placeholder="Enter 2D6HTML, CHARMS, or MERLIN"
-            >
-          </div>
-          <button type="submit" class="btn-primary">Unseal Terminal</button>
+      <!-- Checklist Progress Tile -->
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="coord-label">Marauder’s Map Progress</span>
+          <span id="quest-pct-badge" class="badge badge-green">0%</span>
         </div>
-      </form>
-
-      <div id="entry-feedback" class="inline-msg hidden" role="status" aria-live="polite"></div>
-
-      <div>
-        <button type="button" class="btn-ghost" id="toggle-entry-hint-btn" onclick="toggleEntryHint()">
-          Show Entry Cipher Hint
-        </button>
-        <div id="entry-hint-box" class="nudge-drawer hidden">
-          <p class="coord-label">Stage 3 Access Keys</p>
-          <p style="margin:0; color: var(--on-surface-variant);">
-            Enter your Stage 2 Transfiguration Lock code (<span class="code-chip">2D6HTML</span>, <span class="code-chip">2062</span>, or <span class="code-chip">TRANSFIGURE</span>) or the Stage 3 Chamber pass (<span class="code-chip">CHARMS</span>, <span class="code-chip">MERLIN</span>, <span class="code-chip">ALOHOMORA</span>, or <span class="code-chip">LUMOS</span>).
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- VIEW 2: STAGE 3 CHAMBER TERMINAL -->
-  <div id="terminal-view" class="page-shell hidden">
-
-    <!-- Observatory Header -->
-    <header class="hero-header">
-      <div class="hero-title-block">
-        <div class="hero-badges">
-          <span class="badge badge-sky">Chamber Stage 03 • Charms</span>
-          <span class="badge badge-green">Order of Merlin • First Class (Green Ribbon)</span>
-          <span class="badge badge-brass">Offline Zero-Dependency Terminal</span>
-        </div>
-        <h1 class="title-serif">Stage 3 Binding Charm <em>Terminal</em></h1>
-        <p class="hero-lede">
-          Deploy your Stage 2 offline HTML game live to the web via GitHub Pages, verify multi-device playability, and bind your analog rulebook with your live URL into one classroom release.
-        </p>
-      </div>
-      <div class="hero-actions">
-        <button type="button" class="btn-secondary" onclick="lockEntryGate()">Lock Chamber</button>
-        <button type="button" class="btn-secondary" id="reset-terminal-btn" onclick="resetTerminalProgress(this)">Reset Progress</button>
-      </div>
-    </header>
-
-    <!-- Telemetry Strip: Countdown Timer, Quest Progress, Gate 3 Status -->
-    <section class="telemetry-grid" aria-label="Chamber Telemetry">
-
-      <!-- 10-Minute Countdown Timer -->
-      <article class="telemetry-card">
-        <div class="telemetry-top">
-          <span class="coord-label">Chamber Clock (0:40 – 0:50)</span>
-          <span id="timer-status-badge" class="badge badge-brass">Ready • 10:00</span>
-        </div>
-        <div id="timer-display" class="timer-readout" aria-live="off">10:00</div>
-        <div class="timer-controls">
-          <button type="button" class="btn-primary" id="timer-toggle-btn" onclick="toggleTimer()">Start 10:00 Clock</button>
-          <button type="button" class="btn-secondary" onclick="resetTimer()">Reset 10:00</button>
-        </div>
-        <div id="pacing-cue-box" class="pacing-cue-box">
-          <strong>Launch Window:</strong> Confirm all Scribes open GitHub and start creating <span class="code-chip">merlin-game</span>.
-        </div>
-      </article>
-
-      <!-- Marauder's Map Quest Progress -->
-      <article class="telemetry-card">
-        <div class="telemetry-top">
-          <span class="coord-label">Marauder’s Map Milestones</span>
-          <span id="quest-pct-badge" class="badge badge-sky">0%</span>
-        </div>
-        <div id="quest-count-readout" class="metric-big">0 / 6 Complete</div>
+        <div id="quest-count-readout" class="hero-stat">0 of 6 Phases</div>
         <div class="progress-track" aria-hidden="true">
-          <div id="quest-progress-bar" class="progress-fill"></div>
+          <div id="quest-progress-bar" class="progress-fill" style="width: 0%;"></div>
         </div>
-        <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
-          Complete all 6 deployment milestones and verify your live game on a mobile device before sealing Gate 3.
-        </p>
-      </article>
-
-      <!-- Chamber Gate 3 Status -->
-      <article class="telemetry-card">
-        <div class="telemetry-top">
-          <span class="coord-label">Chamber Gate 3 Lock</span>
-          <span id="gate-status-badge" class="badge badge-brass">Sealed</span>
-        </div>
-        <div id="gate-status-readout" class="metric-big">Awaiting Cipher</div>
-        <p id="gate-status-note" style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
-          Base Clear: +35 pts (Finale Ledger) • Speed Honors: 1st +15 / 2nd +10 / 3rd +5 • Keeper’s Bonus #3: +15 pts.
-        </p>
-        <div>
-          <button type="button" class="btn-secondary" onclick="scrollToGateLock()">Jump to Gate 3 Lock</button>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- House & Scribe Roster -->
-    <section class="panel roster-panel" aria-labelledby="roster-heading">
-      <div class="section-header" style="margin-bottom:0;">
-        <div>
-          <p class="coord-label">Table Identity &amp; Repository Anchor</p>
-          <h2 id="roster-heading" class="section-serif">House Ledger &amp; Live Target URL</h2>
-        </div>
-        <span id="selected-house-badge" class="badge badge-brass">No House Selected</span>
-      </div>
-
-      <div>
-        <span class="field-label" style="margin-bottom: var(--space-xs);">Select Your House Table</span>
-        <div class="house-pills" role="group" aria-label="House Selection">
-          <button type="button" class="house-pill" data-house="Gryffindor" aria-pressed="false" onclick="selectHouse('Gryffindor')">Gryffindor</button>
-          <button type="button" class="house-pill" data-house="Ravenclaw" aria-pressed="false" onclick="selectHouse('Ravenclaw')">Ravenclaw</button>
-          <button type="button" class="house-pill" data-house="Hufflepuff" aria-pressed="false" onclick="selectHouse('Hufflepuff')">Hufflepuff</button>
-          <button type="button" class="house-pill" data-house="Slytherin" aria-pressed="false" onclick="selectHouse('Slytherin')">Slytherin</button>
+        <div class="muted-copy" style="font-size: 0.8125rem;">
+          Deliverables: Publish standalone HTML via GitHub Pages, verify multi-device playability, and upload your rules document to the same repository.
         </div>
       </div>
 
-      <div class="roster-fields">
-        <div class="field-group">
-          <label class="field-label" for="table-num-input">Table #</label>
-          <input id="table-num-input" type="text" placeholder="e.g. Table 4" oninput="updateRosterField('tableNum', this.value)">
+      <!-- Chamber Gate Tile -->
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="coord-label">Tier Verification · First Class</span>
+          <span id="gate-status-badge" class="badge">In Progress</span>
         </div>
-        <div class="field-group">
-          <label class="field-label" for="scribe-input">Designated Scribe</label>
-          <input id="scribe-input" type="text" placeholder="Lead Scribe name" oninput="updateRosterField('scribe', this.value)">
+        <div id="gate-points-readout" class="hero-stat">+0 / +25 Pts</div>
+        <div id="gate-summary-copy" class="muted-copy" style="font-size: 0.8125rem;">
+          Complete all checklist phases, configure your live GitHub Pages target, and confirm multi-device verification to reveal your incantation.
         </div>
-        <div class="field-group">
-          <label class="field-label" for="game-title-input">Stage 2 Game Title</label>
-          <input id="game-title-input" type="text" placeholder="e.g. Trophic Level Trials" oninput="updateRosterField('gameTitle', this.value)">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="gh-user-input">GitHub Username</label>
-          <input id="gh-user-input" class="mono-input" type="text" placeholder="e.g. prof-mcgonagall" oninput="updateRosterField('ghUser', this.value)">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="gh-repo-input">Repository Name</label>
-          <input id="gh-repo-input" class="mono-input" type="text" placeholder="merlin-game" oninput="updateRosterField('ghRepo', this.value)">
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="members-input">Wizard Team Members (Max 6)</label>
-        <input id="members-input" type="text" placeholder="Enter up to 6 educator names separated by commas" oninput="updateRosterField('members', this.value)">
-      </div>
-
-      <div class="observation-well url-preview-bar">
-        <div>
-          <span class="coord-label" style="display:block; margin-bottom:2px;">Target GitHub Pages Live Address</span>
-          <span id="live-url-preview" class="url-code">[username].github.io/merlin-game/</span>
-        </div>
-        <button type="button" class="btn-ghost" id="copy-url-btn" onclick="copyLiveUrl()">Copy Live Address</button>
       </div>
     </section>
 
-    <!-- Main Two-Column Workspace -->
+    <!-- PACING LADDER -->
+    <section class="panel" aria-label="Facilitator Pacing Ladder">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+        <div>
+          <div class="coord-label">Run-of-Show Intervention Cues</div>
+          <h2 class="section-title">Stage 3 <em>Pacing Ladder</em></h2>
+        </div>
+        <span class="muted-copy" style="font-size: 0.8125rem;">Active cue advances automatically as the clock counts down.</span>
+      </div>
+      <div class="pacing-ladder">
+        <div id="pace-step-0" class="pacing-step active">
+          <span class="pacing-time">10:00 – 05:01</span>
+          <span class="pacing-title">Launch Window</span>
+          <span class="pacing-desc">Scribes open github.com, create public repository <span class="code-chip">merlin-game</span>, and upload Stage 2 HTML as <span class="code-chip">index.html</span>.</span>
+        </div>
+        <div id="pace-step-1" class="pacing-step">
+          <span class="pacing-time">05:00 Left</span>
+          <span class="pacing-title">Professor’s Guidance</span>
+          <span class="pacing-desc">Confirm root filename is <span class="code-chip">index.html</span>, open Settings &gt; Pages, and deploy from branch <span class="code-chip">main</span> / <span class="code-chip">/ (root)</span>.</span>
+        </div>
+        <div id="pace-step-2" class="pacing-step">
+          <span class="pacing-time">03:00 Left</span>
+          <span class="pacing-title">Multi-Device &amp; Rules Upload</span>
+          <span class="pacing-desc">Test your live URL on a teammate’s smartphone and upload your Teacher Game Document as <span class="code-chip">rules</span> in the same repository.</span>
+        </div>
+        <div id="pace-step-3" class="pacing-step">
+          <span class="pacing-time">01:00 Left</span>
+          <span class="pacing-title">Tier Verification</span>
+          <span class="pacing-desc">Check off all phases and activate teacher sign-off to reveal the Stage 3 verification incantation for the Green Ribbon.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN 2-COLUMN WORKSPACE -->
     <div class="workspace-grid">
-
-      <!-- LEFT COLUMN: Step-by-Step GitHub & GitHub Pages Binding Charm Guide -->
-      <section class="panel stack-col" aria-labelledby="guide-heading">
-        <div>
-          <div class="section-header">
+      <!-- LEFT COLUMN: 6-STEP GITHUB PAGES BINDING CHARM GUIDE -->
+      <div class="workspace-col">
+        <!-- Step-by-Step GitHub Pages Binding Charm Guide -->
+        <section class="panel card-wrapper" aria-label="The Binding Charm 6-Step GitHub Pages Guide">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
             <div>
-              <p class="coord-label">Cloud Deployment Protocol</p>
-              <h2 id="guide-heading" class="section-serif">The Binding Charm: 5-Step GitHub Pages Guide</h2>
+              <div class="coord-label">Cloud Deployment Protocol</div>
+              <h2 class="section-title">The Binding Charm: <em>GitHub Pages Guide</em></h2>
             </div>
-            <span class="badge badge-sky">GitHub + .zip Bundle</span>
+            <span class="badge badge-green">GitHub Pages + Rules</span>
           </div>
+
+          <p class="muted-copy" style="margin-bottom: var(--space-md);">
+            Follow the 6-step Binding Charm below to deploy your Stage 2 offline HTML game live to the web via GitHub Pages.
+          </p>
 
           <div class="steps-list" id="deployment-steps-container">
-
             <!-- Step 1 -->
             <article class="step-card" id="step-card-1">
               <div class="step-head">
@@ -1168,7 +871,6 @@
                   <span class="step-num">Step 01</span>
                   <h3 class="step-heading">Create a Public Repository</h3>
                 </div>
-                <button type="button" class="btn-ghost" onclick="toggleGuideStep(1)" id="step-btn-1">Mark Done</button>
               </div>
               <ul class="step-bullets">
                 <li>Navigate to <span class="code-chip">github.com</span> and click <strong>New Repository</strong>.</li>
@@ -1176,9 +878,6 @@
                 <li>Set visibility to <strong>Public</strong> (required for free GitHub Pages hosting).</li>
                 <li>Check <strong>Add a README file</strong> and click <strong>Create repository</strong>.</li>
               </ul>
-              <div class="step-actions">
-                <button type="button" class="btn-ghost" onclick="copyTextSnippet('merlin-game', this)">Copy “merlin-game”</button>
-              </div>
             </article>
 
             <!-- Step 2 -->
@@ -1188,18 +887,13 @@
                   <span class="step-num">Step 02</span>
                   <h3 class="step-heading">Upload Your Vanilla HTML Artifact</h3>
                 </div>
-                <button type="button" class="btn-ghost" onclick="toggleGuideStep(2)" id="step-btn-2">Mark Done</button>
               </div>
               <ul class="step-bullets">
                 <li>Inside your repository, click <strong>Add file &gt; Upload files</strong>.</li>
                 <li>Select your Stage 2 standalone HTML game file exported from Gemini Canvas.</li>
                 <li><strong>CRITICAL NAMING:</strong> Rename your file to <span class="code-chip">index.html</span> so GitHub Pages serves it automatically as the root web application.</li>
-                <li>Type commit message <span class="code-chip">Deploy Merlin Game Stage 3</span> and click <strong>Commit changes</strong>.</li>
+                <li>Type commit message <span class="code-chip">Rename game to index.html</span> and click <strong>Commit changes</strong>.</li>
               </ul>
-              <div class="step-actions">
-                <button type="button" class="btn-ghost" onclick="copyTextSnippet('index.html', this)">Copy “index.html”</button>
-                <button type="button" class="btn-ghost" onclick="copyTextSnippet('Deploy Merlin Game Stage 3', this)">Copy Commit Message</button>
-              </div>
             </article>
 
             <!-- Step 3 -->
@@ -1209,7 +903,6 @@
                   <span class="step-num">Step 03</span>
                   <h3 class="step-heading">Activate the Binding Charm (GitHub Pages)</h3>
                 </div>
-                <button type="button" class="btn-ghost" onclick="toggleGuideStep(3)" id="step-btn-3">Mark Done</button>
               </div>
               <ul class="step-bullets">
                 <li>Open repository <strong>Settings &gt; Pages</strong> in the left navigation sidebar.</li>
@@ -1226,13 +919,26 @@
                   <span class="step-num">Step 04</span>
                   <h3 class="step-heading">Verify Live Deployment &amp; Multi-Device Play</h3>
                 </div>
-                <button type="button" class="btn-ghost" onclick="toggleGuideStep(4)" id="step-btn-4">Mark Done</button>
               </div>
               <ul class="step-bullets">
                 <li>Wait 30–60 seconds, then refresh the <strong>Pages</strong> tab until the green live banner appears.</li>
-                <li>Confirm your live address: <span class="code-chip" id="step4-url-chip">[username].github.io/merlin-game/</span>.</li>
-                <li>Open the live URL on a teammate’s smartphone or secondary Chromebook to test dice rolls, 12 challenge cards, and responsive layout.</li>
+                <li>Enter your GitHub username below to confirm your live address: <span class="code-chip" id="step4-url-chip">https://[username].github.io/merlin-game/</span>.</li>
+                <li>Copy your live URL and open it on a teammate’s smartphone or secondary Chromebook to test dice rolls, challenge cards, and responsive layout.</li>
               </ul>
+              <div class="inline-row" style="margin-top: var(--space-xs);">
+                <div class="field-group field-grow">
+                  <label class="field-label" for="gh-user-input">GitHub Username</label>
+                  <input id="gh-user-input" class="input-control mono-input" type="text" placeholder="e.g. prof-mcgonagall" oninput="updateRepoField('ghUser', this.value)">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="copyLiveUrl()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Live URL
+                </button>
+              </div>
+              <div id="url-copy-feedback" class="feedback-msg hidden" role="status" aria-live="polite"></div>
             </article>
 
             <!-- Step 5 -->
@@ -1240,697 +946,260 @@
               <div class="step-head">
                 <div class="step-title-wrap">
                   <span class="step-num">Step 05</span>
-                  <h3 class="step-heading">Bundle the Dual-Realm Classroom Package (.zip)</h3>
+                  <h3 class="step-heading">Share Copied Live URL</h3>
                 </div>
-                <button type="button" class="btn-ghost" onclick="toggleGuideStep(5)" id="step-btn-5">Mark Done</button>
               </div>
               <ul class="step-bullets">
-                <li>Pair your <strong>Stage 1 Analog Rulebook</strong> (12 Challenge Cards &amp; 2 D6 dice mechanics) with your standalone <span class="code-chip">index.html</span> and a shortcut/README pointing to your live GitHub Pages URL.</li>
-                <li>Compress all files together into a single downloadable <span class="code-chip">.zip</span> archive so your lesson runs both online and offline.</li>
+                <li>Open the shared showcase below and paste your copied live GitHub Pages URL and repository link so the class can play your bound game.</li>
               </ul>
-              <div class="step-actions">
-                <button type="button" class="btn-primary" onclick="downloadDualRealmManifest()">Download Dual-Realm README (.txt)</button>
+              <div class="step-actions" style="margin-top: var(--space-xs);">
+                <a href="https://padlet.com/redneckedtech/collection-of-bound-games-s025zfl1y7jkf9j59p34" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="text-decoration: none;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  Share Copied Live URL
+                </a>
               </div>
-              <div id="manifest-feedback" class="inline-msg is-info hidden" role="status"></div>
             </article>
 
+            <!-- Step 6 -->
+            <article class="step-card" id="step-card-6">
+              <div class="step-head">
+                <div class="step-title-wrap">
+                  <span class="step-num">Step 06</span>
+                  <h3 class="step-heading">Upload Your Rules Document</h3>
+                </div>
+              </div>
+              <ul class="step-bullets">
+                <li>Return to the main <strong>Code</strong> tab of your <span class="code-chip">merlin-game</span> repository and click <strong>Add file &gt; Upload files</strong>.</li>
+                <li>Upload your Stage 1 Teacher Game Document (named <span class="code-chip">rules</span>, e.g., <span class="code-chip">rules.txt</span>) directly into the same repository so your game rules and <span class="code-chip">index.html</span> live in one place.</li>
+                <li>Type commit message <span class="code-chip">Add rules document</span> and click <strong>Commit changes</strong>.</li>
+              </ul>
+            </article>
           </div>
-        </div>
+        </section>
+      </div>
 
-        <!-- Felix Felicis Emergency Nudge Drawer -->
-        <div>
-          <button type="button" class="btn-secondary" id="toggle-felix-btn" onclick="toggleFelixNudge()">
-            Open Felix Felicis (“Liquid Luck”) Rescue Nudge
+      <!-- RIGHT COLUMN: MARAUDER'S MAP CHECKLIST + TEACHER SIGN-OFF + CELEBRATION -->
+      <div class="workspace-col">
+        <!-- Marauder's Map 6-Phase Checklist -->
+        <section class="panel" aria-label="Marauder's Map Stage 3 Quest Checklist">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <div class="coord-label">Chamber Audit Trail</div>
+              <h2 class="section-title">The Marauder’s Map <em>Quest Checklist</em></h2>
+            </div>
+            <span id="checklist-badge" class="badge badge-green">0 / 6 Complete</span>
+          <div id="checklist-feedback" class="feedback-msg hidden" role="alert" style="margin-bottom: var(--space-sm);"></div>
+
+          <ul id="checklist-container" class="quest-list">
+            <!-- Rendered by JS -->
+          </ul>
+        </section>
+
+        <!-- Teacher Sign-Off & Tier Verification Activation -->
+        <section id="teacher-signoff-panel" class="panel" aria-label="Teacher Live Deployment Verification and Activation">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <div class="coord-label">Final Gate Activation</div>
+              <h2 class="section-title">Teacher <em>Verification Sign-Off</em></h2>
+            </div>
+            <span id="signoff-status-badge" class="badge">Awaiting Completion</span>
+          </div>
+
+          <p class="muted-copy" style="margin-bottom: var(--space-md); font-size: 0.9rem;">
+            Once every item on the Marauder’s Map Quest Checklist is checked off and your live GitHub Pages deployment has been verified across devices, activate the confirmation below.
+          </p>
+
+          <label class="quest-item" style="margin-bottom: var(--space-md); align-items: center;" onclick="handleSignoffRowClick(event)">
+            <input id="teacher-deploy-cb" class="quest-checkbox" type="checkbox" style="margin-top: 0;" onchange="onDeployCheckToggle(this.checked)">
+            <span class="quest-title" style="font-size: 0.9rem;">
+              I confirm our game is live on GitHub Pages, verified on a secondary device, and our rules document is uploaded to the same repository.
+            </span>
+          </label>
+
+          <button type="button" id="activate-verification-btn" class="btn btn-primary" style="width: 100%;" onclick="activateTierVerification()">
+            Activate Tier Verification &amp; Reveal Incantation
           </button>
-          <div id="felix-nudge-drawer" class="nudge-drawer hidden">
-            <p class="deck-brass">Chamber Stage 3 Accelerator Nudge</p>
-            <ul class="step-bullets" style="margin-top: var(--space-xs);">
-              <li><strong>File Naming Issue:</strong> In GitHub, your game file MUST be named <span class="code-chip">index.html</span>. Click the pencil icon in GitHub to rename and commit.</li>
-              <li><strong>Pages Not Activating?</strong> Go to <strong>Settings &gt; Pages</strong>. Under Source, select <strong>Deploy from a branch</strong>, choose <span class="code-chip">main</span> and <span class="code-chip">/ (root)</span>, and click <strong>Save</strong>.</li>
-              <li><strong>Live URL Format:</strong> <span class="code-chip">[username].github.io/[repo-name]/</span> (allow 30–60s after saving).</li>
-              <li><strong>Chamber Gate 3 Code:</strong> Enter <span class="code-chip">CHARMS</span> or <span class="code-chip">GITHUB</span> in the verification lock.</li>
-            </ul>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- RIGHT COLUMN: Marauder's Map 6-Phase Quest Checklist & Chamber Gate 3 Lock -->
-      <div class="stack-col">
-
-        <!-- Marauder's Map Quest Checklist -->
-        <section class="panel" aria-labelledby="quest-heading">
-          <div class="section-header">
-            <div>
-              <p class="coord-label">Field Audit Trail</p>
-              <h2 id="quest-heading" class="section-serif">The Marauder’s Map: Stage 3 Quest Checklist</h2>
-            </div>
-            <span id="checklist-badge" class="badge badge-sky">0 / 6</span>
-          </div>
-
-          <p class="epigraph" style="margin-bottom: var(--space-md);">
-            “I solemnly swear that I am up to no good (and dedicated to resilient classroom pedagogy).”
-          </p>
-
-          <div class="quest-list" id="quest-checklist">
-            <!-- Populated cleanly via HTML & bound in JS -->
-            <label class="quest-item" id="quest-row-0" for="quest-cb-0">
-              <input class="quest-checkbox" type="checkbox" id="quest-cb-0" onchange="toggleQuestItem(0, this.checked)">
-              <div class="quest-body">
-                <div class="quest-top">
-                  <span class="quest-title">1. Public Repository (GitHub Anchor)</span>
-                  <span class="badge badge-sky" id="quest-tag-0">Repo created</span>
-                </div>
-                <p class="quest-desc">Table Scribe navigates to github.com and creates a new Public repository named <span class="code-chip">merlin-game</span> with “Add a README file” checked.</p>
-              </div>
-            </label>
-
-            <label class="quest-item" id="quest-row-1" for="quest-cb-1">
-              <input class="quest-checkbox" type="checkbox" id="quest-cb-1" onchange="toggleQuestItem(1, this.checked)">
-              <div class="quest-body">
-                <div class="quest-top">
-                  <span class="quest-title">2. File Upload (Naming Convention)</span>
-                  <span class="badge badge-sky" id="quest-tag-1">index.html uploaded</span>
-                </div>
-                <p class="quest-desc">Upload your Stage 2 standalone <span class="code-chip">game.html</span> file and rename it to <span class="code-chip">index.html</span> so it functions as the root web app.</p>
-              </div>
-            </label>
-
-            <label class="quest-item" id="quest-row-2" for="quest-cb-2">
-              <input class="quest-checkbox" type="checkbox" id="quest-cb-2" onchange="toggleQuestItem(2, this.checked)">
-              <div class="quest-body">
-                <div class="quest-top">
-                  <span class="quest-title">3. Binding Charm (GitHub Pages)</span>
-                  <span class="badge badge-sky" id="quest-tag-2">Pages activated</span>
-                </div>
-                <p class="quest-desc">In Settings &gt; Pages, select “Deploy from a branch”, choose <span class="code-chip">main</span> and <span class="code-chip">/ (root)</span>, and click Save.</p>
-              </div>
-            </label>
-
-            <label class="quest-item" id="quest-row-3" for="quest-cb-3">
-              <input class="quest-checkbox" type="checkbox" id="quest-cb-3" onchange="toggleQuestItem(3, this.checked)">
-              <div class="quest-body">
-                <div class="quest-top">
-                  <span class="quest-title">4. Live URL Playtest (Multi-Device Check)</span>
-                  <span class="badge badge-sky" id="quest-tag-3">Mobile verified</span>
-                </div>
-                <p class="quest-desc">Wait 60s for build, open your live URL on a teammate’s smartphone or secondary device, and verify game playability.</p>
-              </div>
-            </label>
-
-            <label class="quest-item" id="quest-row-4" for="quest-cb-4">
-              <input class="quest-checkbox" type="checkbox" id="quest-cb-4" onchange="toggleQuestItem(4, this.checked)">
-              <div class="quest-body">
-                <div class="quest-top">
-                  <span class="quest-title">5. Dual-Realm Bundle (Classroom Packaging)</span>
-                  <span class="badge badge-sky" id="quest-tag-4">Dual-realm bundled</span>
-                </div>
-                <p class="quest-desc">Combine your Stage 1 Analog Rulebook and live GitHub Pages URL shortcut/README into a single downloadable <span class="code-chip">.zip</span> archive.</p>
-              </div>
-            </label>
-
-            <label class="quest-item" id="quest-row-5" for="quest-cb-5">
-              <input class="quest-checkbox" type="checkbox" id="quest-cb-5" onchange="toggleQuestItem(5, this.checked)">
-              <div class="quest-body">
-                <div class="quest-top">
-                  <span class="quest-title">6. Chamber Gate 3 Lock (Cipher Submission)</span>
-                  <span class="badge badge-sky" id="quest-tag-5">Lock cracked</span>
-                </div>
-                <p class="quest-desc">Enter the final verification cipher below to claim your Green Ribbon and enter the Order of Merlin, First Class.</p>
-              </div>
-            </label>
-          </div>
+          <div id="signoff-feedback" class="feedback-msg" role="alert"></div>
         </section>
 
-        <!-- Chamber Gate 3 Verification Lock -->
-        <section id="gate-lock-panel" class="panel lock-panel" aria-labelledby="lock-heading">
-          <div class="section-header">
-            <div>
-              <p class="coord-label">Final Chamber Seal</p>
-              <h2 id="lock-heading" class="section-serif">Chamber Gate 3: Verification Lock</h2>
+        <!-- Gate Conquered Celebration & Tier Verification Incantation -->
+        <section id="gate-conquered-panel" class="celebration-panel hidden" aria-label="Tier Verification Incantation Revealed">
+          <div class="ribbon-award-row">
+            <div class="green-ribbon-seal" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
             </div>
-            <span id="lock-badge" class="badge badge-brass">Locked</span>
-          </div>
-
-          <p style="margin-top:0; color:var(--on-surface-variant);">
-            Once your game is live on GitHub Pages and bundled with your analog directions, speak the Binding Charm cipher to unseal Gate 3 and claim the <strong>Green Ribbon</strong>.
-          </p>
-
-          <form id="gate-lock-form" onsubmit="return handleGate3Verify(event)" novalidate>
-            <div class="input-row">
-              <div class="field-group">
-                <label class="field-label" for="gate3-cipher-input">Verification Cipher (Case-Insensitive)</label>
-                <input
-                  id="gate3-cipher-input"
-                  class="mono-input"
-                  type="text"
-                  autocomplete="off"
-                  placeholder="e.g. CHARMS or GITHUB"
-                >
+            <div style="flex: 1 1 14rem;">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+                <span class="badge badge-mint">Tier Verified</span>
+                <span class="badge badge-green">Green Ribbon · First Class</span>
               </div>
-              <button type="submit" id="gate3-submit-btn" class="btn-primary">Unseal Gate 3</button>
+              <h3 class="section-title">Order of Merlin: <em>First Class Unlocked!</em></h3>
             </div>
-          </form>
-
-          <div id="gate3-feedback" class="inline-msg hidden" style="margin-top: var(--space-md);" role="status" aria-live="polite"></div>
-
-          <p class="cipher-clues" style="margin-top: var(--space-md);">
-            <strong>Chamber Clues:</strong> Primary anchors (<span class="code-chip">CHARMS</span>, <span class="code-chip">GITHUB</span>, <span class="code-chip">PAGES</span>, <span class="code-chip">GREEN</span>) • Compound Stack (<span class="code-chip">12D6HTMLGIT</span>) • Numeric (<span class="code-chip">3063</span>) • Facilitator Override (<span class="code-chip">MERLIN</span> / <span class="code-chip">ALOHOMORA</span>).
-          </p>
-        </section>
-
-        <!-- Stage 3 Scoring & Cup Reference -->
-        <section class="panel" aria-labelledby="scoring-heading">
-          <div class="section-header">
-            <div>
-              <p class="coord-label">Ministry Scorekeeper Ledger</p>
-              <h2 id="scoring-heading" class="section-serif">Stage 3 Point Allocation</h2>
-            </div>
-            <span class="badge badge-brass">The Order of Merlin Cup</span>
           </div>
-          <table class="score-table">
-            <thead>
-              <tr>
-                <th>Trial Milestone</th>
-                <th style="text-align:right;">House Points</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Stage 3 Finale Gate Completion (Green Ribbon)</td>
-                <td class="num">+35 pts</td>
-              </tr>
-              <tr>
-                <td>Stage 3 Speed Honors (1st / 2nd / 3rd House)</td>
-                <td class="num">+15 / +10 / +5</td>
-              </tr>
-              <tr>
-                <td>Keeper’s Bonus Trial #3 (Early Finisher Synthesis)</td>
-                <td class="num">+15 pts</td>
-              </tr>
-              <tr>
-                <td>Pedagogical Insight / Collaboration Debrief</td>
-                <td class="num">+5 to +10</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
 
+          <div class="panel-low" style="text-align: center; border-color: color-mix(in srgb, var(--primary) 55%, transparent);">
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Official Stage 3 Tier Verification Incantation</div>
+            <div style="font-family: var(--font-label); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem); font-weight: 700; letter-spacing: 0.16em; color: var(--primary);" id="conquered-cipher-label">CHARMS</div>
+            <div class="muted-copy" style="font-size: 0.85rem; margin: var(--space-xs) auto 0;">
+              Enter and verify this incantation on the Chamber Hub page and display your <strong>Green Ribbon</strong> upon your House Table Tent!
+            </div>
+          </div>
+        </section>
       </div>
     </div>
+  </main>
 
-    <!-- GATE CONQUERED CELEBRATION & KEEPER'S BONUS TRIAL #3 -->
-    <section id="gate-conquered-section" class="panel-conquered card-wrapper hidden reveal-anim" aria-labelledby="conquered-heading">
-      <div class="crest-row">
-        <svg class="crest-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="20" y="34" width="24" height="24" rx="2" fill="var(--green-ribbon-mid)" stroke="var(--green-ribbon)" stroke-width="1.8" />
-          <path d="M26 58V40H38V58L32 53L26 58Z" fill="var(--green-ribbon)" />
-          <circle cx="32" cy="24" r="16" fill="var(--green-ribbon-deep)" stroke="var(--primary)" stroke-width="2" />
-          <path d="M32 13L35.2 20.2L43 21L37.2 26.2L38.8 34L32 29.8L25.2 34L26.8 26.2L21 21L28.8 20.2L32 13Z" fill="var(--primary)" />
-        </svg>
-        <div>
-          <p class="badge badge-green" style="margin-bottom: var(--space-xs);">Chamber Gate 3 Conquered</p>
-          <h2 id="conquered-heading" class="title-serif">
-            Order of Merlin: <em>First Class</em>
-          </h2>
-        </div>
-      </div>
+  <footer class="footer-colophon">
+    <span>The Merlin Trials · Chamber Stage 3: Charms (Order of Merlin, First Class)</span>
+    <button type="button" id="reset-all-btn" class="btn btn-secondary btn-compact" onclick="handleResetTerminal(this)">Reset Stage 3 Progress</button>
+  </footer>
 
-      <p style="margin: var(--space-md) 0 0; max-width: 72ch; color: var(--on-surface);">
-        Congratulations, Wizards! Your Binding Charm is complete. Display your physical <strong>Green Ribbon</strong> upon your House Table Tent and prepare for the Order of Merlin Cup Ceremony (0:50–0:55).
-      </p>
-
-      <div class="celebration-grid">
-
-        <!-- Official Induction Record -->
-        <div class="certificate-box">
-          <div class="telemetry-top">
-            <span class="coord-label" style="color: var(--green-ribbon);">Official First Class Induction</span>
-            <span id="cert-cipher-tag" class="badge badge-green">CHARMS</span>
-          </div>
-          <h3 class="section-serif" id="cert-house-title">House of Merlin</h3>
-          <div class="cert-meta-grid">
-            <div>
-              <div class="cert-item-label">Table &amp; Scribe</div>
-              <div class="cert-item-val" id="cert-scribe-val">Unassigned</div>
-            </div>
-            <div>
-              <div class="cert-item-label">Clock Remaining</div>
-              <div class="cert-item-val" id="cert-time-val">10:00</div>
-            </div>
-            <div>
-              <div class="cert-item-label">Game Artifact</div>
-              <div class="cert-item-val" id="cert-game-val">Merlin Trial Game</div>
-            </div>
-            <div>
-              <div class="cert-item-label">Live Deployment</div>
-              <div class="cert-item-val" id="cert-url-val">[username].github.io/merlin-game/</div>
-            </div>
-          </div>
-          <div>
-            <div class="cert-item-label">Inducted Wizards</div>
-            <div id="cert-members-val" style="color: var(--on-surface-variant); margin-top: var(--space-xs);">All House Educators</div>
-          </div>
-          <div class="step-actions" style="margin-top: var(--space-sm);">
-            <button type="button" class="btn-emerald" onclick="downloadInductionRecord()">Download Induction Record (.txt)</button>
-          </div>
-          <div id="cert-feedback" class="inline-msg is-success hidden" role="status"></div>
-        </div>
-
-        <!-- Keeper's Bonus Trial #3 (Early Finisher Side Quest +15 pts) -->
-        <div class="certificate-box" style="border-color: var(--brass-border);">
-          <div class="telemetry-top">
-            <span class="deck-brass">Early Finisher Side Quest • +15 House Points</span>
-            <span class="badge badge-brass">Bonus Trial #3</span>
-          </div>
-          <h3 class="section-serif">Keeper’s Bonus Trial #3: Dissemination Plan</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
-            Finished before the 10:00 timer expired? Record 2 strategies to distribute and sustain this dual-realm game in your school or district, then wave down the Headmaster for +15 Bonus Points!
-          </p>
-          <div class="field-group">
-            <label class="field-label" for="bonus-lms-input">1. Integration into District LMS or School Portal (Google Sites / Canvas / Classroom)</label>
-            <textarea
-              id="bonus-lms-input"
-              placeholder="Describe how teachers or students will access both the live URL and offline pack in your LMS..."
-              oninput="updateBonusField('bonusLms', this.value)"
-            ></textarea>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="bonus-codesign-input">2. Student Co-Design or Iteration Plan (How students will remix the code)</label>
-            <textarea
-              id="bonus-codesign-input"
-              placeholder="Describe how students can customize challenge cards, rules, or HTML theme..."
-              oninput="updateBonusField('bonusCodesign', this.value)"
-            ></textarea>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <footer style="border-top: var(--hairline); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
-      <span>Source Basis: The Merlin Trials Stage 3 Charms Facilitator Guide, Marauder’s Map Quest Checklist, GitHub Deployment Template, &amp; Official Scorekeeper Ledger.</span>
-      <span class="coord-label">Zero-Dependency Offline Terminal</span>
-    </footer>
-
-  </div>
-
-  <api-shim></api-shim>
   <script>
-    const ENTRY_PASSWORDS = new Set([
-      `2D6HTML`,
-      `2062`,
-      `TRANSFIGURE`,
-      `CHARMS`,
-      `MERLIN`,
-      `ALOHOMORA`,
-      `LUMOS`,
-      `FIRSTCLASS`
-    ]);
+    const TIER_VERIFICATION_CODE = `CHARMS`;
+    const DEFAULT_SECONDS = 600;
 
-    const GATE3_CIPHERS = new Set([
-      `CHARMS`,
-      `GITHUB`,
-      `PAGES`,
-      `GREEN`,
-      `12D6HTMLGIT`,
-      `3063`,
-      `MERLIN`,
-      `ALOHOMORA`
-    ]);
+    const QUEST_PHASES = [
+      {
+        id: `phase1`,
+        title: `1. Public Repository (GitHub Anchor)`,
+        statusTag: `Repo Created`,
+        desc: `Table Scribe navigates to github.com and creates a new Public repository named merlin-game with “Add a README file” checked.`
+      },
+      {
+        id: `phase2`,
+        title: `2. File Upload (Naming Convention)`,
+        statusTag: `index.html Uploaded`,
+        desc: `Upload your Stage 2 standalone HTML game file and rename it to index.html so GitHub Pages serves it as the root web application.`
+      },
+      {
+        id: `phase3`,
+        title: `3. Binding Charm (GitHub Pages)`,
+        statusTag: `Pages Activated`,
+        desc: `In Settings > Pages, select “Deploy from a branch”, choose main and / (root), and click Save.`
+      },
+      {
+        id: `phase4`,
+        title: `4. Live URL Playtest (Multi-Device Check)`,
+        statusTag: `Mobile Verified`,
+        desc: `Enter your GitHub username in Step 04, copy your live URL, and open it on a teammate’s smartphone or secondary device to verify playability.`
+      },
+      {
+        id: `phase5`,
+        title: `5. Class Showcase Submission (Live Link Shared)`,
+        statusTag: `Link Shared`,
+        desc: `Click the Share Copied Live URL button in Step 05 and paste your live GitHub Pages game link and repository link.`
+      },
+      {
+        id: `phase6`,
+        title: `6. Repository Rules Upload (Unified Storage)`,
+        statusTag: `Rules Uploaded`,
+        desc: `Upload your Teacher Game Document (named rules) into the same GitHub repository so your rules and index.html are stored together.`
+      }
+    ];
 
-    const INITIAL_SECONDS = 600;
-
-    let appState = {
-      unlocked: false,
-      timerSeconds: INITIAL_SECONDS,
-      timerRunning: false,
-      house: ``,
-      tableNum: ``,
-      scribe: ``,
+    const appState = {
       gameTitle: ``,
       ghUser: ``,
       ghRepo: `merlin-game`,
-      members: ``,
-      guideSteps: [false, false, false, false, false],
-      questItems: [false, false, false, false, false, false],
-      gateConquered: false,
-      conqueredCipher: ``,
-      conqueredAtSeconds: null,
-      bonusLms: ``,
-      bonusCodesign: ``
+      liveUrlCopied: false,
+      guideSteps: [false, false, false, false, false, false],
+      checklist: {
+        phase1: false,
+        phase2: false,
+        phase3: false,
+        phase4: false,
+        phase5: false,
+        phase6: false
+      },
+      deployConfirmed: false,
+      gate3Conquered: false,
+      unlockedCode: TIER_VERIFICATION_CODE,
+      timerDuration: DEFAULT_SECONDS,
+      timerSeconds: DEFAULT_SECONDS,
+      timerRunning: false,
+      soundEnabled: false
     };
 
     let timerIntervalId = null;
+    let lastAlertMilestone = null;
 
-    function cloneDefaultState() {
-      return {
-        unlocked: false,
-        timerSeconds: INITIAL_SECONDS,
-        timerRunning: false,
-        house: ``,
-        tableNum: ``,
-        scribe: ``,
-        gameTitle: ``,
-        ghUser: ``,
-        ghRepo: `merlin-game`,
-        members: ``,
-        guideSteps: [false, false, false, false, false],
-        questItems: [false, false, false, false, false, false],
-        gateConquered: false,
-        conqueredCipher: ``,
-        conqueredAtSeconds: null,
-        bonusLms: ``,
-        bonusCodesign: ``
-      };
+    function byId(id) {
+      return document.getElementById(id);
     }
 
     async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe no-op if host rejects transient write
+        }
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.gameTitle === `string`) appState.gameTitle = saved.gameTitle;
+      if (typeof saved.ghUser === `string`) appState.ghUser = saved.ghUser;
+      if (typeof saved.ghRepo === `string` && saved.ghRepo.trim()) appState.ghRepo = saved.ghRepo;
+      if (typeof saved.liveUrlCopied === `boolean`) appState.liveUrlCopied = saved.liveUrlCopied;
+      if (Array.isArray(saved.guideSteps) && saved.guideSteps.length === 6) {
+        appState.guideSteps = saved.guideSteps.map(Boolean);
+      }
+      if (saved.checklist && typeof saved.checklist === `object`) {
+        for (let i = 1; i <= 6; i += 1) {
+          const key = `phase${i}`;
+          if (typeof saved.checklist[key] === `boolean`) {
+            appState.checklist[key] = saved.checklist[key];
+          }
+        }
+      }
+      if (typeof saved.deployConfirmed === `boolean`) appState.deployConfirmed = saved.deployConfirmed;
+      if (typeof saved.gate3Conquered === `boolean`) appState.gate3Conquered = saved.gate3Conquered;
+      if (typeof saved.timerDuration === `number` && saved.timerDuration >= 60) {
+        appState.timerDuration = saved.timerDuration;
+      }
+      if (typeof saved.timerSeconds === `number` && saved.timerSeconds >= 0) {
+        appState.timerSeconds = saved.timerSeconds;
+      }
+      if (typeof saved.soundEnabled === `boolean`) appState.soundEnabled = saved.soundEnabled;
+    }
+
+    /* AUDIO CHIME */
+    function playChime(freq, durationSec) {
+      if (!appState.soundEnabled) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          await window.notebookAppApi.setAppState({
-            unlocked: Boolean(appState.unlocked),
-            timerSeconds: Number(appState.timerSeconds),
-            timerRunning: false,
-            house: String(appState.house || ``),
-            tableNum: String(appState.tableNum || ``),
-            scribe: String(appState.scribe || ``),
-            gameTitle: String(appState.gameTitle || ``),
-            ghUser: String(appState.ghUser || ``),
-            ghRepo: String(appState.ghRepo || `merlin-game`),
-            members: String(appState.members || ``),
-            guideSteps: appState.guideSteps.slice(0, 5),
-            questItems: appState.questItems.slice(0, 6),
-            gateConquered: Boolean(appState.gateConquered),
-            conqueredCipher: String(appState.conqueredCipher || ``),
-            conqueredAtSeconds: appState.conqueredAtSeconds,
-            bonusLms: String(appState.bonusLms || ``),
-            bonusCodesign: String(appState.bonusCodesign || ``)
-          });
-        }
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `sine`;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationSec);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + durationSec);
       } catch (err) {
-        // Silent fail if running purely standalone offline without host shim
+        // Audio blocked or unavailable
       }
     }
 
-    function normalizeCode(val) {
-      return String(val || ``).trim().toUpperCase().replace(/\s+/g, ``);
-    }
-
-    function formatClock(totalSeconds) {
-      const clamped = Math.max(0, Math.floor(totalSeconds));
-      const mins = Math.floor(clamped / 60);
-      const secs = clamped % 60;
-      return `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
-    }
-
-    function computeLiveAddress() {
-      const user = (appState.ghUser || ``).trim() || `[username]`;
-      const repo = (appState.ghRepo || ``).trim() || `merlin-game`;
-      return `${user}.github.io/${repo}/`;
-    }
-
-    function showMessage(elId, text, typeClass) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.textContent = text;
-      el.className = `inline-msg ${typeClass}`;
-    }
-
-    function hideMessage(elId) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.classList.add(`hidden`);
-    }
-
-    function renderAll() {
-      const gateView = document.getElementById(`entry-gate-view`);
-      const termView = document.getElementById(`terminal-view`);
-      if (gateView && termView) {
-        if (appState.unlocked) {
-          gateView.classList.add(`hidden`);
-          termView.classList.remove(`hidden`);
-        } else {
-          gateView.classList.remove(`hidden`);
-          termView.classList.add(`hidden`);
-        }
-      }
-
-      renderTimer();
-      renderRoster();
-      renderGuideSteps();
-      renderQuestChecklist();
-      renderGateStatus();
-    }
-
-    function renderTimer() {
-      const display = document.getElementById(`timer-display`);
-      const badge = document.getElementById(`timer-status-badge`);
-      const toggleBtn = document.getElementById(`timer-toggle-btn`);
-      const cueBox = document.getElementById(`pacing-cue-box`);
-
-      if (display) {
-        display.textContent = formatClock(appState.timerSeconds);
-        display.className = `timer-readout`;
-        if (appState.gateConquered) {
-          display.classList.add(`is-done`);
-        } else if (appState.timerSeconds <= 60) {
-          display.classList.add(`is-urgent`);
-        } else if (appState.timerSeconds <= 300) {
-          display.classList.add(`is-warning`);
-        }
-      }
-
-      if (badge) {
-        if (appState.timerSeconds === 0) {
-          badge.textContent = `Time Up • 00:00`;
-          badge.className = `badge badge-error`;
-        } else if (appState.timerRunning) {
-          badge.textContent = `Running`;
-          badge.className = `badge badge-green`;
-        } else if (appState.timerSeconds < INITIAL_SECONDS) {
-          badge.textContent = `Paused`;
-          badge.className = `badge badge-brass`;
-        } else {
-          badge.textContent = `Ready • 10:00`;
-          badge.className = `badge badge-brass`;
-        }
-      }
-
-      if (toggleBtn) {
-        if (appState.timerSeconds === 0) {
-          toggleBtn.textContent = `Clock Expired`;
-          toggleBtn.disabled = true;
-        } else {
-          toggleBtn.disabled = false;
-          toggleBtn.textContent = appState.timerRunning ? `Pause Clock` : (appState.timerSeconds < INITIAL_SECONDS ? `Resume Clock` : `Start 10:00 Clock`);
-        }
-      }
-
-      if (cueBox) {
-        const s = appState.timerSeconds;
-        if (s === 0) {
-          cueBox.innerHTML = `<strong>0:50 Cup Ceremony:</strong> Time elapsed! Verify Gate 3 with <span class="code-chip">CHARMS</span> or <span class="code-chip">MERLIN</span> so 100% of Houses earn First Class.`;
-        } else if (s <= 60) {
-          cueBox.innerHTML = `<strong>60s Soft Gate Release:</strong> Final minute! Verify code <span class="code-chip">CHARMS</span> or <span class="code-chip">GITHUB</span> in Gate 3.`;
-        } else if (s <= 180) {
-          cueBox.innerHTML = `<strong>3:00 Liquid Luck Drop:</strong> Stalled on GitHub Pages? Open the Felix Felicis Nudge below for <span class="code-chip">index.html</span> &amp; <span class="code-chip">main / (root)</span> tips.`;
-        } else if (s <= 300) {
-          cueBox.innerHTML = `<strong>5:00 Professor’s Guidance:</strong> Ensure your file is named <span class="code-chip">index.html</span> in the root repo and select <em>Deploy from a branch</em>.`;
-        } else {
-          cueBox.innerHTML = `<strong>Launch Window:</strong> Confirm all Scribes open <span class="code-chip">github.com</span> and create public repo <span class="code-chip">merlin-game</span>.`;
-        }
-      }
-    }
-
-    function renderRoster() {
-      const pills = document.querySelectorAll(`.house-pill`);
-      pills.forEach(function (pill) {
-        const isSelected = pill.getAttribute(`data-house`) === appState.house;
-        pill.setAttribute(`aria-pressed`, isSelected ? `true` : `false`);
-      });
-
-      const houseBadge = document.getElementById(`selected-house-badge`);
-      if (houseBadge) {
-        houseBadge.textContent = appState.house ? `House ${appState.house}` : `No House Selected`;
-        houseBadge.className = appState.house ? `badge badge-green` : `badge badge-brass`;
-      }
-
-      const map = [
-        [`table-num-input`, appState.tableNum],
-        [`scribe-input`, appState.scribe],
-        [`game-title-input`, appState.gameTitle],
-        [`gh-user-input`, appState.ghUser],
-        [`gh-repo-input`, appState.ghRepo],
-        [`members-input`, appState.members],
-        [`bonus-lms-input`, appState.bonusLms],
-        [`bonus-codesign-input`, appState.bonusCodesign]
-      ];
-      map.forEach(function (pair) {
-        const el = document.getElementById(pair[0]);
-        if (el && el.value !== (pair[1] || ``)) {
-          el.value = pair[1] || ``;
-        }
-      });
-
-      const liveUrl = computeLiveAddress();
-      const urlPreview = document.getElementById(`live-url-preview`);
-      if (urlPreview) urlPreview.textContent = liveUrl;
-
-      const step4UrlChip = document.getElementById(`step4-url-chip`);
-      if (step4UrlChip) step4UrlChip.textContent = liveUrl;
-
-      const step1RepoChip = document.getElementById(`step1-repo-chip`);
-      if (step1RepoChip) step1RepoChip.textContent = (appState.ghRepo || ``).trim() || `merlin-game`;
-    }
-
-    function renderGuideSteps() {
-      for (let i = 1; i <= 5; i++) {
-        const done = Boolean(appState.guideSteps[i - 1]);
-        const card = document.getElementById(`step-card-${i}`);
-        const btn = document.getElementById(`step-btn-${i}`);
-        if (card) {
-          if (done) card.classList.add(`is-complete`);
-          else card.classList.remove(`is-complete`);
-        }
-        if (btn) {
-          btn.textContent = done ? `Completed ✓` : `Mark Done`;
-        }
-      }
-    }
-
-    function renderQuestChecklist() {
-      let count = 0;
-      for (let i = 0; i < 6; i++) {
-        const checked = Boolean(appState.questItems[i]);
-        if (checked) count++;
-        const cb = document.getElementById(`quest-cb-${i}`);
-        const row = document.getElementById(`quest-row-${i}`);
-        const tag = document.getElementById(`quest-tag-${i}`);
-        if (cb) cb.checked = checked;
-        if (row) {
-          if (checked) row.classList.add(`is-checked`);
-          else row.classList.remove(`is-checked`);
-        }
-        if (tag) {
-          tag.className = checked ? `badge badge-green` : `badge badge-sky`;
-        }
-      }
-
-      const pct = Math.round((count / 6) * 100);
-      const countEl = document.getElementById(`quest-count-readout`);
-      const pctEl = document.getElementById(`quest-pct-badge`);
-      const barEl = document.getElementById(`quest-progress-bar`);
-      const badgeEl = document.getElementById(`checklist-badge`);
-
-      if (countEl) countEl.textContent = `${count} / 6 Complete`;
-      if (pctEl) pctEl.textContent = `${pct}%`;
-      if (barEl) barEl.style.width = `${pct}%`;
-      if (badgeEl) {
-        badgeEl.textContent = `${count} / 6`;
-        badgeEl.className = count === 6 ? `badge badge-green` : `badge badge-sky`;
-      }
-    }
-
-    function renderGateStatus() {
-      const statusBadge = document.getElementById(`gate-status-badge`);
-      const statusReadout = document.getElementById(`gate-status-readout`);
-      const lockPanel = document.getElementById(`gate-lock-panel`);
-      const lockBadge = document.getElementById(`lock-badge`);
-      const conqueredSec = document.getElementById(`gate-conquered-section`);
-      const cipherInput = document.getElementById(`gate3-cipher-input`);
-      const submitBtn = document.getElementById(`gate3-submit-btn`);
-
-      if (appState.gateConquered) {
-        if (statusBadge) {
-          statusBadge.textContent = `First Class`;
-          statusBadge.className = `badge badge-green`;
-        }
-        if (statusReadout) statusReadout.textContent = `Conquered (${appState.conqueredCipher || `CHARMS`})`;
-        if (lockPanel) lockPanel.classList.add(`is-unlocked`);
-        if (lockBadge) {
-          lockBadge.textContent = `Unsealed • Green Ribbon`;
-          lockBadge.className = `badge badge-green`;
-        }
-        if (cipherInput && appState.conqueredCipher) cipherInput.value = appState.conqueredCipher;
-        if (submitBtn) submitBtn.textContent = `Gate Unsealed ✓`;
-        if (conqueredSec) conqueredSec.classList.remove(`hidden`);
-
-        // Populate certificate fields
-        const certHouse = document.getElementById(`cert-house-title`);
-        const certScribe = document.getElementById(`cert-scribe-val`);
-        const certTime = document.getElementById(`cert-time-val`);
-        const certGame = document.getElementById(`cert-game-val`);
-        const certUrl = document.getElementById(`cert-url-val`);
-        const certMembers = document.getElementById(`cert-members-val`);
-        const certCipher = document.getElementById(`cert-cipher-tag`);
-
-        if (certHouse) certHouse.textContent = appState.house ? `House ${appState.house}` : `House of Merlin`;
-        if (certScribe) {
-          const tbl = (appState.tableNum || ``).trim();
-          const scr = (appState.scribe || ``).trim();
-          certScribe.textContent = [tbl, scr].filter(Boolean).join(` • `) || `Table Scribe`;
-        }
-        if (certTime) {
-          const sec = appState.conqueredAtSeconds !== null ? appState.conqueredAtSeconds : appState.timerSeconds;
-          certTime.textContent = `${formatClock(sec)} remaining`;
-        }
-        if (certGame) certGame.textContent = (appState.gameTitle || ``).trim() || `Standalone Dual-Realm Game`;
-        if (certUrl) certUrl.textContent = computeLiveAddress();
-        if (certMembers) certMembers.textContent = (appState.members || ``).trim() || `All Participating House Wizards`;
-        if (certCipher) certCipher.textContent = appState.conqueredCipher || `CHARMS`;
-      } else {
-        if (statusBadge) {
-          statusBadge.textContent = `Sealed`;
-          statusBadge.className = `badge badge-brass`;
-        }
-        if (statusReadout) statusReadout.textContent = `Awaiting Cipher`;
-        if (lockPanel) lockPanel.classList.remove(`is-unlocked`);
-        if (lockBadge) {
-          lockBadge.textContent = `Locked`;
-          lockBadge.className = `badge badge-brass`;
-        }
-        if (submitBtn) submitBtn.textContent = `Unseal Gate 3`;
-        if (conqueredSec) conqueredSec.classList.add(`hidden`);
-      }
-    }
-
-    // Hoisted Event Handlers
-    function handleEntryUnlock(event) {
-      if (event) event.preventDefault();
-      const input = document.getElementById(`entry-password-input`);
-      if (!input) return false;
-      const code = normalizeCode(input.value);
-      if (!code) {
-        showMessage(`entry-feedback`, `Please enter your Stage 2 completion cipher (e.g., 2D6HTML) or Chamber pass (CHARMS).`, `is-error`);
-        return false;
-      }
-      if (ENTRY_PASSWORDS.has(code)) {
-        hideMessage(`entry-feedback`);
-        appState.unlocked = true;
-        input.value = ``;
-        renderAll();
-        persistState();
-      } else {
-        showMessage(`entry-feedback`, `Cipher “${code}” did not unseal the Chamber. Check your Stage 2 key (2D6HTML) or ask the Headmaster for the Stage 3 pass (CHARMS).`, `is-error`);
-      }
-      return false;
-    }
-
-    function toggleEntryHint() {
-      const box = document.getElementById(`entry-hint-box`);
-      const btn = document.getElementById(`toggle-entry-hint-btn`);
-      if (!box || !btn) return;
-      const isHidden = box.classList.toggle(`hidden`);
-      btn.textContent = isHidden ? `Show Entry Cipher Hint` : `Hide Entry Cipher Hint`;
-    }
-
-    function lockEntryGate() {
-      stopTimerInterval();
-      appState.timerRunning = false;
-      appState.unlocked = false;
-      renderAll();
-      persistState();
+    /* TIMER LOGIC */
+    function formatTime(sec) {
+      const clamped = Math.max(0, Math.floor(sec));
+      const m = Math.floor(clamped / 60);
+      const s = clamped % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
     }
 
     function stopTimerInterval() {
@@ -1940,308 +1209,588 @@
       }
     }
 
-    function toggleTimer() {
-      if (appState.timerSeconds <= 0) return;
-      if (appState.timerRunning) {
-        stopTimerInterval();
-        appState.timerRunning = false;
-        renderTimer();
-        persistState();
-      } else {
-        appState.timerRunning = true;
-        renderTimer();
-        stopTimerInterval();
-        timerIntervalId = setInterval(function () {
-          if (appState.timerSeconds > 0) {
-            appState.timerSeconds -= 1;
-            renderTimer();
-            if (appState.timerSeconds % 10 === 0 || appState.timerSeconds === 0) {
-              persistState();
-            }
-          }
-          if (appState.timerSeconds <= 0) {
-            stopTimerInterval();
-            appState.timerRunning = false;
-            renderTimer();
+    function startTimerInterval() {
+      stopTimerInterval();
+      timerIntervalId = setInterval(function () {
+        if (appState.timerSeconds > 0) {
+          appState.timerSeconds -= 1;
+          checkTimerMilestones(appState.timerSeconds);
+          renderTimerUI();
+          if (appState.timerSeconds % 5 === 0 || appState.timerSeconds === 0) {
             persistState();
           }
-        }, 1000);
+        } else {
+          appState.timerRunning = false;
+          stopTimerInterval();
+          renderTimerUI();
+          persistState();
+        }
+      }, 1000);
+    }
+
+    function checkTimerMilestones(sec) {
+      if (sec === 300 && lastAlertMilestone !== 300) {
+        lastAlertMilestone = 300;
+        playChime(523.25, 0.45);
+      } else if (sec === 180 && lastAlertMilestone !== 180) {
+        lastAlertMilestone = 180;
+        playChime(587.33, 0.45);
+      } else if (sec === 60 && lastAlertMilestone !== 60) {
+        lastAlertMilestone = 60;
+        playChime(659.25, 0.55);
+      } else if (sec === 0 && lastAlertMilestone !== 0) {
+        lastAlertMilestone = 0;
+        playChime(783.99, 0.75);
       }
+    }
+
+    function toggleTimer() {
+      const targetDuration = appState.timerDuration || DEFAULT_SECONDS;
+      if (appState.timerSeconds <= 0) {
+        appState.timerSeconds = targetDuration;
+      }
+      appState.timerRunning = !appState.timerRunning;
+      if (appState.timerRunning) {
+        startTimerInterval();
+      } else {
+        stopTimerInterval();
+      }
+      renderTimerUI();
+      persistState();
     }
 
     function resetTimer() {
       stopTimerInterval();
       appState.timerRunning = false;
-      appState.timerSeconds = INITIAL_SECONDS;
-      renderTimer();
+      appState.timerSeconds = appState.timerDuration || DEFAULT_SECONDS;
+      lastAlertMilestone = null;
+      renderTimerUI();
       persistState();
     }
 
-    function selectHouse(houseName) {
-      appState.house = houseName;
-      renderRoster();
-      renderGateStatus();
+    function applyCustomTimer() {
+      const input = byId(`timer-custom-mins`);
+      if (!input) return;
+      let mins = parseInt(input.value, 10);
+      if (isNaN(mins) || mins < 1) mins = 1;
+      if (mins > 120) mins = 120;
+      input.value = String(mins);
+
+      stopTimerInterval();
+      appState.timerRunning = false;
+      appState.timerDuration = mins * 60;
+      appState.timerSeconds = appState.timerDuration;
+      lastAlertMilestone = null;
+      renderTimerUI();
       persistState();
     }
 
-    function updateRosterField(fieldKey, value) {
-      appState[fieldKey] = value;
-      renderRoster();
-      if (appState.gateConquered) renderGateStatus();
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      const btn = byId(`sound-toggle-btn`);
+      if (btn) btn.textContent = appState.soundEnabled ? `Chime: On` : `Chime: Off`;
+      if (appState.soundEnabled) playChime(523.25, 0.25);
       persistState();
     }
 
-    function updateBonusField(fieldKey, value) {
-      appState[fieldKey] = value;
-      persistState();
-    }
+    function renderTimerUI() {
+      const display = byId(`timer-display`);
+      const toggleBtn = byId(`timer-toggle-btn`);
+      const badge = byId(`timer-status-badge`);
+      const soundBtn = byId(`sound-toggle-btn`);
+      const capLabel = byId(`timer-cap-label`);
+      const customMinsInput = byId(`timer-custom-mins`);
+      if (!display || !toggleBtn || !badge) return;
 
-    function toggleGuideStep(stepNum) {
-      const idx = stepNum - 1;
-      if (idx < 0 || idx > 4) return;
-      appState.guideSteps[idx] = !appState.guideSteps[idx];
-      // Sync corresponding Marauder's Map milestone 0..4
-      appState.questItems[idx] = appState.guideSteps[idx];
-      renderGuideSteps();
-      renderQuestChecklist();
-      persistState();
-    }
+      const totalCap = appState.timerDuration || DEFAULT_SECONDS;
+      const formattedCap = formatTime(totalCap);
+      const sec = appState.timerSeconds;
 
-    function toggleQuestItem(idx, checked) {
-      if (idx < 0 || idx > 5) return;
-      appState.questItems[idx] = Boolean(checked);
-      if (idx < 5) {
-        appState.guideSteps[idx] = Boolean(checked);
-        renderGuideSteps();
+      if (capLabel) capLabel.textContent = `Chamber Clock · ${formattedCap} Cap`;
+      if (customMinsInput && document.activeElement !== customMinsInput) {
+        customMinsInput.value = String(Math.max(1, Math.round(totalCap / 60)));
       }
-      renderQuestChecklist();
+
+      display.textContent = formatTime(sec);
+      display.classList.remove(`timer-warn`, `timer-urgent`, `timer-done`);
+      badge.className = `badge`;
+
+      if (soundBtn) {
+        soundBtn.textContent = appState.soundEnabled ? `Chime: On` : `Chime: Off`;
+      }
+
+      if (appState.gate3Conquered) {
+        display.classList.add(`timer-done`);
+        badge.classList.add(`badge-mint`);
+        badge.textContent = `Tier Verified`;
+      } else if (sec === 0) {
+        display.classList.add(`timer-urgent`);
+        badge.classList.add(`badge-error`);
+        badge.textContent = `Timer Expired`;
+      } else if (sec <= 60) {
+        display.classList.add(`timer-urgent`);
+        badge.classList.add(`badge-error`);
+        badge.textContent = `Final Minute (≤60s)`;
+      } else if (sec <= 180) {
+        display.classList.add(`timer-warn`);
+        badge.classList.add(`badge-brass`);
+        badge.textContent = `Device & Rules Cue (≤3m)`;
+      } else if (sec <= 300) {
+        display.classList.add(`timer-warn`);
+        badge.classList.add(`badge-brass`);
+        badge.textContent = `Guidance Cue (≤5m)`;
+      } else if (appState.timerRunning) {
+        badge.classList.add(`badge-green`);
+        badge.textContent = `Trial Active`;
+      } else {
+        badge.textContent = `Standby`;
+      }
+
+      if (appState.timerRunning) {
+        toggleBtn.textContent = `Pause`;
+      } else if (sec === 0) {
+        toggleBtn.textContent = `Restart ${formattedCap}`;
+      } else if (sec < totalCap) {
+        toggleBtn.textContent = `Resume`;
+      } else {
+        toggleBtn.textContent = `Start ${formattedCap}`;
+      }
+
+      updatePacingLadder(sec);
+    }
+
+    function updatePacingLadder(sec) {
+      const steps = [byId(`pace-step-0`), byId(`pace-step-1`), byId(`pace-step-2`), byId(`pace-step-3`)];
+      let activeIdx = 0;
+      if (sec <= 60) activeIdx = 3;
+      else if (sec <= 180) activeIdx = 2;
+      else if (sec <= 300) activeIdx = 1;
+      else activeIdx = 0;
+
+      steps.forEach(function (el, idx) {
+        if (!el) return;
+        el.classList.remove(`active`, `passed`);
+        if (idx === activeIdx) el.classList.add(`active`);
+        else if (idx < activeIdx) el.classList.add(`passed`);
+      });
+    }
+
+    /* REPOSITORY & LIVE URL CONTROLS */
+    function computeLiveUrl() {
+      const user = (appState.ghUser || ``).trim() || `[username]`;
+      const repo = (appState.ghRepo || ``).trim() || `merlin-game`;
+      return `https://${user}.github.io/${repo}/`;
+    }
+
+    function updateRepoField(fieldKey, value) {
+      if (fieldKey === `ghUser` && appState.ghUser !== value) {
+        appState.liveUrlCopied = false;
+      }
+      appState[fieldKey] = value;
+      renderRepoUI();
+      renderChecklist();
+      renderGate3State();
       persistState();
     }
 
-    function toggleFelixNudge() {
-      const drawer = document.getElementById(`felix-nudge-drawer`);
-      const btn = document.getElementById(`toggle-felix-btn`);
-      if (!drawer || !btn) return;
-      const isHidden = drawer.classList.toggle(`hidden`);
-      btn.textContent = isHidden ? `Open Felix Felicis (“Liquid Luck”) Rescue Nudge` : `Hide Felix Felicis Rescue Nudge`;
+    function isLiveUrlVerified() {
+      return Boolean((appState.ghUser || ``).trim()) && Boolean(appState.liveUrlCopied);
     }
 
-    function scrollToGateLock() {
-      const panel = document.getElementById(`gate-lock-panel`);
-      if (panel) {
-        panel.scrollIntoView({ behavior: `smooth`, block: `center` });
+    function showChecklistFeedback(text) {
+      const fb = byId(`checklist-feedback`);
+      if (!fb) return;
+      fb.textContent = text;
+      fb.className = `feedback-msg feedback-error`;
+    }
+
+    function hideChecklistFeedback() {
+      const fb = byId(`checklist-feedback`);
+      if (!fb) return;
+      fb.textContent = ``;
+      fb.className = `feedback-msg hidden`;
+    }
+
+    function renderRepoUI() {
+      const userInput = byId(`gh-user-input`);
+      const urlChip = byId(`step4-url-chip`);
+      const repoChip = byId(`step1-repo-chip`);
+
+      if (userInput && document.activeElement !== userInput) {
+        userInput.value = appState.ghUser || ``;
       }
-      const input = document.getElementById(`gate3-cipher-input`);
-      if (input) input.focus();
+      if (urlChip) {
+        urlChip.textContent = computeLiveUrl();
+      }
+      if (repoChip) {
+        repoChip.textContent = (appState.ghRepo || ``).trim() || `merlin-game`;
+      }
     }
 
-    function copyTextSnippet(text, btnEl) {
+    function showUrlFeedback(text, isError) {
+      const fb = byId(`url-copy-feedback`);
+      if (!fb) return;
+      fb.textContent = text;
+      fb.className = isError ? `feedback-msg feedback-error` : `feedback-msg feedback-success`;
+    }
+
+    function copyTextSafely(text, onDone) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
         navigator.clipboard.writeText(text).then(function () {
-          flashButtonLabel(btnEl, `Copied!`);
+          onDone(true);
         }).catch(function () {
-          flashButtonLabel(btnEl, `Ready to copy`);
+          fallbackCopy(text, onDone);
         });
       } else {
-        flashButtonLabel(btnEl, `Copy: ${text}`);
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.setAttribute(`readonly`, ``);
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand(`copy`);
+        document.body.removeChild(ta);
+        onDone(ok);
+      } catch (e) {
+        onDone(false);
       }
     }
 
     function copyLiveUrl() {
-      const urlText = computeLiveAddress();
-      const btn = document.getElementById(`copy-url-btn`);
-      copyTextSnippet(urlText, btn);
-    }
-
-    function flashButtonLabel(btnEl, tempText) {
-      if (!btnEl) return;
-      const orig = btnEl.dataset.origLabel || btnEl.textContent;
-      btnEl.dataset.origLabel = orig;
-      btnEl.textContent = tempText;
-      setTimeout(function () {
-        btnEl.textContent = orig;
-      }, 1500);
-    }
-
-    function handleGate3Verify(event) {
-      if (event) event.preventDefault();
-      const input = document.getElementById(`gate3-cipher-input`);
-      if (!input) return false;
-
-      const code = normalizeCode(input.value);
-      if (!code) {
-        showMessage(`gate3-feedback`, `Enter a Gate 3 cipher such as CHARMS, GITHUB, PAGES, GREEN, 12D6HTMLGIT, or 3063.`, `is-error`);
-        return false;
-      }
-
-      if (GATE3_CIPHERS.has(code)) {
-        appState.gateConquered = true;
-        appState.conqueredCipher = code;
-        if (appState.conqueredAtSeconds === null) {
-          appState.conqueredAtSeconds = appState.timerSeconds;
-        }
-        // Automatically check milestone 6 (index 5)
-        appState.questItems[5] = true;
-        stopTimerInterval();
-        appState.timerRunning = false;
-
-        showMessage(`gate3-feedback`, `Chamber Gate 3 Conquered with cipher ${code}! Order of Merlin: First Class (Green Ribbon) unlocked.`, `is-success`);
-        renderAll();
-        persistState();
-
-        const conqueredSec = document.getElementById(`gate-conquered-section`);
-        if (conqueredSec) {
-          setTimeout(function () {
-            conqueredSec.scrollIntoView({ behavior: `smooth`, block: `start` });
-          }, 120);
-        }
-      } else {
-        showMessage(`gate3-feedback`, `Cipher “${code}” failed to unseal Gate 3. Verify your GitHub Pages deployment is live and try CHARMS, GITHUB, PAGES, GREEN, 12D6HTMLGIT, or 3063.`, `is-error`);
-      }
-      return false;
-    }
-
-    function triggerDownloadText(filename, content, feedbackId) {
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: content,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
-          filename: filename
-        });
-      } else {
-        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
-        const blobUrl = URL.createObjectURL(blob);
-        const link = document.createElement(`a`);
-        link.href = blobUrl;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(blobUrl);
-      }
-      if (feedbackId) {
-        showMessage(feedbackId, `Downloaded ${filename}. Include it inside your Dual-Realm .zip classroom package.`, `is-success`);
-      }
-    }
-
-    function downloadDualRealmManifest() {
-      const house = appState.house || `Unassigned House`;
-      const table = (appState.tableNum || ``).trim() || `Table #`;
-      const title = (appState.gameTitle || ``).trim() || `Merlin Trials Classroom Game`;
-      const liveAddr = computeLiveAddress();
-      const repo = (appState.ghRepo || ``).trim() || `merlin-game`;
-      const content = [
-        `================================================================`,
-        `THE MERLIN TRIALS • DUAL-REALM CLASSROOM RELEASE PACKAGE`,
-        `Chamber Stage 3: Charms (Order of Merlin, First Class)`,
-        `================================================================`,
-        `Game Title:       ${title}`,
-        `House & Table:    ${house} (${table})`,
-        `Designated Scribe:${(appState.scribe || ``).trim() || `Educator Team`}`,
-        `Wizard Team:      ${(appState.members || ``).trim() || `Table Wizards`}`,
-        ``,
-        `--- DIGITAL REALM (GITHUB PAGES CLOUD DEPLOYMENT) ---`,
-        `Live Web Address: ${liveAddr}`,
-        `Repository Name:  ${repo}`,
-        `Root Entry File:  index.html (Standalone Zero-Dependency HTML5)`,
-        ``,
-        `--- ANALOG REALM (OFFLINE SAFEGUARD) ---`,
-        `Physical Kit:     2 Six-Sided Dice (D6), 12 Handwritten Challenge Cards,`,
-        `                  Sticky Notes Track/Tokens, & Stage 1 Rulebook.`,
-        `Offline Usage:    Open index.html directly in any browser if Wi-Fi is down,`,
-        `                  or play purely unplugged with your 12 cards and 2 D6 dice.`,
-        `================================================================`
-      ].join(`\n`);
-
-      triggerDownloadText(`Merlin_Dual_Realm_README.txt`, content, `manifest-feedback`);
-    }
-
-    function downloadInductionRecord() {
-      const house = appState.house || `House of Merlin`;
-      const table = (appState.tableNum || ``).trim() || `Table #`;
-      const sec = appState.conqueredAtSeconds !== null ? appState.conqueredAtSeconds : appState.timerSeconds;
-      const content = [
-        `================================================================`,
-        `MINISTRY OF MAGIC • DEPARTMENT OF MAGICAL EDUCATION`,
-        `OFFICIAL INDUCTION: ORDER OF MERLIN, FIRST CLASS (GREEN RIBBON)`,
-        `================================================================`,
-        `House:            ${house}`,
-        `Table:            ${table}`,
-        `Designated Scribe:${(appState.scribe || ``).trim() || `Lead Scribe`}`,
-        `Inducted Wizards: ${(appState.members || ``).trim() || `All House Educators`}`,
-        `Game Title:       ${(appState.gameTitle || ``).trim() || `Standalone Dual-Realm Game`}`,
-        `Live GitHub URL:  ${computeLiveAddress()}`,
-        `Gate 3 Cipher:    ${appState.conqueredCipher || `CHARMS`}`,
-        `Clock Remaining:  ${formatClock(sec)}`,
-        ``,
-        `--- KEEPER'S BONUS TRIAL #3 DISSEMINATION PLAN (+15 PTS) ---`,
-        `1. District LMS / Portal Integration:`,
-        `   ${(appState.bonusLms || ``).trim() || `(Not yet recorded)`}`,
-        ``,
-        `2. Student Co-Design / Iteration Plan:`,
-        `   ${(appState.bonusCodesign || ``).trim() || `(Not yet recorded)`}`,
-        `================================================================`
-      ].join(`\n`);
-
-      triggerDownloadText(`Order_of_Merlin_First_Class_Record.txt`, content, `cert-feedback`);
-    }
-
-    function resetTerminalProgress(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Click again to reset`;
-        setTimeout(function () {
-          if (btn.dataset.armed === `true`) {
-            btn.dataset.armed = `false`;
-            btn.textContent = `Reset Progress`;
-          }
-        }, 3500);
+      const user = (appState.ghUser || ``).trim();
+      if (!user) {
+        showUrlFeedback(`Please enter your GitHub username first so your live URL can be generated.`, true);
+        const input = byId(`gh-user-input`);
+        if (input) input.focus();
         return;
       }
-      btn.dataset.armed = `false`;
-      btn.textContent = `Reset Progress`;
-      stopTimerInterval();
-      const keepUnlocked = appState.unlocked;
-      appState = cloneDefaultState();
-      appState.unlocked = keepUnlocked;
-      hideMessage(`gate3-feedback`);
-      hideMessage(`manifest-feedback`);
-      hideMessage(`cert-feedback`);
-      const cipherInput = document.getElementById(`gate3-cipher-input`);
-      if (cipherInput) cipherInput.value = ``;
-      renderAll();
+      const liveUrl = computeLiveUrl();
+      copyTextSafely(liveUrl, function (ok) {
+        appState.liveUrlCopied = true;
+        hideChecklistFeedback();
+        renderChecklist();
+        renderGate3State();
+        persistState();
+        if (ok) {
+          showUrlFeedback(`Copied ${liveUrl} — paste it into a phone/Chromebook browser and share it in Step 05!`, false);
+          playChime(659.25, 0.25);
+        } else {
+          showUrlFeedback(`URL ready (${liveUrl}) — paste it into a phone/Chromebook browser and share it in Step 05!`, false);
+        }
+      });
+    }
+
+    /* MARAUDER'S MAP 6-PHASE CHECKLIST */
+    function renderChecklist() {
+      const container = byId(`checklist-container`);
+      const badge = byId(`checklist-badge`);
+      const countReadout = byId(`quest-count-readout`);
+      const pctBadge = byId(`quest-pct-badge`);
+      const bar = byId(`quest-progress-bar`);
+      if (!container) return;
+
+      const urlReady = isLiveUrlVerified();
+      if (!urlReady && appState.checklist.phase4) {
+        appState.checklist.phase4 = false;
+      }
+
+      let doneCount = 0;
+      let html = ``;
+
+      for (let i = 0; i < QUEST_PHASES.length; i += 1) {
+        const p = QUEST_PHASES[i];
+        const isPhase4Locked = (p.id === `phase4` && !urlReady);
+        const checked = !isPhase4Locked && Boolean(appState.checklist[p.id]);
+        if (checked) doneCount += 1;
+
+        const statusLabel = checked
+          ? p.statusTag
+          : (isPhase4Locked ? `Requires Username + Copy URL` : `Pending`);
+
+        html += `
+          <li class="quest-item ${checked ? `done` : ``}" style="${isPhase4Locked ? `opacity: 0.72;` : ``}" onclick="toggleQuestItem('${p.id}', event)">
+            <input class="quest-checkbox" type="checkbox" ${checked ? `checked` : ``} ${isPhase4Locked ? `disabled` : ``} onchange="toggleQuestPhase('${p.id}', this.checked)">
+            <div class="quest-body">
+              <div class="quest-head">
+                <span class="quest-title">${p.title}</span>
+                <span class="quest-tag">${statusLabel}</span>
+              </div>
+              <span class="quest-desc">${p.desc}</span>
+            </div>
+          </li>
+        `;
+      }
+
+      container.innerHTML = html;
+      const total = QUEST_PHASES.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      if (badge) {
+        badge.textContent = `${doneCount} / ${total} Complete`;
+        badge.className = doneCount === total ? `badge badge-mint` : `badge badge-green`;
+      }
+      if (countReadout) {
+        countReadout.textContent = `${doneCount} of ${total} Phases`;
+      }
+      if (pctBadge) {
+        pctBadge.textContent = `${pct}%`;
+        pctBadge.className = doneCount === total ? `badge badge-mint` : `badge badge-green`;
+      }
+      if (bar) {
+        bar.style.width = `${pct}%`;
+        if (doneCount === total) bar.classList.add(`complete`);
+        else bar.classList.remove(`complete`);
+      }
+    }
+
+    function promptUrlRequirement(feedbackTarget) {
+      const msg = `Enter your GitHub username and click "Copy Live URL" in Step 04 before checking this box.`;
+      if (feedbackTarget === `signoff`) {
+        const fb = byId(`signoff-feedback`);
+        if (fb) {
+          fb.className = `feedback-msg feedback-error`;
+          fb.textContent = msg;
+        }
+      } else {
+        showChecklistFeedback(msg);
+      }
+      const userInput = byId(`gh-user-input`);
+      if (userInput) {
+        userInput.scrollIntoView({ behavior: `smooth`, block: `center` });
+        userInput.focus();
+      }
+    }
+
+    function toggleQuestItem(phaseId, evt) {
+      if (phaseId === `phase4` && !isLiveUrlVerified()) {
+        if (evt) evt.preventDefault();
+        promptUrlRequirement(`checklist`);
+        return;
+      }
+      if (evt && evt.target && evt.target.tagName === `INPUT`) return;
+      toggleQuestPhase(phaseId, !appState.checklist[phaseId]);
+    }
+
+    function toggleQuestPhase(phaseId, isChecked) {
+      if (phaseId === `phase4` && isChecked && !isLiveUrlVerified()) {
+        promptUrlRequirement(`checklist`);
+        renderChecklist();
+        return;
+      }
+      hideChecklistFeedback();
+      appState.checklist[phaseId] = Boolean(isChecked);
+      renderChecklist();
       persistState();
     }
 
-    async function initTerminal() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            appState = Object.assign(cloneDefaultState(), saved);
-            appState.timerRunning = false;
-            if (!Array.isArray(appState.guideSteps) || appState.guideSteps.length !== 5) {
-              appState.guideSteps = [false, false, false, false, false];
-            }
-            if (!Array.isArray(appState.questItems) || appState.questItems.length !== 6) {
-              appState.questItems = [false, false, false, false, false, false];
-            }
-          }
-        }
-      } catch (err) {
-        // Proceed with default state if shim unavailable
+    /* TEACHER SIGN-OFF & TIER VERIFICATION ACTIVATION */
+    function handleSignoffRowClick(evt) {
+      if (!isLiveUrlVerified()) {
+        if (evt) evt.preventDefault();
+        promptUrlRequirement(`signoff`);
+      }
+    }
+
+    function onDeployCheckToggle(isChecked) {
+      const deployCb = byId(`teacher-deploy-cb`);
+      if (isChecked && !isLiveUrlVerified()) {
+        if (deployCb) deployCb.checked = false;
+        appState.deployConfirmed = false;
+        promptUrlRequirement(`signoff`);
+        return;
+      }
+      appState.deployConfirmed = Boolean(isChecked);
+      persistState();
+    }
+
+    function activateTierVerification() {
+      const fb = byId(`signoff-feedback`);
+      if (!isLiveUrlVerified()) {
+        promptUrlRequirement(`signoff`);
+        return;
       }
 
-      renderAll();
+      const allChecklistDone = QUEST_PHASES.every(function (p) {
+        return Boolean(appState.checklist[p.id]);
+      });
+
+      if (!allChecklistDone) {
+        if (fb) {
+          fb.className = `feedback-msg feedback-error`;
+          fb.textContent = `Please check off all ${QUEST_PHASES.length} phases on the Marauder’s Map Quest Checklist before activating Tier Verification.`;
+        }
+        return;
+      }
+
+      if (!appState.deployConfirmed) {
+        if (fb) {
+          fb.className = `feedback-msg feedback-error`;
+          fb.textContent = `Please check the confirmation box above to verify that your game is live on GitHub Pages, verified on a secondary device, and your rules document is uploaded.`;
+        }
+        return;
+      }
+
+      if (fb) {
+        fb.className = `feedback-msg feedback-success`;
+        fb.textContent = `All requirements verified! Your Tier Verification Incantation is revealed below.`;
+      }
+
+      appState.gate3Conquered = true;
+      appState.unlockedCode = TIER_VERIFICATION_CODE;
+      stopTimerInterval();
+      appState.timerRunning = false;
+      playChime(783.99, 0.6);
+
+      renderGate3State();
+      renderTimerUI();
+      persistState();
+
+      const conqueredPanel = byId(`gate-conquered-panel`);
+      if (conqueredPanel && typeof conqueredPanel.scrollIntoView === `function`) {
+        conqueredPanel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function renderGate3State() {
+      const conqueredPanel = byId(`gate-conquered-panel`);
+      const topBadge = byId(`gate-status-badge`);
+      const signoffBadge = byId(`signoff-status-badge`);
+      const deployCb = byId(`teacher-deploy-cb`);
+      const activateBtn = byId(`activate-verification-btn`);
+      const topPoints = byId(`gate-points-readout`);
+      const topCopy = byId(`gate-summary-copy`);
+      const codeLabel = byId(`conquered-cipher-label`);
+
+      const urlReady = isLiveUrlVerified();
+      if (!urlReady && appState.deployConfirmed) {
+        appState.deployConfirmed = false;
+      }
+      if (deployCb) {
+        deployCb.disabled = !urlReady;
+        deployCb.checked = Boolean(appState.deployConfirmed);
+      }
+
+      if (appState.gate3Conquered) {
+        if (conqueredPanel) conqueredPanel.classList.remove(`hidden`);
+        if (topBadge) {
+          topBadge.className = `badge badge-mint`;
+          topBadge.textContent = `Tier Verified`;
+        }
+        if (signoffBadge) {
+          signoffBadge.className = `badge badge-mint`;
+          signoffBadge.textContent = `Verified · ${TIER_VERIFICATION_CODE}`;
+        }
+        if (activateBtn) {
+          activateBtn.textContent = `Tier Verification Activated`;
+        }
+        if (topPoints) topPoints.textContent = `+25 House Pts`;
+        if (topCopy) {
+          topCopy.textContent = `Order of Merlin, First Class (Green Ribbon) earned! Incantation: ${TIER_VERIFICATION_CODE}.`;
+        }
+        if (codeLabel) codeLabel.textContent = TIER_VERIFICATION_CODE;
+      } else {
+        if (conqueredPanel) conqueredPanel.classList.add(`hidden`);
+        if (topBadge) {
+          topBadge.className = `badge`;
+          topBadge.textContent = `In Progress`;
+        }
+        if (signoffBadge) {
+          signoffBadge.className = `badge`;
+          signoffBadge.textContent = `Awaiting Completion`;
+        }
+        if (activateBtn) {
+          activateBtn.textContent = `Activate Tier Verification & Reveal Incantation`;
+        }
+        if (topPoints) topPoints.textContent = `+0 / +25 Pts`;
+        if (topCopy) {
+          topCopy.textContent = `Complete all checklist phases, configure your live GitHub Pages target, and confirm multi-device verification to reveal your incantation.`;
+        }
+      }
+    }
+
+    function handleResetTerminal(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Stage 3 Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Stage 3 Progress`;
+      stopTimerInterval();
+      const resetDuration = appState.timerDuration || DEFAULT_SECONDS;
+      appState.timerSeconds = resetDuration;
+      appState.timerRunning = false;
+      appState.liveUrlCopied = false;
+      appState.guideSteps = [false, false, false, false, false, false];
+      appState.checklist = {
+        phase1: false,
+        phase2: false,
+        phase3: false,
+        phase4: false,
+        phase5: false,
+        phase6: false
+      };
+      appState.deployConfirmed = false;
+      appState.gate3Conquered = false;
+      appState.unlockedCode = TIER_VERIFICATION_CODE;
+      lastAlertMilestone = null;
+
+      hideChecklistFeedback();
+
+      const signoffFb = byId(`signoff-feedback`);
+      if (signoffFb) signoffFb.textContent = ``;
+
+      const urlFb = byId(`url-copy-feedback`);
+      if (urlFb) urlFb.classList.add(`hidden`);
+
+      syncAllUI();
+      persistState();
+    }
+
+    function syncAllUI() {
+      renderRepoUI();
+      renderChecklist();
+      renderTimerUI();
+      renderGate3State();
+    }
+
+    /* INITIALIZATION */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) mergeSavedState(saved);
+        } catch (err) {
+          // Proceed with fresh defaults
+        }
+      }
+
+      syncAllUI();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initTerminal);
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
