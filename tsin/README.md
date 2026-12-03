@@ -1,4 +1,4 @@
-# tetc26  
+# TETC26 Professional Development Sessions  
   
 This information is provided free to all teachers to use as they see fit.
 You may inspect, run, or download these files at your own risk.
