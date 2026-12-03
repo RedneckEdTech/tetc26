@@ -15,9 +15,11 @@
 **redneckedtech.github.io/tetc26/oom**  
 **index.html - Interactive escape room .html file for the Order of Merlin.**  
 Stage 1 - muggle_studies.html | Create a stand-alone activity or game using AI over a specific topic  
-- PRIVATE or Hogwarts  (DURSLEY or Cedric)  
+- PRIVATE or Hogwarts  (DURSLEY or Cedric)
+
 Stage 2 - tansfiguration.html | Create a digital activity or game from Stage 1
-- MINERVA or Beauxbatons  (TABBY or Fleur)  
+- MINERVA or Beauxbatons  (TABBY or Fleur)
+
 Stage 3 - charms.html | Host digital artifact and package both analog game rules and digital artifact
 - FEATHER or Durmstrang  (LEVIOSO or Viktor)  
   
