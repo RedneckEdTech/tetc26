@@ -1,6 +1,14 @@
 # tetc26
 
-## Order of Merlin
+## Order of Merlin  
+This information is provided free to all teachers to use as they see fit.
+You may inspect, run, or download these files at your own risk.
+To download this repository:  
+1. Go to the link below
+2. Click the green code button  
+3. Select download as .zip file  
+
+**https://github.com/RedneckEdTech/tetc26/oom**  
   
 1. Stage Clues (opens stage1.html, stage2.html, stage3.html in a new tab)  
 Stage 1 (Muggle Studies): PRIVATE or Hogwarts    
