@@ -7,7 +7,8 @@ To download this repository:
 2. Click the green code button  
 3. Select download as .zip file  
 
-**https://github.com/RedneckEdTech/tetc26/neo/tsin**  
+**https://github.com/RedneckEdTech/tetc26/tsin**  
+**https://redneckedtech.gothub.io/tetc26/tsin/411.pdf**  
   
 ## The Wild West of Teaching
 
