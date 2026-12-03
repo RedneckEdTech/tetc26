@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPERATION: OVERRIDE // NODE 02</title>
+    <style>
+        /* ==========================================================================
+           MATRIX TERMINAL THEME & GLOBAL STYLES
+           ========================================================================== */
+        :root {
+            --matrix-green: #00ff41;
+            --matrix-dim: #008f11;
+            --matrix-dark: #003b00;
+            --bg-black: #030604;
+            --panel-bg: rgba(4, 14, 7, 0.88);
+            --alert-red: #ff2a2a;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--matrix-green);
+            font-family: var(--font-mono);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.5;
+            text-shadow: 0 0 4px rgba(0, 255, 65, 0.45);
+        }
+
+        /* Background Matrix Digital Rain Canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.42;
+        }
+
+        /* CRT Scanline & Vignette Overlay */
+        .crt-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%),
+                radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.75) 100%);
+            background-size: 100% 3px, 100% 100%;
+        }
+
+        /* Main Terminal Container */
+        .terminal-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 20px 16px 56px;
+        }
+
+        /* ==========================================================================
+           HEADER & STATUS BAR
+           ========================================================================== */
+        .terminal-header {
+            border: 1px solid var(--matrix-green);
+            background: var(--panel-bg);
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 18px rgba(0, 255, 65, 0.2), inset 0 0 12px rgba(0, 255, 65, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .terminal-title h1 {
+            font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .terminal-subtitle {
+            font-size: 0.85rem;
+            color: #7cff9c;
+            margin-top: 4px;
+        }
+
+        .status-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border: 1px solid var(--matrix-dim);
+            background: rgba(0, 40, 0, 0.65);
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .badge.alert {
+            border-color: var(--alert-red);
+            color: #ff6b6b;
+            text-shadow: 0 0 5px rgba(255, 42, 42, 0.6);
+            animation: pulseAlert 2s infinite;
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* ==========================================================================
+           MAIN TWO-COLUMN WORKSPACE
+           ========================================================================== */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 920px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .terminal-panel {
+            border: 1px solid var(--matrix-dim);
+            background: var(--panel-bg);
+            border-radius: 6px;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.12);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .panel-header {
+            background: rgba(0, 59, 0, 0.65);
+            border-bottom: 1px solid var(--matrix-dim);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .panel-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-x: auto;
+        }
+
+        /* ==========================================================================
+           INTERCEPTED PACKET (N2F-1 CLUE)
+           ========================================================================== */
+        .packet-meta {
+            font-size: 0.82rem;
+            color: #9effb5;
+            border-bottom: 1px dashed var(--matrix-dim);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .packet-meta p {
+            margin-bottom: 3px;
+        }
+
+        .cipher-banner {
+            background: rgba(0, 255, 65, 0.08);
+            border: 1px solid var(--matrix-green);
+            padding: 8px 12px;
+            margin: 10px 0;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+        }
+
+        .directive-text {
+            font-size: 0.82rem;
+            color: #b5ffc6;
+            margin-bottom: 14px;
+            background: rgba(0, 20, 5, 0.6);
+            padding: 10px;
+            border-left: 3px solid var(--matrix-dim);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .code-intercept {
+            background: #010402;
+            border: 1px solid var(--matrix-dim);
+            border-radius: 4px;
+            padding: 14px;
+            font-size: 0.84rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            color: #d0ffdb;
+        }
+
+        .code-line {
+            display: block;
+            white-space: pre;
+        }
+
+        .err-highlight {
+            color: #00ff41;
+            background: rgba(0, 255, 65, 0.14);
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .packet-footer {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: var(--matrix-dim);
+            text-align: right;
+        }
+
+        /* ==========================================================================
+           ASCII CROSS-REFERENCE TABLE
+           ========================================================================== */
+        .ascii-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .ascii-search {
+            flex: 1;
+            min-width: 180px;
+            background: #020804;
+            border: 1px solid var(--matrix-dim);
+            color: var(--matrix-green);
+            font-family: var(--font-mono);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .ascii-search:focus {
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+        }
+
+        .filter-btn {
+            background: rgba(0, 45, 0, 0.7);
+            border: 1px solid var(--matrix-dim);
+            color: var(--matrix-green);
+            font-family: var(--font-mono);
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--matrix-green);
+            color: #000;
+            font-weight: bold;
+            text-shadow: none;
+        }
+
+        .ascii-scroll {
+            flex: 1;
+            min-height: 410px;
+            max-height: 100%;
+            overflow-y: auto;
+            border: 1px solid var(--matrix-dark);
+            border-radius: 4px;
+        }
+
+        @media (min-width: 921px) {
+            .ascii-panel {
+                position: relative;
+            }
+            .ascii-panel .panel-body {
+                position: absolute;
+                top: 41px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+            }
+            .ascii-scroll {
+                min-height: 0;
+            }
+        }
+
+        .ascii-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .ascii-scroll::-webkit-scrollbar-track {
+            background: #020804;
+        }
+        .ascii-scroll::-webkit-scrollbar-thumb {
+            background: var(--matrix-dim);
+            border-radius: 4px;
+        }
+
+        table.ascii-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        table.ascii-table th {
+            position: sticky;
+            top: 0;
+            background: #032609;
+            color: var(--matrix-green);
+            padding: 8px 6px;
+            border-bottom: 1px solid var(--matrix-green);
+            z-index: 2;
+        }
+
+        table.ascii-table td {
+            padding: 6px;
+            border-bottom: 1px solid rgba(0, 143, 17, 0.25);
+        }
+
+        table.ascii-table tr:hover {
+            background: rgba(0, 255, 65, 0.14);
+        }
+
+        .char-cell {
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(0, 255, 65, 0.08);
+        }
+
+        /* ==========================================================================
+           DECRYPTION KEY ENTRY & UNSCRAMBLE MODULE
+           ========================================================================== */
+        .decryption-deck {
+            border: 1px solid var(--matrix-green);
+            background: var(--panel-bg);
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 0 22px rgba(0, 255, 65, 0.2);
+            text-align: center;
+        }
+
+        .deck-header {
+            margin-bottom: 16px;
+        }
+
+        .deck-header h2 {
+            font-size: 1.15rem;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .deck-header p {
+            font-size: 0.85rem;
+            color: #8cffaa;
+        }
+
+        .slots-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .slot-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .key-slot {
+            width: 58px;
+            height: 68px;
+            background: #010603;
+            border: 2px solid var(--matrix-dim);
+            border-radius: 6px;
+            color: var(--matrix-green);
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+            box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .key-slot:focus {
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 14px rgba(0, 255, 65, 0.6), inset 0 0 10px rgba(0, 255, 65, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .slot-label {
+            font-size: 0.72rem;
+            color: var(--matrix-dim);
+            letter-spacing: 1px;
+        }
+
+        .select-char-btn {
+            background: rgba(0, 50, 12, 0.75);
+            border: 1px solid var(--matrix-dim);
+            color: #9effb5;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .select-char-btn:hover {
+            border-color: var(--matrix-green);
+            background: rgba(0, 255, 65, 0.2);
+            color: var(--matrix-green);
+        }
+
+        /* Unscramble Trial Row */
+        .unscramble-workspace {
+            margin: 20px auto 18px;
+            padding: 16px;
+            max-width: 680px;
+            background: rgba(0, 18, 5, 0.8);
+            border: 1px dashed var(--matrix-dim);
+            border-radius: 6px;
+        }
+
+        .workspace-label {
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            color: #8cffaa;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .trial-slots-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            min-height: 64px;
+        }
+
+        .trial-slot {
+            width: 54px;
+            height: 62px;
+            background: #020b05;
+            border: 2px dashed var(--matrix-dim);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: var(--matrix-green);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .trial-slot.filled {
+            border-style: solid;
+            border-color: var(--matrix-green);
+            background: rgba(0, 255, 65, 0.12);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.25);
+        }
+
+        .trial-slot.filled:hover {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+            background: rgba(255, 42, 42, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .trial-mini-actions {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .mini-btn {
+            background: transparent;
+            border: 1px solid var(--matrix-dim);
+            color: #9effb5;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--matrix-green);
+            color: var(--matrix-green);
+            background: rgba(0, 255, 65, 0.12);
+        }
+
+        .deck-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .cyber-btn {
+            background: rgba(0, 45, 0, 0.8);
+            border: 1px solid var(--matrix-green);
+            color: var(--matrix-green);
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 12px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.15);
+        }
+
+        .cyber-btn:hover {
+            background: var(--matrix-green);
+            color: #000;
+            text-shadow: none;
+            box-shadow: 0 0 18px rgba(0, 255, 65, 0.7);
+        }
+
+        .cyber-btn.secondary {
+            border-color: var(--matrix-dim);
+            color: #9effb5;
+        }
+
+        .cyber-btn.secondary:hover {
+            border-color: var(--matrix-green);
+            background: rgba(0, 255, 65, 0.2);
+            color: var(--matrix-green);
+        }
+
+        /* Feedback Message Box */
+        .status-console {
+            margin-top: 16px;
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .status-console.error {
+            background: rgba(255, 42, 42, 0.12);
+            border-color: var(--alert-red);
+            color: #ff6b6b;
+            text-shadow: 0 0 6px rgba(255, 42, 42, 0.5);
+        }
+
+        .status-console.success {
+            background: rgba(0, 255, 65, 0.18);
+            border-color: var(--matrix-green);
+            color: #ffffff;
+            text-shadow: 0 0 8px var(--matrix-green);
+        }
+
+        .shake {
+            animation: shakeAnim 0.35s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        /* ==========================================================================
+           SMALL BOTTOM-RIGHT RESET BUTTON
+           ========================================================================== */
+        .reset-corner-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+
+        .reset-page-btn {
+            background: rgba(2, 12, 5, 0.9);
+            border: 1px solid var(--matrix-dim);
+            color: #7cff9c;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: all 0.2s ease;
+        }
+
+        .reset-page-btn:hover {
+            opacity: 1;
+            border-color: var(--alert-red);
+            color: #ff6b6b;
+            box-shadow: 0 0 8px rgba(255, 42, 42, 0.35);
+        }
+
+        /* ==========================================================================
+           SUCCESS OVERLAY MODAL
+           ========================================================================== */
+        .override-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 5, 2, 0.92);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .override-modal.visible {
+            display: flex;
+        }
+
+        .modal-card {
+            max-width: 560px;
+            width: 100%;
+            border: 2px solid var(--matrix-green);
+            background: #020c05;
+            padding: 30px 24px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.45);
+        }
+
+        .modal-card h2 {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .modal-card p {
+            margin-bottom: 18px;
+            color: #a6ffbc;
+            font-size: 0.95rem;
+        }
+
+        .key-display {
+            font-size: 2rem;
+            letter-spacing: 8px;
+            font-weight: bold;
+            padding: 12px;
+            border: 1px dashed var(--matrix-green);
+            background: rgba(0, 255, 65, 0.1);
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Matrix Digital Rain Background -->
+    <canvas id="matrix-canvas"></canvas>
+    <div class="crt-overlay"></div>
+
+    <div class="terminal-wrapper">
+        <!-- TOP HEADER -->
+        <header class="terminal-header">
+            <div class="terminal-title">
+                <h1>OPERATION: OVERRIDE // NODE 02</h1>
+                <div class="terminal-subtitle">CHATTANOOGA REGIONAL NETWORK AUTHORITY // MAINFRAME TERMINAL</div>
+            </div>
+            <div class="status-badges">
+                <span class="badge">GATEWAY: ACTIVE</span>
+                <span class="badge">FIREWALL: LEGACY</span>
+                <span class="badge alert">ENCRYPTION INTERCEPTED</span>
+            </div>
+        </header>
+
+        <!-- MAIN WORKSPACE GRID -->
+        <main class="workspace-grid">
+            <!-- PANEL 1: INTERCEPTED PACKET N2F-1 -->
+            <section class="terminal-panel">
+                <div class="panel-header">
+                    <span>[INTERCEPTED PAYLOAD // PACKET N2F-1]</span>
+                    <span>BULLETIN 404-B</span>
+                </div>
+                <div class="panel-body">
+                    <div class="packet-meta">
+                        <p>&gt; CHATTANOOGA REGIONAL NETWORK AUTHORITY // IT SECURITY BULLETIN 404-B</p>
+                        <p>&gt; ENCRYPTION INTERCEPTED</p>
+                        <p>&gt; TRANSMISSION CORRUPTION: CONFIRMED..</p>
+                    </div>
+
+                    <div class="cipher-banner">
+                        BYPASS CIPHER: [ERROR INCLUSION]-02
+                    </div>
+
+                    <div class="directive-text">
+                        <strong>DISTRICT CENTRAL EDUCATION MAINFRAME // DIRECTIVE 409-B</strong><br>
+                        <strong>TO:</strong> ALL INSTRUCTIONAL PERSONNEL<br>
+                        <strong>SUBJECT:</strong> MANDATORY QUARANTINE OF LOCAL INTERACTIVE HTML FILES<br>
+                        <strong>IT AUDIT:</strong> Unauthorized Public Links, Incoming Network Keys -02 authorization<br><br>
+                        Effective immediately, all locally executed .html files are restricted to isolated desktop terminals. Public broadcasting via Open-Source Repo (GitHub Pages), The Google Array (Google Sites), or The Microsoft Node (SharePoint) is pending administrative clearance.
+                    </div>
+
+                    <div class="code-intercept" aria-label="Intercepted HTML Source">
+<span class="code-line">&lt;!DOCTYPE html&gt;</span>
+<span class="code-line">&lt;html lang="en"&gt;</span>
+<span class="code-line">&lt;head&gt;</span>
+<span class="code-line">  &lt;style&gt;</span>
+<span class="code-line">    <span class="err-highlight">/* ERR_CODE_1 */</span> .grid-header { z-index: 73; }</span>
+<span class="code-line">    <span class="err-highlight">/* ERR_CODE_2 */</span> .uplink.btw { padding: 75px; }</span>
+<span class="code-line">    <span class="err-highlight">/* ERR_CODE_3 */</span> .mobile-view { columns: 76; }</span>
+<span class="code-line">  &lt;/style&gt;</span>
+<span class="code-line">&lt;/head&gt;</span>
+<span class="code-line"></span>
+<span class="code-line">&lt;body&gt;</span>
+<span class="code-line">  &lt;div id="gateway" data-node="78"&gt; <span class="err-highlight">&lt;!-- ERR_CODE_4 --&gt;</span></span>
+<span class="code-line">    &lt;button onclick="deploy(80)"&gt; <span class="err-highlight">&lt;!-- ERR_CODE_5 --&gt;</span></span>
+<span class="code-line">      BROADCAST TO GRID</span>
+<span class="code-line">    &lt;/button&gt;</span>
+<span class="code-line">    &lt;span class="port-ref"&gt;85&lt;/span&gt; <span class="err-highlight">&lt;!-- ERR_CODE_6 --&gt;</span></span>
+<span class="code-line">  &lt;/div&gt;</span>
+<span class="code-line">&lt;/body&gt;</span>
+<span class="code-line">&lt;/html&gt;</span>
+                    </div>
+
+                    <div class="packet-footer">
+                        Node 02 Manila Folder Packet - Page 1 of 8
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 2: ASCII CROSS-REFERENCE MATRIX -->
+            <section class="terminal-panel ascii-panel">
+                <div class="panel-header">
+                    <span>[SYSTEM REFERENCE // ASCII MATRIX]</span>
+                    <span>DEC / HEX / BIN</span>
+                </div>
+                <div class="panel-body">
+                    <div class="ascii-controls">
+                        <input type="text" id="ascii-search" class="ascii-search" placeholder="Filter Dec, Hex, Binary, or Char...">
+                        <button type="button" class="filter-btn active" data-filter="all">ALL (0-127)</button>
+                        <button type="button" class="filter-btn" data-filter="upper">A-Z (65-90)</button>
+                        <button type="button" class="filter-btn" data-filter="lower">a-z (97-122)</button>
+                        <button type="button" class="filter-btn" data-filter="num">0-9 (48-57)</button>
+                    </div>
+
+                    <div class="ascii-scroll">
+                        <table class="ascii-table">
+                            <thead>
+                                <tr>
+                                    <th>Character</th>
+                                    <th>Decimal</th>
+                                    <th>Hex</th>
+                                    <th>Binary</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ascii-tbody">
+                                <!-- Populated dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- BOTTOM DECRYPTION BUFFER & UNSCRAMBLE DECK -->
+        <section class="decryption-deck" aria-label="Decryption Key Input">
+            <div class="deck-header">
+                <h2>[DECRYPTION KEY BUFFER // UNSCRAMBLE MODULE]</h2>
+                <p>ENTER RECOVERED CHARACTERS INTO STORAGE SLOTS, THEN SELECT CHARACTERS BELOW TO TEST COMBINATIONS</p>
+            </div>
+
+            <!-- ROW 1: STORED RECOVERED CHARACTER PLACEHOLDERS -->
+            <div class="slots-container" id="slots-container">
+                <div class="slot-wrapper">
+                    <input type="text" maxlength="1" class="key-slot" data-index="0" aria-label="Stored Character 1" placeholder="_">
+                    <span class="slot-label">KEY-01</span>
+                    <button type="button" class="select-char-btn" data-slot="0" title="Send character to unscramble row">▼ SEND</button>
+                </div>
+                <div class="slot-wrapper">
+                    <input type="text" maxlength="1" class="key-slot" data-index="1" aria-label="Stored Character 2" placeholder="_">
+                    <span class="slot-label">KEY-02</span>
+                    <button type="button" class="select-char-btn" data-slot="1" title="Send character to unscramble row">▼ SEND</button>
+                </div>
+                <div class="slot-wrapper">
+                    <input type="text" maxlength="1" class="key-slot" data-index="2" aria-label="Stored Character 3" placeholder="_">
+                    <span class="slot-label">KEY-03</span>
+                    <button type="button" class="select-char-btn" data-slot="2" title="Send character to unscramble row">▼ SEND</button>
+                </div>
+                <div class="slot-wrapper">
+                    <input type="text" maxlength="1" class="key-slot" data-index="3" aria-label="Stored Character 4" placeholder="_">
+                    <span class="slot-label">KEY-04</span>
+                    <button type="button" class="select-char-btn" data-slot="3" title="Send character to unscramble row">▼ SEND</button>
+                </div>
+                <div class="slot-wrapper">
+                    <input type="text" maxlength="1" class="key-slot" data-index="4" aria-label="Stored Character 5" placeholder="_">
+                    <span class="slot-label">KEY-05</span>
+                    <button type="button" class="select-char-btn" data-slot="4" title="Send character to unscramble row">▼ SEND</button>
+                </div>
+                <div class="slot-wrapper">
+                    <input type="text" maxlength="1" class="key-slot" data-index="5" aria-label="Stored Character 6" placeholder="_">
+                    <span class="slot-label">KEY-06</span>
+                    <button type="button" class="select-char-btn" data-slot="5" title="Send character to unscramble row">▼ SEND</button>
+                </div>
+            </div>
+
+            <!-- ROW 2: UNSCRAMBLE COMBINATION WORKSPACE -->
+            <div class="unscramble-workspace">
+                <div class="workspace-label">
+                    <span>[COMBINATION TRIAL ROW // CLICK TILE TO REMOVE]</span>
+                    <span id="trial-count">0 / 6 PLACED</span>
+                </div>
+                <div class="trial-slots-row" id="trial-slots-row">
+                    <div class="trial-slot" data-trial-index="0" title="Click to remove character"></div>
+                    <div class="trial-slot" data-trial-index="1" title="Click to remove character"></div>
+                    <div class="trial-slot" data-trial-index="2" title="Click to remove character"></div>
+                    <div class="trial-slot" data-trial-index="3" title="Click to remove character"></div>
+                    <div class="trial-slot" data-trial-index="4" title="Click to remove character"></div>
+                    <div class="trial-slot" data-trial-index="5" title="Click to remove character"></div>
+                </div>
+                <div class="trial-mini-actions">
+                    <button type="button" class="mini-btn" id="clear-trial-btn">CLEAR TRIAL ROW</button>
+                </div>
+            </div>
+
+            <div class="deck-actions">
+                <button type="button" class="cyber-btn" id="verify-btn">EXECUTE OVERRIDE</button>
+                <button type="button" class="cyber-btn secondary" id="scramble-btn">SCRAMBLE STORAGE</button>
+                <button type="button" class="cyber-btn secondary" id="clear-btn">PURGE ALL</button>
+            </div>
+
+            <div class="status-console" id="status-console" role="status">
+                &gt; AWAITING UNSCRAMBLED 6-CHARACTER DECRYPTION KEY...
+            </div>
+        </section>
+
+        <!-- SMALL BOTTOM-RIGHT RESET PAGE OPTION -->
+        <div class="reset-corner-bar">
+            <button type="button" class="reset-page-btn" id="reset-page-btn" title="Reset entire terminal session">↻ RESET PAGE</button>
+        </div>
+    </div>
+
+    <!-- ACCESS GRANTED MODAL -->
+    <div class="override-modal" id="override-modal">
+        <div class="modal-card">
+            <h2>[ACCESS GRANTED // NODE 02 UNLOCKED]</h2>
+            <p>FIREWALL OVERRIDE CONFIRMED. DECRYPTION KEY VERIFIED:</p>
+            <div class="key-display" id="confirmed-key">UPLINK</div>
+            <p>TRANSMISSION CHANNEL RESTORED. STAND BY FOR FURTHER DIRECTIVES.</p>
+            <button type="button" class="cyber-btn" id="close-modal-btn">RETURN TO TERMINAL</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. MATRIX DIGITAL RAIN CANVAS ENGINE
+           ========================================================================== */
+        (function initMatrixRain() {
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const fontSize = 15;
+            let columns = 0;
+            let drops = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                columns = Math.floor(canvas.width / fontSize);
+                drops = Array(columns).fill(1).map(() => Math.floor(Math.random() * -40));
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function draw() {
+                ctx.fillStyle = 'rgba(3, 6, 4, 0.06)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#00ff41';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            setInterval(draw, 42);
+        })();
+
+        /* ==========================================================================
+           2. ASCII TABLE GENERATION & FILTERING (0 - 127)
+           ========================================================================== */
+        (function initAsciiTable() {
+            const controlNames = {
+                0: 'Null', 1: 'Start Heading', 2: 'Start Text', 3: 'End Text',
+                4: 'End Transmission', 5: 'Enquiry', 6: 'Acknowledge', 7: 'Bell',
+                8: 'Backspace', 9: 'Horizontal Tab', 10: 'Line Feed', 11: 'Vertical Tab',
+                12: 'Form Feed', 13: 'Carriage Return', 14: 'Shift Out', 15: 'Shift In',
+                16: 'Data Link Esc', 17: 'Dev Control 1', 18: 'Dev Control 2', 19: 'Dev Control 3',
+                20: 'Dev Control 4', 21: 'Neg Acknowledge', 22: 'Sync Idle', 23: 'End Transmission',
+                24: 'Cancel', 25: 'End of Medium', 26: 'Substitute', 27: 'Escape',
+                28: 'File Separator', 29: 'Group Separator', 30: 'Record Separator', 31: 'Unit Separator',
+                32: 'Space', 127: 'Delete'
+            };
+
+            const asciiData = [];
+            for (let dec = 0; dec <= 127; dec++) {
+                const charLabel = controlNames[dec] !== undefined ? controlNames[dec] : String.fromCharCode(dec);
+                const hex = dec.toString(16).toUpperCase();
+                const rawBin = dec.toString(2).padStart(7, '0');
+                const binFormatted = rawBin.slice(0, 3) + '_' + rawBin.slice(3);
+                asciiData.push({ dec, hex, bin: binFormatted, char: charLabel });
+            }
+
+            const tbody = document.getElementById('ascii-tbody');
+            const searchInput = document.getElementById('ascii-search');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            let currentCategory = 'all';
+
+            function renderTable() {
+                const query = searchInput.value.trim().toLowerCase();
+                tbody.innerHTML = '';
+
+                const filtered = asciiData.filter(item => {
+                    if (currentCategory === 'upper' && (item.dec < 65 || item.dec > 90)) return false;
+                    if (currentCategory === 'lower' && (item.dec < 97 || item.dec > 122)) return false;
+                    if (currentCategory === 'num' && (item.dec < 48 || item.dec > 57)) return false;
+
+                    if (!query) return true;
+                    return (
+                        item.dec.toString() === query ||
+                        item.dec.toString().includes(query) ||
+                        item.hex.toLowerCase().includes(query) ||
+                        item.bin.toLowerCase().includes(query) ||
+                        item.char.toLowerCase().includes(query)
+                    );
+                });
+
+                filtered.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="char-cell">${escapeHtml(item.char)}</td>
+                        <td>${item.dec}</td>
+                        <td>${item.hex}</td>
+                        <td>${item.bin}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/&/g, '&amp;')
+                          .replace(/</g, '&lt;')
+                          .replace(/>/g, '&gt;')
+                          .replace(/"/g, '&quot;');
+            }
+
+            searchInput.addEventListener('input', renderTable);
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.filter;
+                    renderTable();
+                });
+            });
+
+            renderTable();
+        })();
+
+        /* ==========================================================================
+           3. DECRYPTION KEY BUFFER, COMBINATION TRIAL ROW & VERIFICATION
+           ========================================================================== */
+        (function initDecryptionDeck() {
+            const slots = Array.from(document.querySelectorAll('.key-slot'));
+            const selectCharBtns = Array.from(document.querySelectorAll('.select-char-btn'));
+            const trialSlots = Array.from(document.querySelectorAll('.trial-slot'));
+            const trialCountEl = document.getElementById('trial-count');
+
+            const verifyBtn = document.getElementById('verify-btn');
+            const scrambleBtn = document.getElementById('scramble-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const clearTrialBtn = document.getElementById('clear-trial-btn');
+            const resetPageBtn = document.getElementById('reset-page-btn');
+
+            const statusConsole = document.getElementById('status-console');
+            const modal = document.getElementById('override-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const confirmedKeyEl = document.getElementById('confirmed-key');
+
+            // Target unscrambled decryption key: UPLINK
+            const TARGET_HASH = '55504c494e4b';
+
+            function toHexSignature(str) {
+                return str.split('').map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+            }
+
+            function setStatus(message, type = '') {
+                statusConsole.textContent = '> ' + message;
+                statusConsole.className = 'status-console' + (type ? ' ' + type : '');
+            }
+
+            function updateTrialCounter() {
+                const count = trialSlots.filter(t => t.textContent.trim().length === 1).length;
+                trialCountEl.textContent = `${count} / 6 PLACED`;
+            }
+
+            // Stored character input navigation
+            slots.forEach((slot, idx) => {
+                slot.addEventListener('input', (e) => {
+                    const clean = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                    e.target.value = clean;
+                    if (clean && idx < slots.length - 1) {
+                        slots[idx + 1].focus();
+                    }
+                });
+
+                slot.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !slot.value && idx > 0) {
+                        slots[idx - 1].focus();
+                    } else if (e.key === 'ArrowLeft' && idx > 0) {
+                        slots[idx - 1].focus();
+                    } else if (e.key === 'ArrowRight' && idx < slots.length - 1) {
+                        slots[idx + 1].focus();
+                    } else if (e.key === 'Enter') {
+                        verifyKey();
+                    }
+                });
+            });
+
+            // Send stored character down into the next available trial slot without deleting storage
+            selectCharBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const slotIdx = parseInt(btn.dataset.slot, 10);
+                    const charVal = slots[slotIdx].value.trim().toUpperCase();
+
+                    if (!charVal) {
+                        setStatus(`STORAGE SLOT KEY-0${slotIdx + 1} IS EMPTY.`, 'error');
+                        return;
+                    }
+
+                    const emptyTrialSlot = trialSlots.find(t => !t.textContent.trim());
+                    if (!emptyTrialSlot) {
+                        setStatus('COMBINATION TRIAL ROW IS FULL. CLICK A TILE TO REMOVE OR CLEAR ROW.', 'error');
+                        return;
+                    }
+
+                    emptyTrialSlot.textContent = charVal;
+                    emptyTrialSlot.classList.add('filled');
+                    updateTrialCounter();
+                    setStatus(`COPIED '${charVal}' FROM KEY-0${slotIdx + 1} TO TRIAL ROW.`);
+                });
+            });
+
+            // Click a tile in the trial row to remove it
+            trialSlots.forEach(tile => {
+                tile.addEventListener('click', () => {
+                    if (tile.textContent.trim()) {
+                        tile.textContent = '';
+                        tile.classList.remove('filled');
+                        updateTrialCounter();
+                    }
+                });
+            });
+
+            // Clear only the trial row
+            clearTrialBtn.addEventListener('click', () => {
+                trialSlots.forEach(t => {
+                    t.textContent = '';
+                    t.classList.remove('filled');
+                });
+                updateTrialCounter();
+                setStatus('COMBINATION TRIAL ROW CLEARED. STORED CHARACTERS PRESERVED.');
+            });
+
+            // Scramble storage slots
+            scrambleBtn.addEventListener('click', () => {
+                const values = slots.map(s => s.value.trim().toUpperCase());
+                if (values.every(v => v === '')) {
+                    setStatus('STORAGE BUFFER EMPTY. ENTER RECOVERED CHARACTERS FIRST.', 'error');
+                    return;
+                }
+
+                for (let i = values.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [values[i], values[j]] = [values[j], values[i]];
+                }
+
+                slots.forEach((s, i) => {
+                    s.value = values[i];
+                });
+                setStatus('STORAGE BUFFER PERMUTATION SCRAMBLED.');
+            });
+
+            // Purge both storage and trial row
+            clearBtn.addEventListener('click', () => {
+                slots.forEach(s => s.value = '');
+                trialSlots.forEach(t => {
+                    t.textContent = '';
+                    t.classList.remove('filled');
+                });
+                updateTrialCounter();
+                slots[0].focus();
+                setStatus('ALL BUFFERS PURGED. AWAITING INPUT...');
+            });
+
+            // Verify decryption key (checks trial row if populated, otherwise falls back to storage row)
+            function verifyKey() {
+                const trialCode = trialSlots.map(t => t.textContent.trim().toUpperCase()).join('');
+                const storageCode = slots.map(s => s.value.trim().toUpperCase()).join('');
+                const candidate = trialCode.length > 0 ? trialCode : storageCode;
+
+                if (candidate.length < 6) {
+                    setStatus('INCOMPLETE SEQUENCE: 6 CHARACTERS REQUIRED FOR OVERRIDE.', 'error');
+                    triggerShake();
+                    return;
+                }
+
+                if (toHexSignature(candidate) === TARGET_HASH) {
+                    setStatus('DECRYPTION KEY ACCEPTED. OVERRIDING FIREWALL...', 'success');
+                    confirmedKeyEl.textContent = candidate;
+                    setTimeout(() => {
+                        modal.classList.add('visible');
+                    }, 350);
+                } else {
+                    setStatus(`INVALID KEY SEQUENCE [${candidate}]. RE-EXAMINE ORDER AND RETRY.`, 'error');
+                    triggerShake();
+                }
+            }
+
+            function triggerShake() {
+                const container = trialSlots.some(t => t.textContent.trim())
+                    ? document.getElementById('trial-slots-row')
+                    : document.getElementById('slots-container');
+                container.classList.remove('shake');
+                void container.offsetWidth;
+                container.classList.add('shake');
+            }
+
+            verifyBtn.addEventListener('click', verifyKey);
+
+            closeModalBtn.addEventListener('click', () => {
+                modal.classList.remove('visible');
+            });
+
+            // Full Page Reset Button
+            resetPageBtn.addEventListener('click', () => {
+                window.location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>

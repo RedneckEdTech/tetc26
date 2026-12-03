@@ -144,6 +144,26 @@
             color: #d3d3d3;
             font-family: monospace;
         }
+
+        /* Subtle Divider & Cipher Utility Styling */
+        .cipher-utility {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px dashed rgba(0, 255, 65, 0.35);
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cipher-utility p {
+            font-size: 20px;
+            color: rgba(0, 255, 65, 0.85);
+            margin-bottom: 8px;
+        }
+        .cipher-btn {
+            border-style: dashed;
+            font-size: 22px;
+            padding: 8px 18px;
+        }
     </style>
 </head>
 <body>
@@ -154,11 +174,16 @@
     <!-- STAGE 0: The Password Gate -->
     <div id="stage-0" class="fade-in">
         <h1>NETWORK GATEWAY ACTIVE</h1>
-        <p>Awaiting Node 02 Decryption Key</p>
+        <p class="warning-text">&#9888; DECRYPTION KEY: INVALID</p>
         <input type="text" id="accessCode" placeholder="ENTER KEY" onkeydown="if(event.key === 'Enter') checkPassword()" autofocus>
         <br>
-        <button onclick="checkPassword()">BYPASS</button>
+        <button onclick="checkPassword()">ACCESS NETWORK</button>
         <p id="errorMsg" class="warning-text" style="display: none; margin-top: 10px;">ACCESS DENIED. INVALID CIPHER.</p>
+
+        <!-- Decryption Cipher Utility Launch -->
+        <div class="cipher-utility">
+            <button type="button" class="cipher-btn" onclick="openDecryptionCipher()">DECRYPT INTERCEPTED PACKET</button>
+        </div>
     </div>
 
     <!-- STAGE 1: Payload Status -->
@@ -301,6 +326,11 @@
             const input = document.getElementById('accessCode');
             if (input) input.focus();
         };
+
+        // --- Open Decryption Cipher Tool in New Tab ---
+        function openDecryptionCipher() {
+            window.open('201dk.html', '_blank', 'noopener,noreferrer');
+        }
 
         // --- Game Logic & Passwords ---
         const CURRENT_PASSWORD = "UPLINK-02"; 
