@@ -6,7 +6,7 @@ To download this repository:
 2. Click the green code button  
 3. Select download as .zip file  
 
-**https://github.com/RedneckEdTech/tetc26**  
+**https://github.com/RedneckEdTech/tetc26/neo**  
   
 ### Matrix Themed Sessions (neo repository)
 **index.html -   Operative login with red or blue pill decision**  
