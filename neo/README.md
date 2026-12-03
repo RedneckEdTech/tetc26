@@ -1,5 +1,14 @@
-# TETC26 Professional Development Sessions
+# TETC26 Professional Development Sessions  
+This information is provided free to all teachers to use as they see fit.
+You may inspect, run or download these files at your own risk.
+To download this repository:
 
+    Go to the link below.
+    Click the green code button
+    Select download as .zip file
+
+https://github.com/RedneckEdTech/tetc26  
+  
 ### Matrix Themed Sessions (neo repository)
 **index.html -   Operative login with red or blue pill decision**  
 
