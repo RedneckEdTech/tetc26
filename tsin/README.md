@@ -8,7 +8,7 @@ To download this repository:
 3. Select download as .zip file  
 
 **https://github.com/RedneckEdTech/tetc26/tsin**  
-**https://redneckedtech.gothub.io/tetc26/tsin/411.pdf**  
+  
   
 ## The Wild West of Teaching
 
@@ -19,3 +19,4 @@ This presentation covers a 10x10x10 approach to teaching. That stands for:
   
 **Run the session here:**  
 **https://redneckedtech.github.io/tetc26/tsin**  
+**https://redneckedtech.github.io/tetc26/tsin/411.pdf**  
