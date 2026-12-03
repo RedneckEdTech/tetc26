@@ -9,6 +9,9 @@
 
 **201.html - Take .html file from 101 or sample provided and host online for school LMS**  
 - UPLINK-02
+  
+**redneckedtech.github.io/tetc26/neo**  
+
 
 ---
 ## The Order of Merlin (oom repository)
@@ -21,7 +24,10 @@ Stage 2 - tansfiguration.html | Create a digital activity or game from Stage 1
 - MINERVA or Beauxbatons  (TABBY or Fleur)
 
 Stage 3 - charms.html | Host digital artifact and package both analog game rules and digital artifact
-- FEATHER or Durmstrang  (LEVIOSO or Viktor)  
+- FEATHER or Durmstrang  (LEVIOSO or Viktor)
+
+**redneckedtech.github.io/tetc26/oom**  
+
   
 ---
 ## The Wild West of Teaching (tsin repository)
@@ -30,7 +36,7 @@ Stage 3 - charms.html | Host digital artifact and package both analog game rules
 **10 Digital Resources You Need to Bookmark & Develop**  
   
 **redneckedtech.github.io/tetc26/tsin**  
-**redneckedtech.github.io/tetc26/tsin/411.pdf**  
+
 
    
   
