@@ -83,6 +83,31 @@
             box-shadow: 0 0 15px #00FF41; 
             text-shadow: none;
         }
+
+        /* Secondary Cipher Terminal Launch Button */
+        .cipher-launch-wrapper {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px dashed #003b12;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cipher-tool {
+            border-color: #008f11;
+            color: #9effb5;
+            background: rgba(0, 25, 8, 0.8);
+            font-size: 21px;
+            padding: 8px 18px;
+        }
+
+        .btn-cipher-tool:hover {
+            border-color: #00FF41;
+            background: #00FF41;
+            color: #000;
+            box-shadow: 0 0 15px #00FF41;
+        }
         
         /* Layout & Animation */
         .hidden { display: none !important; }
@@ -161,11 +186,16 @@
     <!-- STAGE 0: The Password Gate -->
     <div id="stage-0" class="fade-in">
         <h1>FIREWALL ACTIVE</h1>
-        <p>Awaiting Decryption Key</p>
+        <p class="warning-text">DECRYPTION KEY: INVALID</p>
         <input type="text" id="accessCode" placeholder="ENTER KEY" onkeydown="if(event.key === 'Enter') checkPassword()" autofocus>
         <br>
-        <button onclick="checkPassword()">BYPASS</button>
+        <button onclick="checkPassword()">BYPASS FIREWALL</button>
         <p id="errorMsg" class="warning-text" style="display: none; margin-top: 10px;">ACCESS DENIED. INVALID CIPHER.</p>
+
+        <!-- Decryption Cipher Terminal Launcher -->
+        <div class="cipher-launch-wrapper">
+            <button type="button" class="btn-cipher-tool" onclick="activateDecryptionCipher()">DECRYPT INTERCEPTED PACKET</button>
+        </div>
     </div>
 
     <!-- STAGE 1: Data Source Selection (The Briefing) -->
@@ -328,6 +358,11 @@
             const input = document.getElementById('accessCode');
             if (input) input.focus();
         };
+
+        // --- Open Decryption Cipher Terminal in New Tab ---
+        function activateDecryptionCipher() {
+            window.open('101dk.html', '_blank', 'noopener,noreferrer');
+        }
 
         // --- Game Logic & Passwords ---
         const CURRENT_PASSWORD = "BREACH-01"; 
