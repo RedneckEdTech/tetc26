@@ -9,7 +9,7 @@ To download this repository:
 
 **https://github.com/RedneckEdTech/tetc26/neo/tsin**  
   
-## TSIN Presentation - The Wild West of Teaching
+## The Wild West of Teaching
 
 This presentation covers a 10x10x10 approach to teaching. That stands for:  
 * 10 Things to Remember and Reflect on Weekly  
