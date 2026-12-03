@@ -1,4 +1,4 @@
-# tetc26
+# TETC26
 
 ## Order of Merlin  
 This information is provided free to all teachers to use as they see fit.
