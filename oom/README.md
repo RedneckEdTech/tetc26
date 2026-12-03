@@ -22,4 +22,4 @@ Stage 2 (Transfiguration): TABBY or Fleur
 Stage 3 (Charms): LEVIOSA or Viktor  
 
 **Run the session here:**  
-**https:redneckedtech.github.io/tetc26/oom**  
+**https://redneckedtech.github.io/tetc26/oom**  
