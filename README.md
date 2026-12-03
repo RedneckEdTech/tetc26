@@ -6,10 +6,10 @@ To download this repository:
 2. Click the green code button
 3. Select download as .zip file
   
-https://github.com/RedneckEdTech/tetc26  
+**https://github.com/RedneckEdTech/tetc26**  
 
 ## Proxy Server Access for Operatives (neo repository)
-**redneckedtech.github.io/tetc26/neo**  
+    
 **index.html - Operative login with red or blue pill decision**  
 
 **101.html - Create stand-alone vanilla .html file for game or activity using AI**  
@@ -19,12 +19,12 @@ https://github.com/RedneckEdTech/tetc26
 - UPLINK-02
 
 Run the session here:  
-**redneckedtech.github.io/tetc26/neo**  
+**https://redneckedtech.github.io/tetc26/neo**  
 
 
 ---
 ## The Order of Merlin (oom repository)
-**redneckedtech.github.io/tetc26/oom**  
+  
 **index.html - Interactive escape room .html file for the Order of Merlin.**  
 Stage 1 - muggle_studies.html | Create a stand-alone activity or game using AI over a specific topic  
 - PRIVATE or Hogwarts  (DURSLEY or Cedric)
@@ -36,7 +36,7 @@ Stage 3 - charms.html | Host digital artifact and package both analog game rules
 - FEATHER or Durmstrang  (LEVIOSO or Viktor)
   
 Run the session here:  
-**redneckedtech.github.io/tetc26/oom**  
+**https://redneckedtech.github.io/tetc26/oom**  
 
   
 ---
@@ -46,7 +46,7 @@ Run the session here:
 **10 Digital Resources You Need to Bookmark & Develop**  
 
 Run the session here:  
-**redneckedtech.github.io/tetc26/tsin**  
+**https://redneckedtech.github.io/tetc26/tsin**  
 
 
    
