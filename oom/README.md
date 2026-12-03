@@ -1,6 +1,5 @@
 # TETC26 Professional Development Sessions  
-
-## Order of Merlin  
+  
 This information is provided free to all teachers to use as they see fit.
 You may inspect, run, or download these files at your own risk.
 To download this repository:  
@@ -9,6 +8,8 @@ To download this repository:
 3. Select download as .zip file  
 
 **https://github.com/RedneckEdTech/tetc26/oom**  
+  
+## Order of Merlin  
   
 1. Stage Clues (opens stage1.html, stage2.html, stage3.html in a new tab)  
 Stage 1 (Muggle Studies): PRIVATE or Hogwarts    
