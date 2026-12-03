@@ -1,4 +1,5 @@
 # TETC26 Professional Development Sessions
+https://github.com/RedneckEdTech/tetc26  
 
 ## Proxy Server Access for Operatives (neo repository)
 **redneckedtech.github.io/tetc26/neo**  
