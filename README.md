@@ -17,7 +17,8 @@ https://github.com/RedneckEdTech/tetc26
 
 **201.html - Take .html file from 101 or sample provided and host online for school LMS**  
 - UPLINK-02
-  
+
+Run the session here:  
 **redneckedtech.github.io/tetc26/neo**  
 
 
@@ -33,7 +34,8 @@ Stage 2 - tansfiguration.html | Create a digital activity or game from Stage 1
 
 Stage 3 - charms.html | Host digital artifact and package both analog game rules and digital artifact
 - FEATHER or Durmstrang  (LEVIOSO or Viktor)
-
+  
+Run the session here:  
 **redneckedtech.github.io/tetc26/oom**  
 
   
@@ -42,7 +44,8 @@ Stage 3 - charms.html | Host digital artifact and package both analog game rules
 **10 Things to Remember & Reflect on Weekly**  
 **10 Practices to Develop & Use**  
 **10 Digital Resources You Need to Bookmark & Develop**  
-  
+
+Run the session here:  
 **redneckedtech.github.io/tetc26/tsin**  
 
 
